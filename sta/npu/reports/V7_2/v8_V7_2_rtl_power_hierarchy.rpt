@@ -1,0 +1,226 @@
+****************************************
+Report : Averaged Power
+	-hierarchy
+Design : npu_top
+Version: O-2018.06-SP1
+Date   : Thu Nov 26 14:22:38 2026
+****************************************
+
+
+
+                                      Int      Switch   Leak      Total
+Hierarchy                             Power    Power    Power     Power    %
+--------------------------------------------------------------------------------
+npu_top                               2.95e-02 8.07e-04 5.48e-05  3.04e-02 100.0
+  u_weight_buffer (weight_buffer)     5.29e-06 5.75e-07 4.50e-08  5.91e-06   0.0
+    g_wbuf_pp_0__g_wbuf_bank_5__u_data_sram (npu_mem_1rw_abstract_AW8_DW8)
+                                         0.000    0.000    0.000     0.000   N/A
+    g_wbuf_pp_1__g_wbuf_bank_2__u_data_sram (npu_mem_1rw_abstract_AW8_DW8)
+                                         0.000    0.000    0.000     0.000   N/A
+    g_wbuf_pp_0__g_wbuf_bank_1__u_data_sram (npu_mem_1rw_abstract_AW8_DW8)
+                                         0.000    0.000    0.000     0.000   N/A
+    g_wbuf_pp_0__g_wbuf_bank_7__u_data_sram (npu_mem_1rw_abstract_AW8_DW8)
+                                         0.000    0.000    0.000     0.000   N/A
+    g_wbuf_pp_1__g_wbuf_bank_5__u_data_sram (npu_mem_1rw_abstract_AW8_DW8)
+                                         0.000    0.000    0.000     0.000   N/A
+    g_wbuf_pp_1__g_wbuf_bank_1__u_data_sram (npu_mem_1rw_abstract_AW8_DW8)
+                                         0.000    0.000    0.000     0.000   N/A
+    g_wbuf_pp_0__g_wbuf_bank_4__u_data_sram (npu_mem_1rw_abstract_AW8_DW8)
+                                         0.000    0.000    0.000     0.000   N/A
+    g_wbuf_pp_0__g_wbuf_bank_0__u_data_sram (npu_mem_1rw_abstract_AW8_DW8)
+                                         0.000    0.000    0.000     0.000   N/A
+    g_wbuf_pp_0__g_wbuf_bank_6__u_data_sram (npu_mem_1rw_abstract_AW8_DW8)
+                                         0.000    0.000    0.000     0.000   N/A
+    g_wbuf_pp_1__g_wbuf_bank_4__u_data_sram (npu_mem_1rw_abstract_AW8_DW8)
+                                         0.000    0.000    0.000     0.000   N/A
+    g_wbuf_pp_0__g_wbuf_bank_3__u_data_sram (npu_mem_1rw_abstract_AW8_DW8)
+                                         0.000    0.000    0.000     0.000   N/A
+    g_wbuf_pp_1__g_wbuf_bank_0__u_data_sram (npu_mem_1rw_abstract_AW8_DW8)
+                                         0.000    0.000    0.000     0.000   N/A
+    g_wbuf_pp_1__g_wbuf_bank_7__u_data_sram (npu_mem_1rw_abstract_AW8_DW8)
+                                         0.000    0.000    0.000     0.000   N/A
+    g_wbuf_pp_1__g_wbuf_bank_3__u_data_sram (npu_mem_1rw_abstract_AW8_DW8)
+                                         0.000    0.000    0.000     0.000   N/A
+    g_wbuf_pp_0__g_wbuf_bank_2__u_data_sram (npu_mem_1rw_abstract_AW8_DW8)
+                                         0.000    0.000    0.000     0.000   N/A
+    g_wbuf_pp_1__g_wbuf_bank_6__u_data_sram (npu_mem_1rw_abstract_AW8_DW8)
+                                         0.000    0.000    0.000     0.000   N/A
+  u_input_buffer (input_buffer)       1.55e-03 3.51e-06 1.55e-06  1.56e-03   5.1
+    g_ibuf_pp_0__g_ibuf_bank_6__u_data_sram (npu_mem_1rw_abstract_AW6_DW32)
+                                         0.000    0.000    0.000     0.000   N/A
+    g_ibuf_pp_1__g_ibuf_bank_6__u_data_sram (npu_mem_1rw_abstract_AW6_DW32)
+                                         0.000    0.000    0.000     0.000   N/A
+    g_ibuf_pp_0__g_ibuf_bank_4__u_data_sram (npu_mem_1rw_abstract_AW6_DW32)
+                                         0.000    0.000    0.000     0.000   N/A
+    g_ibuf_pp_1__g_ibuf_bank_4__u_data_sram (npu_mem_1rw_abstract_AW6_DW32)
+                                         0.000    0.000    0.000     0.000   N/A
+    g_ibuf_pp_0__g_ibuf_bank_7__u_data_sram (npu_mem_1rw_abstract_AW6_DW32)
+                                         0.000    0.000    0.000     0.000   N/A
+    g_ibuf_pp_0__g_ibuf_bank_2__u_data_sram (npu_mem_1rw_abstract_AW6_DW32)
+                                         0.000    0.000    0.000     0.000   N/A
+    g_ibuf_pp_1__g_ibuf_bank_2__u_data_sram (npu_mem_1rw_abstract_AW6_DW32)
+                                         0.000    0.000    0.000     0.000   N/A
+    g_ibuf_pp_1__g_ibuf_bank_7__u_data_sram (npu_mem_1rw_abstract_AW6_DW32)
+                                         0.000    0.000    0.000     0.000   N/A
+    g_ibuf_pp_0__g_ibuf_bank_0__u_data_sram (npu_mem_1rw_abstract_AW6_DW32)
+                                         0.000    0.000    0.000     0.000   N/A
+    g_ibuf_pp_1__g_ibuf_bank_0__u_data_sram (npu_mem_1rw_abstract_AW6_DW32)
+                                         0.000    0.000    0.000     0.000   N/A
+    g_ibuf_pp_0__g_ibuf_bank_5__u_data_sram (npu_mem_1rw_abstract_AW6_DW32)
+                                         0.000    0.000    0.000     0.000   N/A
+    g_ibuf_pp_1__g_ibuf_bank_5__u_data_sram (npu_mem_1rw_abstract_AW6_DW32)
+                                         0.000    0.000    0.000     0.000   N/A
+    g_ibuf_pp_0__g_ibuf_bank_3__u_data_sram (npu_mem_1rw_abstract_AW6_DW32)
+                                         0.000    0.000    0.000     0.000   N/A
+    g_ibuf_pp_1__g_ibuf_bank_3__u_data_sram (npu_mem_1rw_abstract_AW6_DW32)
+                                         0.000    0.000    0.000     0.000   N/A
+    g_ibuf_pp_0__g_ibuf_bank_1__u_data_sram (npu_mem_1rw_abstract_AW6_DW32)
+                                         0.000    0.000    0.000     0.000   N/A
+    g_ibuf_pp_1__g_ibuf_bank_1__u_data_sram (npu_mem_1rw_abstract_AW6_DW32)
+                                         0.000    0.000    0.000     0.000   N/A
+  u_compute_c1 (compute_c1)           1.15e-04 1.46e-06 7.97e-08  1.17e-04   0.4
+  u_npu_addr_gen (npu_addr_gen)       1.69e-03 1.89e-04 1.29e-05  1.89e-03   6.2
+  u_npu_regfile (npu_regfile)         1.18e-03 2.30e-05 8.06e-07  1.20e-03   3.9
+  u_npu_controller (npu_controller)   1.87e-03 1.10e-05 1.88e-06  1.88e-03   6.2
+  u_compute_sequencer (compute_sequencer)
+                                      3.81e-04 5.83e-06 8.22e-07  3.88e-04   1.3
+  u_bias_buffer (bias_buffer)         6.14e-04 7.59e-07 3.98e-07  6.15e-04   2.0
+  u_npu_mem_engine (npu_mem_engine)   1.88e-03 1.25e-04 2.73e-06  2.01e-03   6.6
+  u_data_distributor (data_distributor)
+                                      4.75e-04 5.03e-05 3.72e-07  5.26e-04   1.7
+  u_pe_array (pe_array)               1.97e-02 3.55e-04 2.32e-05  2.01e-02  66.1
+    g_pe_row_7__g_pe_col_0__u_pe (pe_7)
+                                      3.09e-04 4.78e-06 3.59e-07  3.14e-04   1.0
+    g_pe_row_1__g_pe_col_5__u_pe (pe_50)
+                                      3.09e-04 4.88e-06 3.59e-07  3.14e-04   1.0
+    g_pe_row_0__g_pe_col_1__u_pe (pe_62)
+                                      3.03e-04 5.89e-06 3.62e-07  3.09e-04   1.0
+    g_pe_row_3__g_pe_col_6__u_pe (pe_33)
+                                      3.10e-04 4.81e-06 3.59e-07  3.15e-04   1.0
+    g_pe_row_2__g_pe_col_2__u_pe (pe_45)
+                                      3.09e-04 4.44e-06 3.58e-07  3.14e-04   1.0
+    g_pe_row_5__g_pe_col_7__u_pe (pe_16)
+                                      3.09e-04 4.74e-06 3.59e-07  3.14e-04   1.0
+    g_pe_row_4__g_pe_col_3__u_pe (pe_28)
+                                      3.09e-04 4.35e-06 3.59e-07  3.13e-04   1.0
+    g_pe_row_6__g_pe_col_4__u_pe (pe_11)
+                                      3.09e-04 4.39e-06 3.58e-07  3.14e-04   1.0
+    g_pe_row_5__g_pe_col_0__u_pe (pe_23)
+                                      3.09e-04 4.77e-06 3.60e-07  3.14e-04   1.0
+    g_pe_row_7__g_pe_col_1__u_pe (pe_6)
+                                      3.09e-04 4.86e-06 3.59e-07  3.14e-04   1.0
+    g_pe_row_1__g_pe_col_6__u_pe (pe_49)
+                                      3.09e-04 4.90e-06 3.58e-07  3.14e-04   1.0
+    g_pe_row_0__g_pe_col_2__u_pe (pe_61)
+                                      3.09e-04 4.65e-06 3.59e-07  3.14e-04   1.0
+    g_pe_row_3__g_pe_col_7__u_pe (pe_32)
+                                      3.09e-04 4.73e-06 3.59e-07  3.14e-04   1.0
+    g_pe_row_2__g_pe_col_3__u_pe (pe_44)
+                                      3.02e-04 4.58e-06 3.59e-07  3.07e-04   1.0
+    g_pe_row_4__g_pe_col_4__u_pe (pe_27)
+                                      3.09e-04 4.29e-06 3.58e-07  3.13e-04   1.0
+    g_pe_row_3__g_pe_col_0__u_pe (pe_39)
+                                      3.09e-04 4.63e-06 3.59e-07  3.14e-04   1.0
+    g_pe_row_6__g_pe_col_5__u_pe (pe_10)
+                                      3.10e-04 5.53e-06 3.59e-07  3.16e-04   1.0
+    g_pe_row_5__g_pe_col_1__u_pe (pe_22)
+                                      3.09e-04 4.69e-06 3.59e-07  3.14e-04   1.0
+    g_pe_row_7__g_pe_col_2__u_pe (pe_5)
+                                      3.09e-04 4.82e-06 3.58e-07  3.14e-04   1.0
+    g_pe_row_1__g_pe_col_7__u_pe (pe_48)
+                                      3.03e-04 5.17e-06 3.59e-07  3.08e-04   1.0
+    g_pe_row_0__g_pe_col_3__u_pe (pe_60)
+                                      3.08e-04 4.54e-06 3.59e-07  3.13e-04   1.0
+    g_pe_row_2__g_pe_col_4__u_pe (pe_43)
+                                      3.09e-04 4.41e-06 3.59e-07  3.14e-04   1.0
+    g_pe_row_1__g_pe_col_0__u_pe (pe_55)
+                                      3.10e-04 4.99e-06 3.59e-07  3.15e-04   1.0
+    g_pe_row_4__g_pe_col_5__u_pe (pe_26)
+                                      3.09e-04 4.36e-06 3.59e-07  3.13e-04   1.0
+    g_pe_row_3__g_pe_col_1__u_pe (pe_38)
+                                      3.09e-04 4.71e-06 3.59e-07  3.14e-04   1.0
+    g_pe_row_6__g_pe_col_6__u_pe (pe_9)
+                                      3.09e-04 4.33e-06 3.58e-07  3.13e-04   1.0
+    g_pe_row_5__g_pe_col_2__u_pe (pe_21)
+                                      3.09e-04 5.87e-06 3.59e-07  3.16e-04   1.0
+    g_pe_row_7__g_pe_col_3__u_pe (pe_4)
+                                      3.09e-04 4.84e-06 3.58e-07  3.14e-04   1.0
+    g_pe_row_0__g_pe_col_4__u_pe (pe_59)
+                                      3.01e-04 4.77e-06 3.61e-07  3.06e-04   1.0
+    g_pe_row_2__g_pe_col_5__u_pe (pe_42)
+                                      3.03e-04 5.77e-06 3.60e-07  3.09e-04   1.0
+    g_pe_row_1__g_pe_col_1__u_pe (pe_54)
+                                      3.09e-04 4.94e-06 3.59e-07  3.14e-04   1.0
+    g_pe_row_4__g_pe_col_6__u_pe (pe_25)
+                                      3.09e-04 4.39e-06 3.58e-07  3.13e-04   1.0
+    g_pe_row_3__g_pe_col_2__u_pe (pe_37)
+                                      3.10e-04 4.65e-06 3.59e-07  3.15e-04   1.0
+    g_pe_row_6__g_pe_col_7__u_pe (pe_8)
+                                      3.09e-04 4.32e-06 3.59e-07  3.13e-04   1.0
+    g_pe_row_5__g_pe_col_3__u_pe (pe_20)
+                                      3.09e-04 4.76e-06 3.59e-07  3.14e-04   1.0
+    g_pe_row_7__g_pe_col_4__u_pe (pe_3)
+                                      3.09e-04 4.84e-06 3.59e-07  3.14e-04   1.0
+    g_pe_row_6__g_pe_col_0__u_pe (pe_15)
+                                      3.09e-04 4.73e-06 3.60e-07  3.14e-04   1.0
+    g_pe_row_0__g_pe_col_5__u_pe (pe_58)
+                                      3.09e-04 4.59e-06 3.59e-07  3.14e-04   1.0
+    g_pe_row_2__g_pe_col_6__u_pe (pe_41)
+                                      3.02e-04 4.57e-06 3.59e-07  3.07e-04   1.0
+    g_pe_row_1__g_pe_col_2__u_pe (pe_53)
+                                      3.04e-04 5.07e-06 3.59e-07  3.09e-04   1.0
+    g_pe_row_4__g_pe_col_7__u_pe (pe_24)
+                                      3.09e-04 4.38e-06 3.59e-07  3.13e-04   1.0
+    g_pe_row_3__g_pe_col_3__u_pe (pe_36)
+                                      3.02e-04 4.88e-06 3.59e-07  3.07e-04   1.0
+    g_pe_row_5__g_pe_col_4__u_pe (pe_19)
+                                      3.09e-04 5.90e-06 3.60e-07  3.16e-04   1.0
+    g_pe_row_4__g_pe_col_0__u_pe (pe_31)
+                                      3.10e-04 5.41e-06 3.60e-07  3.16e-04   1.0
+    g_pe_row_7__g_pe_col_5__u_pe (pe_2)
+                                      3.09e-04 4.83e-06 3.59e-07  3.14e-04   1.0
+    g_pe_row_6__g_pe_col_1__u_pe (pe_14)
+                                      3.09e-04 5.38e-06 3.59e-07  3.15e-04   1.0
+    g_pe_row_0__g_pe_col_6__u_pe (pe_57)
+                                      3.08e-04 4.60e-06 3.60e-07  3.13e-04   1.0
+    g_pe_row_2__g_pe_col_7__u_pe (pe_40)
+                                      3.02e-04 4.62e-06 3.58e-07  3.07e-04   1.0
+    g_pe_row_1__g_pe_col_3__u_pe (pe_52)
+                                      3.09e-04 4.86e-06 3.58e-07  3.14e-04   1.0
+    g_pe_row_3__g_pe_col_4__u_pe (pe_35)
+                                      3.03e-04 4.73e-06 3.59e-07  3.08e-04   1.0
+    g_pe_row_2__g_pe_col_0__u_pe (pe_47)
+                                      3.10e-04 5.65e-06 3.60e-07  3.16e-04   1.0
+    g_pe_row_5__g_pe_col_5__u_pe (pe_18)
+                                      3.09e-04 5.93e-06 3.59e-07  3.16e-04   1.0
+    g_pe_row_4__g_pe_col_1__u_pe (pe_30)
+                                      3.02e-04 4.60e-06 3.59e-07  3.07e-04   1.0
+    g_pe_row_7__g_pe_col_6__u_pe (pe_1)
+                                      3.09e-04 4.92e-06 3.58e-07  3.14e-04   1.0
+    g_pe_row_6__g_pe_col_2__u_pe (pe_13)
+                                      3.10e-04 5.52e-06 3.60e-07  3.16e-04   1.0
+    g_pe_row_0__g_pe_col_7__u_pe (pe_56)
+                                      3.03e-04 6.04e-06 3.61e-07  3.09e-04   1.0
+    g_pe_row_1__g_pe_col_4__u_pe (pe_51)
+                                      3.09e-04 4.83e-06 3.58e-07  3.14e-04   1.0
+    g_pe_row_0__g_pe_col_0__u_pe (pe_63)
+                                      3.08e-04 4.37e-06 3.58e-07  3.13e-04   1.0
+    g_pe_row_3__g_pe_col_5__u_pe (pe_34)
+                                      3.10e-04 4.70e-06 3.58e-07  3.15e-04   1.0
+    g_pe_row_2__g_pe_col_1__u_pe (pe_46)
+                                      3.09e-04 4.59e-06 3.59e-07  3.14e-04   1.0
+    g_pe_row_5__g_pe_col_6__u_pe (pe_17)
+                                      3.09e-04 4.79e-06 3.59e-07  3.14e-04   1.0
+    g_pe_row_4__g_pe_col_2__u_pe (pe_29)
+                                      3.09e-04 5.37e-06 3.60e-07  3.15e-04   1.0
+    g_pe_row_7__g_pe_col_7__u_pe (pe_0)
+                                      3.09e-04 4.75e-06 3.59e-07  3.14e-04   1.0
+    g_pe_row_6__g_pe_col_3__u_pe (pe_12)
+                                      3.09e-04 4.30e-06 3.58e-07  3.13e-04   1.0
+  u_output_buffer (output_buffer)     8.32e-06 2.81e-06 3.28e-08  1.12e-05   0.0
+    g_obuf_bank_1__u_data_sram (npu_mem_1rw_abstract_AW5_DW64)
+                                         0.000    0.000    0.000     0.000   N/A
+    g_obuf_bank_0__u_data_sram (npu_mem_1rw_abstract_AW5_DW64)
+                                         0.000    0.000    0.000     0.000   N/A
+  u_requant_unit (requant_unit)       4.86e-05 3.86e-05 9.91e-06  9.71e-05   0.3
+1

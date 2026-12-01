@@ -1,0 +1,8 @@
+/logs/*.log
+/reports/100m/*.rpt
+/outputs/100m/*.v
+/outputs/100m/*.ddc
+/outputs/100m/*.sdc
+/*.pvl
+/*.syn
+/*.mr

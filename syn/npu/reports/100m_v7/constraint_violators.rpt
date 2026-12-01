@@ -1,0 +1,29 @@
+ 
+****************************************
+Report : constraint
+        -all_violators
+Design : npu_top
+Version: O-2018.06-SP1
+Date   : Thu Nov 26 10:42:14 2026
+****************************************
+
+
+   max_capacitance
+
+                             Required        Actual
+   Net                      Capacitance    Capacitance       Slack
+   -----------------------------------------------------------------
+   u_requant_unit/n7187         0.14           0.15          -0.01  (VIOLATED)
+
+   -----------------------------------------------------------------
+   Total                      1                  -0.01  
+
+   max_leakage_power
+
+                             Required        Actual
+   Design                   Leakage Power  Leakage Power     Slack
+   -----------------------------------------------------------------
+   npu_top                      0.00       61889.14       -61889.14 (VIOLATED)
+
+
+1

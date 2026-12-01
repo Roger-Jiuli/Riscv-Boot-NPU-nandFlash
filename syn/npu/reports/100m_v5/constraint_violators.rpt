@@ -1,0 +1,1586 @@
+ 
+****************************************
+Report : constraint
+        -all_violators
+Design : npu_top
+Version: O-2018.06-SP1
+Date   : Sun Nov 22 19:25:23 2026
+****************************************
+
+
+   max_delay/setup ('clk' group)
+
+                             Required        Actual
+   Endpoint                 Path Delay     Path Delay        Slack
+   -----------------------------------------------------------------
+   u_npu_mem_engine/ibuf_bank_count_q_reg[3][5]/D
+                                8.91           9.50 r        -0.59  (VIOLATED)
+   u_npu_mem_engine/ibuf_bank_count_q_reg[1][4]/D
+                                8.91           9.50 r        -0.59  (VIOLATED)
+   u_npu_mem_engine/ibuf_bank_count_q_reg[0][4]/D
+                                8.91           9.50 r        -0.59  (VIOLATED)
+   u_npu_mem_engine/ibuf_bank_count_q_reg[7][4]/D
+                                8.92           9.50 r        -0.58  (VIOLATED)
+   u_npu_mem_engine/ibuf_bank_count_q_reg[4][5]/D
+                                8.91           9.50 r        -0.58  (VIOLATED)
+   u_npu_mem_engine/ibuf_bank_count_q_reg[2][5]/D
+                                8.91           9.50 r        -0.58  (VIOLATED)
+   u_npu_mem_engine/ibuf_bank_count_q_reg[5][5]/D
+                                8.91           9.50 r        -0.58  (VIOLATED)
+   u_npu_mem_engine/ibuf_bank_count_q_reg[6][4]/D
+                                8.92           9.50 r        -0.58  (VIOLATED)
+   u_npu_mem_engine/ibuf_bank_count_q_reg[4][4]/D
+                                8.92           9.50 r        -0.58  (VIOLATED)
+   u_npu_mem_engine/ibuf_bank_count_q_reg[3][4]/D
+                                8.92           9.50 r        -0.58  (VIOLATED)
+   u_npu_mem_engine/ibuf_bank_count_q_reg[2][4]/D
+                                8.92           9.50 r        -0.58  (VIOLATED)
+   u_npu_mem_engine/ibuf_bank_count_q_reg[5][4]/D
+                                8.92           9.50 r        -0.58  (VIOLATED)
+   u_npu_mem_engine/ibuf_bank_count_q_reg[7][5]/D
+                                8.92           9.50 r        -0.58  (VIOLATED)
+   u_npu_mem_engine/ibuf_bank_count_q_reg[6][5]/D
+                                8.92           9.50 r        -0.58  (VIOLATED)
+   u_npu_mem_engine/ibuf_bank_count_q_reg[0][5]/D
+                                8.92           9.50 r        -0.58  (VIOLATED)
+   u_npu_mem_engine/ibuf_bank_count_q_reg[1][5]/D
+                                8.92           9.50 r        -0.58  (VIOLATED)
+   u_npu_mem_engine/ibuf_bank_count_q_reg[3][3]/D
+                                8.86           9.43 f        -0.57  (VIOLATED)
+   u_npu_mem_engine/ibuf_bank_count_q_reg[0][1]/D
+                                8.85           9.42 f        -0.57  (VIOLATED)
+   u_npu_mem_engine/ibuf_bank_count_q_reg[2][1]/D
+                                8.85           9.42 f        -0.57  (VIOLATED)
+   u_npu_mem_engine/ibuf_bank_count_q_reg[4][3]/D
+                                8.86           9.43 f        -0.56  (VIOLATED)
+   u_npu_mem_engine/ibuf_bank_count_q_reg[5][3]/D
+                                8.86           9.43 f        -0.56  (VIOLATED)
+   u_npu_mem_engine/ibuf_bank_count_q_reg[6][3]/D
+                                8.86           9.43 f        -0.56  (VIOLATED)
+   u_npu_mem_engine/ibuf_bank_count_q_reg[0][3]/D
+                                8.86           9.43 f        -0.56  (VIOLATED)
+   u_npu_mem_engine/ibuf_bank_count_q_reg[1][3]/D
+                                8.86           9.43 f        -0.56  (VIOLATED)
+   u_npu_mem_engine/ibuf_bank_count_q_reg[2][3]/D
+                                8.86           9.43 f        -0.56  (VIOLATED)
+   u_npu_mem_engine/ibuf_bank_count_q_reg[7][3]/D
+                                8.86           9.43 f        -0.56  (VIOLATED)
+   u_npu_mem_engine/ibuf_bank_count_q_reg[3][1]/D
+                                8.86           9.42 f        -0.56  (VIOLATED)
+   u_npu_mem_engine/ibuf_bank_count_q_reg[5][1]/D
+                                8.86           9.42 f        -0.56  (VIOLATED)
+   u_npu_mem_engine/ibuf_bank_count_q_reg[6][1]/D
+                                8.86           9.42 f        -0.56  (VIOLATED)
+   u_npu_mem_engine/ibuf_bank_count_q_reg[7][1]/D
+                                8.86           9.42 f        -0.56  (VIOLATED)
+   u_npu_mem_engine/ibuf_bank_count_q_reg[4][1]/D
+                                8.86           9.42 f        -0.56  (VIOLATED)
+   u_npu_mem_engine/ibuf_bank_count_q_reg[1][1]/D
+                                8.86           9.42 f        -0.56  (VIOLATED)
+   u_npu_mem_engine/ibuf_bank_count_q_reg[3][2]/D
+                                8.91           9.45 r        -0.54  (VIOLATED)
+   u_npu_mem_engine/ibuf_bank_count_q_reg[0][2]/D
+                                8.91           9.45 r        -0.54  (VIOLATED)
+   u_npu_mem_engine/ibuf_bank_count_q_reg[2][2]/D
+                                8.91           9.45 r        -0.54  (VIOLATED)
+   u_npu_mem_engine/ibuf_bank_count_q_reg[7][2]/D
+                                8.91           9.45 r        -0.54  (VIOLATED)
+   u_npu_mem_engine/ibuf_bank_count_q_reg[1][2]/D
+                                8.91           9.45 r        -0.54  (VIOLATED)
+   u_npu_mem_engine/ibuf_bank_count_q_reg[5][2]/D
+                                8.91           9.45 r        -0.54  (VIOLATED)
+   u_npu_mem_engine/ibuf_bank_count_q_reg[4][2]/D
+                                8.91           9.45 r        -0.54  (VIOLATED)
+   mem_araddr[31]               8.00           8.53 f        -0.53  (VIOLATED)
+   mem_araddr[30]               8.00           8.53 r        -0.53  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[3][29]/D
+                                8.87           9.39 f        -0.53  (VIOLATED)
+   mem_araddr[28]               8.00           8.53 r        -0.53  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[3][26]/D
+                                8.87           9.39 f        -0.52  (VIOLATED)
+   u_npu_addr_gen/c0_ibuf_raddr_reg[6][2]/D
+                                8.83           9.35 f        -0.52  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[3][28]/D
+                                8.87           9.39 f        -0.52  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[3][31]/D
+                                8.87           9.38 f        -0.52  (VIOLATED)
+   u_npu_mem_engine/rgb_payload_bytes_q_reg[16]/D
+                                8.86           9.38 f        -0.52  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[3][30]/D
+                                8.87           9.38 f        -0.52  (VIOLATED)
+   u_npu_addr_gen/c0_ibuf_raddr_reg[5][2]/D
+                                8.84           9.36 f        -0.51  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[3][27]/D
+                                8.87           9.38 f        -0.51  (VIOLATED)
+   u_npu_addr_gen/c0_ibuf_raddr_reg[2][2]/D
+                                8.83           9.34 f        -0.51  (VIOLATED)
+   u_npu_controller/run_weight_residency_en_reg/D
+                                8.90           9.40 r        -0.51  (VIOLATED)
+   u_npu_addr_gen/c0_ibuf_raddr_reg[5][4]/D
+                                8.84           9.35 f        -0.51  (VIOLATED)
+   u_npu_mem_engine/ibuf_bank_count_q_reg[6][2]/D
+                                8.91           9.42 r        -0.51  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[7][26]/D
+                                8.87           9.37 f        -0.51  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[7][24]/D
+                                8.87           9.37 f        -0.50  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[7][30]/D
+                                8.87           9.37 f        -0.50  (VIOLATED)
+   u_npu_addr_gen/c0_ibuf_raddr_reg[2][1]/D
+                                8.83           9.34 f        -0.50  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[7][28]/D
+                                8.87           9.37 f        -0.50  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[7][29]/D
+                                8.87           9.37 f        -0.50  (VIOLATED)
+   u_npu_addr_gen/c0_ibuf_raddr_reg[4][2]/D
+                                8.84           9.34 f        -0.50  (VIOLATED)
+   u_requant_unit/state_q_reg/D
+                                8.82           9.32 f        -0.50  (VIOLATED)
+   mem_araddr[27]               8.00           8.49 r        -0.49  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[1][25]/D
+                                8.87           9.36 f        -0.49  (VIOLATED)
+   u_npu_mem_engine/rgb_payload_accepted_q_reg[30]/D
+                                8.81           9.30 f        -0.49  (VIOLATED)
+   mem_arlen[13]                8.00           8.49 r        -0.49  (VIOLATED)
+   u_npu_addr_gen/c0_ibuf_raddr_reg[7][4]/D
+                                8.83           9.32 f        -0.49  (VIOLATED)
+   mem_araddr[29]               8.00           8.49 r        -0.49  (VIOLATED)
+   u_npu_mem_engine/pad_pos_q_reg[0]/D
+                                8.87           9.35 f        -0.49  (VIOLATED)
+   u_npu_mem_engine/pad_pos_q_reg[15]/D
+                                8.87           9.35 f        -0.49  (VIOLATED)
+   u_npu_mem_engine/pad_pos_q_reg[1]/D
+                                8.87           9.35 f        -0.48  (VIOLATED)
+   u_npu_mem_engine/pad_pos_q_reg[9]/D
+                                8.87           9.35 f        -0.48  (VIOLATED)
+   u_npu_mem_engine/pad_pos_q_reg[7]/D
+                                8.87           9.35 f        -0.48  (VIOLATED)
+   u_npu_mem_engine/pad_pos_q_reg[13]/D
+                                8.87           9.35 f        -0.48  (VIOLATED)
+   u_npu_mem_engine/pad_pos_q_reg[3]/D
+                                8.87           9.35 f        -0.48  (VIOLATED)
+   u_npu_mem_engine/pad_pos_q_reg[10]/D
+                                8.87           9.35 f        -0.48  (VIOLATED)
+   u_npu_mem_engine/pad_pos_q_reg[6]/D
+                                8.87           9.35 f        -0.48  (VIOLATED)
+   u_npu_mem_engine/pad_pos_q_reg[12]/D
+                                8.87           9.35 f        -0.48  (VIOLATED)
+   u_npu_mem_engine/pad_pos_q_reg[4]/D
+                                8.87           9.35 f        -0.48  (VIOLATED)
+   u_npu_mem_engine/rgb_payload_accepted_q_reg[31]/D
+                                8.90           9.39 r        -0.48  (VIOLATED)
+   u_npu_mem_engine/pad_half_q_reg/D
+                                8.87           9.35 f        -0.48  (VIOLATED)
+   u_npu_addr_gen/c0_ibuf_raddr_reg[2][3]/D
+                                8.83           9.31 f        -0.48  (VIOLATED)
+   u_npu_mem_engine/pad_pos_q_reg[2]/D
+                                8.87           9.34 f        -0.48  (VIOLATED)
+   u_npu_mem_engine/pad_pos_q_reg[5]/D
+                                8.87           9.34 f        -0.47  (VIOLATED)
+   u_npu_mem_engine/pad_pos_q_reg[11]/D
+                                8.87           9.34 f        -0.47  (VIOLATED)
+   u_npu_mem_engine/pad_pos_q_reg[14]/D
+                                8.87           9.34 f        -0.47  (VIOLATED)
+   u_npu_mem_engine/pad_pos_q_reg[8]/D
+                                8.87           9.34 f        -0.47  (VIOLATED)
+   u_npu_mem_engine/rgb_payload_bytes_q_reg[17]/D
+                                8.86           9.33 f        -0.47  (VIOLATED)
+   u_npu_addr_gen/c0_ibuf_raddr_reg[5][3]/D
+                                8.90           9.37 r        -0.47  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[1][28]/D
+                                8.87           9.34 f        -0.47  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[1][27]/D
+                                8.87           9.34 f        -0.47  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[1][30]/D
+                                8.87           9.33 f        -0.47  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[1][29]/D
+                                8.87           9.33 f        -0.46  (VIOLATED)
+   u_npu_addr_gen/c0_ibuf_raddr_reg[3][1]/D
+                                8.83           9.30 f        -0.46  (VIOLATED)
+   u_npu_addr_gen/c0_ibuf_raddr_reg[6][4]/D
+                                8.83           9.29 f        -0.46  (VIOLATED)
+   mem_awaddr[31]               8.00           8.46 f        -0.46  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[3][25]/D
+                                8.87           9.32 f        -0.45  (VIOLATED)
+   u_npu_addr_gen/c0_ibuf_raddr_reg[0][0]/D
+                                8.90           9.35 r        -0.45  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[0][24]/D
+                                8.87           9.32 f        -0.45  (VIOLATED)
+   u_npu_addr_gen/c0_ibuf_raddr_reg[1][4]/D
+                                8.85           9.30 f        -0.45  (VIOLATED)
+   u_npu_addr_gen/c0_ibuf_raddr_reg[1][5]/D
+                                8.85           9.30 f        -0.45  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[0][27]/D
+                                8.87           9.31 f        -0.45  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[0][25]/D
+                                8.87           9.31 f        -0.45  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[0][29]/D
+                                8.87           9.31 f        -0.45  (VIOLATED)
+   u_npu_addr_gen/c0_ibuf_raddr_reg[4][3]/D
+                                8.83           9.28 f        -0.45  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[0][28]/D
+                                8.87           9.31 f        -0.44  (VIOLATED)
+   u_npu_addr_gen/c0_ibuf_raddr_reg[3][4]/D
+                                8.90           9.35 r        -0.44  (VIOLATED)
+   mem_araddr[26]               8.00           8.44 f        -0.44  (VIOLATED)
+   u_npu_addr_gen/c0_ibuf_raddr_reg[1][3]/D
+                                8.85           9.29 f        -0.44  (VIOLATED)
+   u_npu_addr_gen/c0_ibuf_raddr_reg[1][2]/D
+                                8.85           9.29 f        -0.44  (VIOLATED)
+   u_npu_addr_gen/c0_ibuf_raddr_reg[3][2]/D
+                                8.90           9.34 r        -0.44  (VIOLATED)
+   u_npu_addr_gen/c0_ibuf_raddr_reg[2][4]/D
+                                8.90           9.34 r        -0.44  (VIOLATED)
+   u_compute_sequencer/p_batch_idx_q_reg[15]/D
+                                8.90           9.34 r        -0.44  (VIOLATED)
+   u_npu_addr_gen/c0_ibuf_raddr_reg[3][3]/D
+                                8.90           9.34 r        -0.43  (VIOLATED)
+   mem_arlen[12]                8.00           8.43 f        -0.43  (VIOLATED)
+   u_npu_mem_engine/rgb_payload_accepted_q_reg[26]/D
+                                8.81           9.23 f        -0.42  (VIOLATED)
+   u_npu_mem_engine/rgb_payload_accepted_q_reg[27]/D
+                                8.81           9.23 f        -0.42  (VIOLATED)
+   u_npu_mem_engine/rgb_payload_accepted_q_reg[28]/D
+                                8.81           9.23 f        -0.42  (VIOLATED)
+   u_npu_mem_engine/rgb_payload_accepted_q_reg[29]/D
+                                8.81           9.23 f        -0.42  (VIOLATED)
+   u_npu_addr_gen/c0_ibuf_raddr_reg[7][0]/D
+                                8.90           9.32 r        -0.42  (VIOLATED)
+   u_compute_sequencer/p_batch_idx_q_reg[1]/D
+                                8.86           9.27 r        -0.41  (VIOLATED)
+   u_npu_mem_engine/rgb_raw_byte_index_q_reg[13]/D
+                                8.81           9.22 f        -0.41  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[7][22]/D
+                                8.87           9.28 f        -0.41  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_count_q_reg[0]/D
+                                8.81           9.22 f        -0.41  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_count_q_reg[1]/D
+                                8.81           9.22 f        -0.41  (VIOLATED)
+   u_npu_mem_engine/rgb_payload_accepted_q_reg[7]/D
+                                8.81           9.22 f        -0.41  (VIOLATED)
+   u_npu_mem_engine/rgb_payload_accepted_q_reg[14]/D
+                                8.81           9.22 f        -0.41  (VIOLATED)
+   u_npu_mem_engine/rgb_payload_accepted_q_reg[22]/D
+                                8.81           9.22 f        -0.41  (VIOLATED)
+   u_npu_mem_engine/rgb_payload_accepted_q_reg[23]/D
+                                8.81           9.22 f        -0.41  (VIOLATED)
+   u_npu_mem_engine/rgb_payload_accepted_q_reg[24]/D
+                                8.81           9.22 f        -0.41  (VIOLATED)
+   u_npu_mem_engine/rgb_payload_accepted_q_reg[25]/D
+                                8.81           9.22 f        -0.41  (VIOLATED)
+   u_npu_mem_engine/rgb_raw_byte_index_q_reg[2]/D
+                                8.81           9.22 f        -0.41  (VIOLATED)
+   u_npu_mem_engine/rgb_raw_byte_index_q_reg[3]/D
+                                8.81           9.22 f        -0.41  (VIOLATED)
+   u_npu_mem_engine/rgb_raw_byte_index_q_reg[4]/D
+                                8.81           9.22 f        -0.41  (VIOLATED)
+   u_npu_mem_engine/rgb_raw_byte_index_q_reg[5]/D
+                                8.81           9.22 f        -0.41  (VIOLATED)
+   u_npu_mem_engine/rgb_raw_byte_index_q_reg[6]/D
+                                8.81           9.22 f        -0.41  (VIOLATED)
+   u_npu_mem_engine/rgb_raw_byte_index_q_reg[7]/D
+                                8.81           9.22 f        -0.41  (VIOLATED)
+   u_npu_mem_engine/rgb_raw_byte_index_q_reg[8]/D
+                                8.81           9.22 f        -0.41  (VIOLATED)
+   u_npu_mem_engine/rgb_raw_byte_index_q_reg[9]/D
+                                8.81           9.22 f        -0.41  (VIOLATED)
+   u_npu_mem_engine/rgb_raw_byte_index_q_reg[10]/D
+                                8.81           9.22 f        -0.41  (VIOLATED)
+   u_npu_mem_engine/rgb_raw_byte_index_q_reg[11]/D
+                                8.81           9.22 f        -0.41  (VIOLATED)
+   u_npu_mem_engine/rgb_raw_byte_index_q_reg[12]/D
+                                8.81           9.22 f        -0.41  (VIOLATED)
+   u_npu_mem_engine/rgb_raw_byte_index_q_reg[14]/D
+                                8.81           9.22 f        -0.41  (VIOLATED)
+   u_npu_mem_engine/rgb_raw_byte_index_q_reg[16]/D
+                                8.81           9.22 f        -0.41  (VIOLATED)
+   u_npu_mem_engine/rgb_raw_byte_index_q_reg[17]/D
+                                8.81           9.22 f        -0.41  (VIOLATED)
+   u_npu_mem_engine/rgb_raw_byte_index_q_reg[20]/D
+                                8.81           9.22 f        -0.41  (VIOLATED)
+   u_npu_mem_engine/rgb_raw_byte_index_q_reg[21]/D
+                                8.81           9.22 f        -0.41  (VIOLATED)
+   u_npu_mem_engine/rgb_raw_byte_index_q_reg[22]/D
+                                8.81           9.22 f        -0.41  (VIOLATED)
+   u_npu_mem_engine/rgb_raw_byte_index_q_reg[25]/D
+                                8.81           9.22 f        -0.41  (VIOLATED)
+   u_npu_mem_engine/rgb_raw_byte_index_q_reg[27]/D
+                                8.81           9.22 f        -0.41  (VIOLATED)
+   u_npu_mem_engine/rgb_raw_byte_index_q_reg[28]/D
+                                8.81           9.22 f        -0.41  (VIOLATED)
+   u_npu_mem_engine/rgb_raw_byte_index_q_reg[30]/D
+                                8.81           9.22 f        -0.41  (VIOLATED)
+   u_npu_mem_engine/rgb_raw_byte_index_q_reg[31]/D
+                                8.81           9.22 f        -0.41  (VIOLATED)
+   u_npu_addr_gen/c0_ibuf_raddr_reg[0][2]/D
+                                8.90           9.31 r        -0.41  (VIOLATED)
+   u_compute_sequencer/p_batch_idx_q_reg[14]/D
+                                8.91           9.31 r        -0.41  (VIOLATED)
+   u_npu_addr_gen/c0_ibuf_raddr_reg[3][0]/D
+                                8.90           9.31 r        -0.41  (VIOLATED)
+   u_npu_addr_gen/c0_ibuf_raddr_reg[4][5]/D
+                                8.85           9.25 f        -0.41  (VIOLATED)
+   u_npu_addr_gen/c0_ibuf_raddr_reg[5][1]/D
+                                8.84           9.25 f        -0.41  (VIOLATED)
+   u_npu_addr_gen/c0_ibuf_raddr_reg[7][3]/D
+                                8.83           9.24 f        -0.41  (VIOLATED)
+   u_npu_addr_gen/c0_ibuf_raddr_reg[7][1]/D
+                                8.83           9.24 f        -0.41  (VIOLATED)
+   u_npu_addr_gen/c0_ibuf_raddr_reg[7][2]/D
+                                8.83           9.24 f        -0.40  (VIOLATED)
+   u_npu_addr_gen/c0_ibuf_raddr_reg[6][1]/D
+                                8.90           9.30 r        -0.40  (VIOLATED)
+   u_npu_addr_gen/c0_ibuf_raddr_reg[7][5]/D
+                                8.90           9.30 r        -0.40  (VIOLATED)
+   u_npu_addr_gen/c0_ibuf_raddr_reg[6][3]/D
+                                8.90           9.30 r        -0.40  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[1][23]/D
+                                8.87           9.27 f        -0.40  (VIOLATED)
+   u_npu_addr_gen/c0_ibuf_raddr_reg[0][3]/D
+                                8.90           9.30 r        -0.40  (VIOLATED)
+   u_npu_addr_gen/c0_ibuf_raddr_reg[0][4]/D
+                                8.90           9.30 r        -0.40  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_count_q_reg[2]/D
+                                8.83           9.23 f        -0.39  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_count_q_reg[3]/D
+                                8.83           9.23 f        -0.39  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_count_q_reg[4]/D
+                                8.83           9.23 f        -0.39  (VIOLATED)
+   u_npu_mem_engine/rgb_payload_accepted_q_reg[0]/D
+                                8.83           9.23 f        -0.39  (VIOLATED)
+   u_npu_mem_engine/rgb_payload_accepted_q_reg[1]/D
+                                8.83           9.23 f        -0.39  (VIOLATED)
+   u_npu_mem_engine/rgb_payload_accepted_q_reg[2]/D
+                                8.83           9.23 f        -0.39  (VIOLATED)
+   u_npu_mem_engine/rgb_payload_accepted_q_reg[3]/D
+                                8.83           9.23 f        -0.39  (VIOLATED)
+   u_npu_mem_engine/rgb_payload_accepted_q_reg[4]/D
+                                8.83           9.23 f        -0.39  (VIOLATED)
+   u_npu_mem_engine/rgb_payload_accepted_q_reg[5]/D
+                                8.83           9.23 f        -0.39  (VIOLATED)
+   u_npu_mem_engine/rgb_payload_accepted_q_reg[6]/D
+                                8.83           9.23 f        -0.39  (VIOLATED)
+   u_npu_mem_engine/rgb_payload_accepted_q_reg[8]/D
+                                8.83           9.23 f        -0.39  (VIOLATED)
+   u_npu_mem_engine/rgb_payload_accepted_q_reg[9]/D
+                                8.83           9.23 f        -0.39  (VIOLATED)
+   u_npu_mem_engine/rgb_payload_accepted_q_reg[10]/D
+                                8.83           9.23 f        -0.39  (VIOLATED)
+   u_npu_mem_engine/rgb_payload_accepted_q_reg[11]/D
+                                8.83           9.23 f        -0.39  (VIOLATED)
+   u_npu_mem_engine/rgb_payload_accepted_q_reg[12]/D
+                                8.83           9.23 f        -0.39  (VIOLATED)
+   u_npu_mem_engine/rgb_payload_accepted_q_reg[13]/D
+                                8.83           9.23 f        -0.39  (VIOLATED)
+   u_npu_mem_engine/rgb_payload_accepted_q_reg[15]/D
+                                8.83           9.23 f        -0.39  (VIOLATED)
+   u_npu_mem_engine/rgb_payload_accepted_q_reg[16]/D
+                                8.83           9.23 f        -0.39  (VIOLATED)
+   u_npu_mem_engine/rgb_payload_accepted_q_reg[17]/D
+                                8.83           9.23 f        -0.39  (VIOLATED)
+   u_npu_mem_engine/rgb_payload_accepted_q_reg[18]/D
+                                8.83           9.23 f        -0.39  (VIOLATED)
+   u_npu_mem_engine/rgb_payload_accepted_q_reg[19]/D
+                                8.83           9.23 f        -0.39  (VIOLATED)
+   u_npu_mem_engine/rgb_payload_accepted_q_reg[20]/D
+                                8.83           9.23 f        -0.39  (VIOLATED)
+   u_npu_mem_engine/rgb_payload_accepted_q_reg[21]/D
+                                8.83           9.23 f        -0.39  (VIOLATED)
+   u_npu_mem_engine/rgb_raw_byte_index_q_reg[15]/D
+                                8.83           9.23 f        -0.39  (VIOLATED)
+   u_npu_mem_engine/rgb_raw_byte_index_q_reg[18]/D
+                                8.83           9.23 f        -0.39  (VIOLATED)
+   u_npu_mem_engine/rgb_raw_byte_index_q_reg[19]/D
+                                8.83           9.23 f        -0.39  (VIOLATED)
+   u_npu_mem_engine/rgb_raw_byte_index_q_reg[23]/D
+                                8.83           9.23 f        -0.39  (VIOLATED)
+   u_npu_mem_engine/rgb_raw_byte_index_q_reg[24]/D
+                                8.83           9.23 f        -0.39  (VIOLATED)
+   u_npu_mem_engine/rgb_raw_byte_index_q_reg[26]/D
+                                8.83           9.23 f        -0.39  (VIOLATED)
+   u_npu_mem_engine/rgb_raw_byte_index_q_reg[29]/D
+                                8.83           9.23 f        -0.39  (VIOLATED)
+   u_npu_addr_gen/c0_ibuf_raddr_reg[1][1]/D
+                                8.85           9.24 f        -0.39  (VIOLATED)
+   mem_arlen[14]                8.00           8.38 f        -0.38  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[1][21]/D
+                                8.87           9.23 f        -0.37  (VIOLATED)
+   u_npu_addr_gen/c0_ibuf_raddr_reg[0][1]/D
+                                8.90           9.27 r        -0.37  (VIOLATED)
+   u_compute_sequencer/kh_quot_q_reg[2]/D
+                                8.85           9.22 f        -0.36  (VIOLATED)
+   u_compute_sequencer/p_batch_idx_q_reg[2]/D
+                                8.90           9.26 r        -0.36  (VIOLATED)
+   u_compute_sequencer/kh_quot_q_reg[1]/D
+                                8.85           9.22 f        -0.36  (VIOLATED)
+   u_npu_addr_gen/c0_ibuf_raddr_reg[2][5]/D
+                                8.90           9.26 r        -0.36  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[0][31]/D
+                                8.87           9.22 f        -0.36  (VIOLATED)
+   u_npu_mem_engine/ibuf_bank_count_q_reg[0][0]/D
+                                8.91           9.26 r        -0.36  (VIOLATED)
+   u_npu_addr_gen/c0_ibuf_raddr_reg[1][0]/D
+                                8.90           9.25 r        -0.35  (VIOLATED)
+   u_npu_addr_gen/c0_ibuf_raddr_reg[6][5]/D
+                                8.91           9.26 r        -0.35  (VIOLATED)
+   u_npu_addr_gen/c0_ibuf_raddr_reg[2][0]/D
+                                8.90           9.25 r        -0.35  (VIOLATED)
+   u_npu_mem_engine/ibuf_bank_count_q_reg[2][0]/D
+                                8.91           9.26 r        -0.35  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[7][20]/D
+                                8.87           9.22 f        -0.35  (VIOLATED)
+   u_npu_mem_engine/ibuf_bank_count_q_reg[3][0]/D
+                                8.86           9.21 f        -0.35  (VIOLATED)
+   mem_arlen[11]                8.00           8.35 f        -0.35  (VIOLATED)
+   u_npu_addr_gen/c0_ibuf_raddr_reg[5][0]/D
+                                8.90           9.24 r        -0.35  (VIOLATED)
+   u_npu_addr_gen/c0_ibuf_raddr_reg[4][0]/D
+                                8.90           9.24 r        -0.35  (VIOLATED)
+   u_npu_mem_engine/ibuf_bank_count_q_reg[7][0]/D
+                                8.86           9.21 f        -0.34  (VIOLATED)
+   u_npu_addr_gen/c0_ibuf_raddr_reg[6][0]/D
+                                8.90           9.24 r        -0.34  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[2][31]/D
+                                8.87           9.21 f        -0.34  (VIOLATED)
+   u_npu_mem_engine/rgb_payload_bytes_q_reg[15]/D
+                                8.86           9.20 f        -0.34  (VIOLATED)
+   u_npu_mem_engine/ibuf_bank_count_q_reg[1][0]/D
+                                8.86           9.20 f        -0.33  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[4][31]/D
+                                8.87           9.20 f        -0.33  (VIOLATED)
+   u_npu_addr_gen/c0_ibuf_raddr_reg[3][5]/D
+                                8.85           9.18 f        -0.33  (VIOLATED)
+   u_npu_mem_engine/ibuf_bank_count_q_reg[4][0]/D
+                                8.89           9.22 r        -0.33  (VIOLATED)
+   u_compute_sequencer/p_batch_idx_q_reg[0]/D
+                                8.86           9.19 r        -0.33  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[6][25]/D
+                                8.87           9.20 f        -0.33  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[5][26]/D
+                                8.87           9.19 f        -0.33  (VIOLATED)
+   u_compute_sequencer/kw_quot_q_reg[7]/D
+                                8.82           9.15 f        -0.33  (VIOLATED)
+   u_compute_sequencer/kh_quot_q_reg[0]/D
+                                8.86           9.19 f        -0.33  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[4][24]/D
+                                8.87           9.19 f        -0.33  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[5][31]/D
+                                8.87           9.19 f        -0.32  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[5][28]/D
+                                8.87           9.19 f        -0.32  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[7][27]/D
+                                8.87           9.19 f        -0.32  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[5][30]/D
+                                8.87           9.19 f        -0.32  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[1][24]/D
+                                8.87           9.19 f        -0.32  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[5][27]/D
+                                8.87           9.19 f        -0.32  (VIOLATED)
+   u_npu_mem_engine/ibuf_bank_count_q_reg[6][0]/D
+                                8.86           9.18 f        -0.32  (VIOLATED)
+   u_npu_mem_engine/ibuf_bank_count_q_reg[5][0]/D
+                                8.86           9.18 f        -0.32  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[5][0]/D
+                                8.91           9.22 r        -0.31  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[5][1]/D
+                                8.91           9.22 r        -0.31  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[5][2]/D
+                                8.91           9.22 r        -0.31  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[5][3]/D
+                                8.91           9.22 r        -0.31  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[5][4]/D
+                                8.91           9.22 r        -0.31  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[5][5]/D
+                                8.91           9.22 r        -0.31  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[5][6]/D
+                                8.91           9.22 r        -0.31  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[5][7]/D
+                                8.91           9.22 r        -0.31  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[5][8]/D
+                                8.91           9.22 r        -0.31  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[5][9]/D
+                                8.91           9.22 r        -0.31  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[5][10]/D
+                                8.91           9.22 r        -0.31  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[7][23]/D
+                                8.87           9.18 f        -0.31  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[7][25]/D
+                                8.87           9.18 f        -0.31  (VIOLATED)
+   mem_araddr[25]               8.00           8.31 f        -0.31  (VIOLATED)
+   u_npu_addr_gen/c0_ibuf_raddr_reg[0][5]/D
+                                8.90           9.21 r        -0.31  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[5][11]/D
+                                8.91           9.22 r        -0.31  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[5][12]/D
+                                8.91           9.22 r        -0.31  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[5][13]/D
+                                8.91           9.22 r        -0.31  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[5][14]/D
+                                8.91           9.22 r        -0.31  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[5][15]/D
+                                8.91           9.22 r        -0.31  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[5][16]/D
+                                8.91           9.22 r        -0.31  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[5][17]/D
+                                8.91           9.22 r        -0.31  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[5][18]/D
+                                8.91           9.22 r        -0.31  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[5][19]/D
+                                8.91           9.22 r        -0.31  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[5][20]/D
+                                8.91           9.22 r        -0.31  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[5][21]/D
+                                8.91           9.22 r        -0.31  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[5][22]/D
+                                8.91           9.22 r        -0.31  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[5][23]/D
+                                8.91           9.22 r        -0.31  (VIOLATED)
+   u_compute_sequencer/p_batch_idx_q_reg[5]/D
+                                8.84           9.14 f        -0.31  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[5][24]/D
+                                8.91           9.22 r        -0.30  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[5][25]/D
+                                8.91           9.22 r        -0.30  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[1][26]/D
+                                8.87           9.17 f        -0.30  (VIOLATED)
+   u_compute_sequencer/p_batch_idx_q_reg[3]/D
+                                8.84           9.14 f        -0.30  (VIOLATED)
+   u_compute_sequencer/p_batch_idx_q_reg[7]/D
+                                8.84           9.14 f        -0.30  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[5][29]/D
+                                8.81           9.11 f        -0.29  (VIOLATED)
+   u_compute_sequencer/p_batch_idx_q_reg[4]/D
+                                8.85           9.14 f        -0.29  (VIOLATED)
+   mem_arlen[15]                8.00           8.29 f        -0.29  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[0][26]/D
+                                8.87           9.16 f        -0.29  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[1][31]/D
+                                8.87           9.16 f        -0.29  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[0][23]/D
+                                8.87           9.15 f        -0.29  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[7][31]/D
+                                8.87           9.14 f        -0.28  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[0][30]/D
+                                8.87           9.14 f        -0.27  (VIOLATED)
+   u_compute_sequencer/p_batch_idx_q_reg[9]/D
+                                8.82           9.10 f        -0.27  (VIOLATED)
+   u_npu_addr_gen/c0_ibuf_raddr_reg[5][5]/D
+                                8.85           9.12 f        -0.27  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[1][22]/D
+                                8.86           9.13 f        -0.27  (VIOLATED)
+   u_compute_sequencer/p_batch_idx_q_reg[6]/D
+                                8.85           9.12 f        -0.27  (VIOLATED)
+   u_compute_sequencer/p_batch_idx_q_reg[8]/D
+                                8.85           9.12 f        -0.27  (VIOLATED)
+   u_compute_sequencer/p_batch_idx_q_reg[11]/D
+                                8.83           9.09 f        -0.26  (VIOLATED)
+   u_compute_sequencer/kw_quot_q_reg[6]/D
+                                8.83           9.09 f        -0.26  (VIOLATED)
+   u_npu_addr_gen/c0_ibuf_raddr_reg[4][1]/D
+                                8.91           9.17 r        -0.26  (VIOLATED)
+   u_npu_addr_gen/c0_ibuf_raddr_reg[4][4]/D
+                                8.91           9.17 r        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[0]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[1]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[2]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[3]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[4]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[5]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[6]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[7]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[8]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[9]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[10]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[11]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[12]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[13]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[14]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[15]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[16]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[17]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[18]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[19]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[20]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[21]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[22]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[23]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[32]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[33]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[34]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[35]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[36]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[37]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[38]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[39]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[40]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[41]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[42]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[43]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[44]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[45]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[46]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[47]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[48]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[49]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[50]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[51]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[52]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[53]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[54]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[55]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[56]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[57]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[58]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[59]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[60]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[61]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[62]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[63]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[64]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[65]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[66]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[67]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[68]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[69]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[70]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[71]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[80]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[81]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[82]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[83]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[84]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[85]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[86]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[87]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[88]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[89]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[90]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[91]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[92]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[93]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[94]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[95]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[96]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[97]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[98]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[99]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[100]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[101]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[102]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[103]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[24]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[25]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[26]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[27]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[28]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[29]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[30]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[31]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[72]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[73]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[74]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[75]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[76]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[77]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[78]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[79]/D
+                                8.85           9.11 f        -0.26  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[6][24]/D
+                                8.87           9.12 f        -0.26  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[2][30]/D
+                                8.87           9.12 f        -0.26  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[2][25]/D
+                                8.87           9.12 f        -0.25  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[4][30]/D
+                                8.87           9.12 f        -0.25  (VIOLATED)
+   mem_araddr[24]               8.00           8.25 r        -0.25  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[120]/D
+                                8.85           9.10 f        -0.25  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[121]/D
+                                8.85           9.10 f        -0.25  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[122]/D
+                                8.85           9.10 f        -0.25  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[123]/D
+                                8.85           9.10 f        -0.25  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[124]/D
+                                8.85           9.10 f        -0.25  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[125]/D
+                                8.85           9.10 f        -0.25  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[126]/D
+                                8.85           9.10 f        -0.25  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[127]/D
+                                8.85           9.10 f        -0.25  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[7][21]/D
+                                8.87           9.11 f        -0.25  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[104]/D
+                                8.85           9.09 f        -0.24  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[105]/D
+                                8.85           9.09 f        -0.24  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[106]/D
+                                8.85           9.09 f        -0.24  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[107]/D
+                                8.85           9.09 f        -0.24  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[108]/D
+                                8.85           9.09 f        -0.24  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[109]/D
+                                8.85           9.09 f        -0.24  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[110]/D
+                                8.85           9.09 f        -0.24  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[111]/D
+                                8.85           9.09 f        -0.24  (VIOLATED)
+   mem_arlen[5]                 8.00           8.24 r        -0.24  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[112]/D
+                                8.86           9.09 f        -0.24  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[113]/D
+                                8.86           9.09 f        -0.24  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[114]/D
+                                8.86           9.09 f        -0.24  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[115]/D
+                                8.86           9.09 f        -0.24  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[116]/D
+                                8.86           9.09 f        -0.24  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[117]/D
+                                8.86           9.09 f        -0.24  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[118]/D
+                                8.86           9.09 f        -0.24  (VIOLATED)
+   u_npu_mem_engine/rgb_fifo_q_reg[119]/D
+                                8.86           9.09 f        -0.24  (VIOLATED)
+   u_compute_sequencer/kw_quot_q_reg[1]/D
+                                8.85           9.08 f        -0.24  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[1][20]/D
+                                8.86           9.09 f        -0.23  (VIOLATED)
+   u_compute_sequencer/kw_quot_q_reg[2]/D
+                                8.85           9.08 f        -0.23  (VIOLATED)
+   mem_awaddr[30]               8.00           8.23 r        -0.23  (VIOLATED)
+   u_compute_sequencer/kw_quot_q_reg[3]/D
+                                8.85           9.07 f        -0.23  (VIOLATED)
+   u_compute_sequencer/kw_quot_q_reg[4]/D
+                                8.85           9.07 f        -0.22  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[7][19]/D
+                                8.86           9.08 f        -0.22  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[6][31]/D
+                                8.87           9.09 f        -0.22  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[4][28]/D
+                                8.86           9.08 f        -0.22  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[6][23]/D
+                                8.86           9.08 f        -0.22  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[4][26]/D
+                                8.86           9.08 f        -0.22  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[4][27]/D
+                                8.86           9.08 f        -0.22  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[6][29]/D
+                                8.87           9.08 f        -0.22  (VIOLATED)
+   u_compute_sequencer/p_batch_idx_q_reg[10]/D
+                                8.90           9.12 r        -0.21  (VIOLATED)
+   u_compute_sequencer/p_batch_idx_q_reg[13]/D
+                                8.90           9.11 r        -0.21  (VIOLATED)
+   u_compute_sequencer/p_batch_idx_q_reg[12]/D
+                                8.90           9.12 r        -0.21  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[6][28]/D
+                                8.87           9.08 f        -0.21  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[6][27]/D
+                                8.87           9.08 f        -0.21  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[7][1]/D
+                                8.91           9.12 r        -0.21  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[7][3]/D
+                                8.91           9.12 r        -0.21  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[7][8]/D
+                                8.91           9.12 r        -0.21  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[7][9]/D
+                                8.91           9.12 r        -0.21  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[7][10]/D
+                                8.91           9.12 r        -0.21  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[7][12]/D
+                                8.91           9.12 r        -0.21  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[7][13]/D
+                                8.91           9.12 r        -0.21  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[7][14]/D
+                                8.91           9.12 r        -0.21  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[7][15]/D
+                                8.91           9.12 r        -0.21  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[7][17]/D
+                                8.91           9.12 r        -0.21  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[0][22]/D
+                                8.86           9.06 f        -0.20  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[0][21]/D
+                                8.86           9.06 f        -0.20  (VIOLATED)
+   mem_araddr[23]               8.00           8.20 r        -0.20  (VIOLATED)
+   mem_arlen[10]                8.00           8.20 f        -0.20  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[4][23]/D
+                                8.86           9.06 f        -0.20  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[0][20]/D
+                                8.86           9.05 f        -0.19  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[0][19]/D
+                                8.86           9.05 f        -0.19  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[6][7]/D
+                                8.91           9.10 r        -0.19  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[6][8]/D
+                                8.91           9.10 r        -0.19  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[6][9]/D
+                                8.91           9.10 r        -0.19  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[6][10]/D
+                                8.91           9.10 r        -0.19  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[6][14]/D
+                                8.91           9.09 r        -0.19  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[6][15]/D
+                                8.91           9.09 r        -0.19  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[6][16]/D
+                                8.91           9.09 r        -0.19  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[6][18]/D
+                                8.91           9.09 r        -0.19  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[6][1]/D
+                                8.91           9.09 r        -0.19  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[6][2]/D
+                                8.91           9.09 r        -0.19  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[6][3]/D
+                                8.91           9.09 r        -0.19  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[6][5]/D
+                                8.91           9.09 r        -0.19  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[6][0]/D
+                                8.91           9.09 r        -0.19  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[6][4]/D
+                                8.91           9.09 r        -0.19  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[6][6]/D
+                                8.91           9.09 r        -0.19  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[1][19]/D
+                                8.86           9.05 f        -0.19  (VIOLATED)
+   u_npu_controller/load_c_base_reg[14]/D
+                                8.84           9.03 f        -0.19  (VIOLATED)
+   u_npu_controller/load_c_base_reg[7]/D
+                                8.84           9.03 f        -0.19  (VIOLATED)
+   u_npu_controller/load_c_base_reg[4]/D
+                                8.84           9.03 f        -0.19  (VIOLATED)
+   u_compute_sequencer/kh_rem_q_reg[4]/D
+                                8.84           9.03 f        -0.19  (VIOLATED)
+   u_compute_sequencer/kh_rem_q_reg[2]/D
+                                8.84           9.03 f        -0.19  (VIOLATED)
+   u_compute_sequencer/kh_rem_q_reg[6]/D
+                                8.84           9.03 f        -0.19  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[2][24]/D
+                                8.87           9.05 f        -0.19  (VIOLATED)
+   u_compute_sequencer/kh_rem_q_reg[5]/D
+                                8.84           9.03 f        -0.19  (VIOLATED)
+   u_npu_controller/load_c_base_reg[3]/D
+                                8.84           9.03 f        -0.18  (VIOLATED)
+   u_npu_controller/load_c_base_reg[9]/D
+                                8.84           9.03 f        -0.18  (VIOLATED)
+   u_npu_controller/load_c_base_reg[10]/D
+                                8.84           9.03 f        -0.18  (VIOLATED)
+   u_npu_controller/load_c_base_reg[11]/D
+                                8.84           9.03 f        -0.18  (VIOLATED)
+   u_npu_controller/load_c_base_reg[15]/D
+                                8.84           9.03 f        -0.18  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[1][6]/D
+                                8.91           9.09 r        -0.18  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[1][7]/D
+                                8.91           9.09 r        -0.18  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[1][10]/D
+                                8.91           9.09 r        -0.18  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[1][11]/D
+                                8.91           9.09 r        -0.18  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[1][12]/D
+                                8.91           9.09 r        -0.18  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[1][15]/D
+                                8.91           9.09 r        -0.18  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[1][17]/D
+                                8.91           9.09 r        -0.18  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[1][18]/D
+                                8.91           9.09 r        -0.18  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[1][0]/D
+                                8.91           9.09 r        -0.18  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[1][1]/D
+                                8.91           9.09 r        -0.18  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[1][2]/D
+                                8.91           9.09 r        -0.18  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[1][4]/D
+                                8.91           9.09 r        -0.18  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[1][13]/D
+                                8.91           9.09 r        -0.18  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[1][8]/D
+                                8.91           9.09 r        -0.18  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[1][14]/D
+                                8.91           9.09 r        -0.18  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[1][5]/D
+                                8.91           9.09 r        -0.18  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[1][9]/D
+                                8.91           9.09 r        -0.18  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[1][3]/D
+                                8.91           9.09 r        -0.18  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[1][16]/D
+                                8.91           9.09 r        -0.18  (VIOLATED)
+   u_compute_sequencer/kh_rem_q_reg[1]/D
+                                8.84           9.03 f        -0.18  (VIOLATED)
+   u_compute_sequencer/kh_rem_q_reg[3]/D
+                                8.85           9.03 f        -0.18  (VIOLATED)
+   u_npu_mem_engine/rgb_payload_bytes_q_reg[14]/D
+                                8.86           9.04 f        -0.18  (VIOLATED)
+   u_compute_sequencer/kh_rem_q_reg[7]/D
+                                8.90           9.07 r        -0.18  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[7][0]/D
+                                8.91           9.08 r        -0.18  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[7][2]/D
+                                8.91           9.08 r        -0.18  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[7][4]/D
+                                8.91           9.08 r        -0.18  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[7][5]/D
+                                8.91           9.08 r        -0.18  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[7][6]/D
+                                8.91           9.08 r        -0.18  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[7][7]/D
+                                8.91           9.08 r        -0.18  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[7][11]/D
+                                8.91           9.08 r        -0.18  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[7][16]/D
+                                8.91           9.08 r        -0.18  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[7][18]/D
+                                8.91           9.08 r        -0.18  (VIOLATED)
+   mem_arlen[3]                 8.00           8.17 r        -0.17  (VIOLATED)
+   u_npu_controller/load_bank_reg/D
+                                8.85           9.02 f        -0.17  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[6][21]/D
+                                8.86           9.03 f        -0.17  (VIOLATED)
+   mem_araddr[21]               8.00           8.17 f        -0.17  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[3][0]/D
+                                8.91           9.08 r        -0.17  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[3][4]/D
+                                8.91           9.08 r        -0.17  (VIOLATED)
+   mem_araddr[18]               8.00           8.17 r        -0.17  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[3][1]/D
+                                8.91           9.08 r        -0.17  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[3][3]/D
+                                8.91           9.08 r        -0.17  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[3][5]/D
+                                8.91           9.08 r        -0.17  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[3][7]/D
+                                8.91           9.08 r        -0.17  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[3][9]/D
+                                8.91           9.08 r        -0.17  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[3][10]/D
+                                8.91           9.08 r        -0.17  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[3][11]/D
+                                8.91           9.08 r        -0.17  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[3][12]/D
+                                8.91           9.08 r        -0.17  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[3][13]/D
+                                8.91           9.08 r        -0.17  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[3][14]/D
+                                8.91           9.08 r        -0.17  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[3][15]/D
+                                8.91           9.08 r        -0.17  (VIOLATED)
+   mem_araddr[19]               8.00           8.17 r        -0.17  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[3][8]/D
+                                8.91           9.07 r        -0.17  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[3][2]/D
+                                8.91           9.07 r        -0.16  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[3][6]/D
+                                8.91           9.07 r        -0.16  (VIOLATED)
+   u_npu_controller/load_c_base_reg[5]/D
+                                8.84           8.99 f        -0.16  (VIOLATED)
+   u_npu_controller/load_c_base_reg[6]/D
+                                8.84           8.99 f        -0.16  (VIOLATED)
+   u_npu_controller/load_c_base_reg[8]/D
+                                8.84           8.99 f        -0.16  (VIOLATED)
+   u_npu_controller/load_c_base_reg[12]/D
+                                8.83           8.99 f        -0.16  (VIOLATED)
+   u_npu_controller/load_c_base_reg[13]/D
+                                8.83           8.99 f        -0.16  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[3][16]/D
+                                8.91           9.07 r        -0.16  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[3][17]/D
+                                8.91           9.07 r        -0.16  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[3][18]/D
+                                8.91           9.07 r        -0.16  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[3][19]/D
+                                8.91           9.07 r        -0.16  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[3][20]/D
+                                8.91           9.07 r        -0.16  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[3][21]/D
+                                8.91           9.07 r        -0.16  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[3][22]/D
+                                8.91           9.07 r        -0.16  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[3][23]/D
+                                8.91           9.07 r        -0.16  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[3][24]/D
+                                8.91           9.07 r        -0.16  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[6][11]/D
+                                8.91           9.06 r        -0.15  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[6][12]/D
+                                8.91           9.06 r        -0.15  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[6][13]/D
+                                8.91           9.06 r        -0.15  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[6][17]/D
+                                8.91           9.06 r        -0.15  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[6][19]/D
+                                8.91           9.06 r        -0.15  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[6][20]/D
+                                8.91           9.06 r        -0.15  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[6][22]/D
+                                8.91           9.06 r        -0.15  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[6][26]/D
+                                8.91           9.06 r        -0.15  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[6][30]/D
+                                8.91           9.06 r        -0.15  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[2][28]/D
+                                8.86           9.01 f        -0.15  (VIOLATED)
+   u_npu_addr_gen/meta_rih_reg[1][1]/D
+                                8.86           9.01 r        -0.15  (VIOLATED)
+   u_npu_mem_engine/rgb_pixel_q_reg[15]/D
+                                8.84           8.99 f        -0.15  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[2][27]/D
+                                8.86           9.01 f        -0.15  (VIOLATED)
+   u_compute_sequencer/kh_rem_q_reg[0]/D
+                                8.85           9.00 f        -0.15  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[2][23]/D
+                                8.87           9.02 f        -0.15  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[2][21]/D
+                                8.86           9.01 f        -0.15  (VIOLATED)
+   mem_araddr[20]               8.00           8.14 f        -0.14  (VIOLATED)
+   mem_araddr[22]               8.00           8.14 f        -0.14  (VIOLATED)
+   u_compute_sequencer/ic_idx_q_reg[1]/D
+                                8.84           8.98 f        -0.14  (VIOLATED)
+   mem_arlen[9]                 8.00           8.13 r        -0.13  (VIOLATED)
+   mem_arlen[7]                 8.00           8.13 r        -0.13  (VIOLATED)
+   u_npu_addr_gen/meta_rih_reg[1][0]/D
+                                8.86           8.99 r        -0.13  (VIOLATED)
+   mem_arlen[8]                 8.00           8.13 r        -0.13  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[4][5]/D
+                                8.91           9.04 r        -0.13  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[4][7]/D
+                                8.91           9.04 r        -0.13  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[4][9]/D
+                                8.91           9.04 r        -0.13  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[4][10]/D
+                                8.91           9.04 r        -0.13  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[4][11]/D
+                                8.91           9.04 r        -0.13  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[4][15]/D
+                                8.91           9.04 r        -0.13  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[4][0]/D
+                                8.91           9.03 r        -0.13  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[4][1]/D
+                                8.91           9.03 r        -0.13  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[4][2]/D
+                                8.91           9.03 r        -0.13  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[4][3]/D
+                                8.91           9.03 r        -0.13  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[4][4]/D
+                                8.91           9.03 r        -0.13  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[4][6]/D
+                                8.91           9.03 r        -0.13  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[4][8]/D
+                                8.91           9.03 r        -0.13  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[4][12]/D
+                                8.91           9.03 r        -0.13  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[4][13]/D
+                                8.91           9.03 r        -0.13  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[4][14]/D
+                                8.91           9.03 r        -0.13  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[4][16]/D
+                                8.91           9.03 r        -0.13  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[4][18]/D
+                                8.91           9.03 r        -0.13  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[4][25]/D
+                                8.91           9.03 r        -0.13  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[4][17]/D
+                                8.91           9.03 r        -0.13  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[4][19]/D
+                                8.91           9.03 r        -0.13  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[4][29]/D
+                                8.91           9.03 r        -0.13  (VIOLATED)
+   u_npu_addr_gen/meta_rih_reg[1][6]/D
+                                8.90           9.02 r        -0.12  (VIOLATED)
+   u_compute_sequencer/kw_quot_q_reg[0]/D
+                                8.91           9.03 r        -0.12  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[2][22]/D
+                                8.86           8.97 f        -0.11  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[4][22]/D
+                                8.86           8.97 f        -0.11  (VIOLATED)
+   mem_arlen[4]                 8.00           8.10 f        -0.10  (VIOLATED)
+   u_input_buffer/row_base_reg[1][0][48][0]/D
+                                8.88           8.98 f        -0.10  (VIOLATED)
+   u_input_buffer/row_base_reg[1][0][48][1]/D
+                                8.88           8.98 f        -0.10  (VIOLATED)
+   u_input_buffer/row_base_reg[1][1][48][0]/D
+                                8.88           8.98 f        -0.10  (VIOLATED)
+   u_input_buffer/row_base_reg[1][1][48][1]/D
+                                8.88           8.98 f        -0.10  (VIOLATED)
+   u_input_buffer/row_base_reg[1][1][48][3]/D
+                                8.88           8.98 f        -0.10  (VIOLATED)
+   u_input_buffer/row_base_reg[1][1][48][4]/D
+                                8.88           8.98 f        -0.10  (VIOLATED)
+   u_input_buffer/row_base_reg[1][2][48][0]/D
+                                8.88           8.98 f        -0.10  (VIOLATED)
+   u_input_buffer/row_base_reg[1][2][48][1]/D
+                                8.88           8.98 f        -0.10  (VIOLATED)
+   u_input_buffer/row_base_reg[1][2][48][4]/D
+                                8.88           8.98 f        -0.10  (VIOLATED)
+   u_input_buffer/row_base_reg[1][3][48][0]/D
+                                8.88           8.98 f        -0.10  (VIOLATED)
+   u_input_buffer/row_base_reg[1][3][48][1]/D
+                                8.88           8.98 f        -0.10  (VIOLATED)
+   u_input_buffer/row_base_reg[1][4][48][0]/D
+                                8.88           8.98 f        -0.10  (VIOLATED)
+   u_input_buffer/row_base_reg[1][4][48][1]/D
+                                8.88           8.98 f        -0.10  (VIOLATED)
+   u_input_buffer/row_base_reg[1][5][48][0]/D
+                                8.88           8.98 f        -0.10  (VIOLATED)
+   u_input_buffer/row_base_reg[1][5][48][1]/D
+                                8.88           8.98 f        -0.10  (VIOLATED)
+   u_input_buffer/row_base_reg[1][6][48][0]/D
+                                8.88           8.98 f        -0.10  (VIOLATED)
+   u_input_buffer/row_base_reg[1][6][48][1]/D
+                                8.88           8.98 f        -0.10  (VIOLATED)
+   u_input_buffer/row_base_reg[1][6][48][4]/D
+                                8.88           8.98 f        -0.10  (VIOLATED)
+   u_input_buffer/row_base_reg[1][7][48][0]/D
+                                8.88           8.98 f        -0.10  (VIOLATED)
+   u_input_buffer/row_base_reg[1][7][48][1]/D
+                                8.88           8.98 f        -0.10  (VIOLATED)
+   u_input_buffer/row_base_reg[1][7][48][4]/D
+                                8.88           8.98 f        -0.10  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[4][20]/D
+                                8.86           8.96 f        -0.10  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[4][21]/D
+                                8.91           9.00 r        -0.10  (VIOLATED)
+   u_npu_addr_gen/meta_rih_reg[1][4]/D
+                                8.88           8.97 r        -0.09  (VIOLATED)
+   u_npu_addr_gen/meta_rih_reg[1][3]/D
+                                8.88           8.97 r        -0.09  (VIOLATED)
+   u_npu_addr_gen/meta_rih_reg[1][5]/D
+                                8.88           8.97 r        -0.09  (VIOLATED)
+   u_npu_mem_engine/rgb_entry_pending_q_reg/D
+                                8.84           8.92 f        -0.08  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[2][9]/D
+                                8.91           8.98 r        -0.08  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[2][10]/D
+                                8.91           8.98 r        -0.08  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[2][12]/D
+                                8.91           8.98 r        -0.08  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[2][13]/D
+                                8.91           8.98 r        -0.08  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[2][15]/D
+                                8.91           8.98 r        -0.08  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[2][19]/D
+                                8.91           8.98 r        -0.08  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[2][0]/D
+                                8.91           8.98 r        -0.08  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[2][1]/D
+                                8.91           8.98 r        -0.08  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[2][2]/D
+                                8.91           8.98 r        -0.08  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[2][3]/D
+                                8.91           8.98 r        -0.08  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[2][4]/D
+                                8.91           8.98 r        -0.08  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[2][5]/D
+                                8.91           8.98 r        -0.08  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[2][6]/D
+                                8.91           8.98 r        -0.08  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[2][7]/D
+                                8.91           8.98 r        -0.08  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[2][8]/D
+                                8.91           8.98 r        -0.08  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[2][11]/D
+                                8.91           8.98 r        -0.08  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[2][14]/D
+                                8.91           8.98 r        -0.08  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[2][16]/D
+                                8.91           8.98 r        -0.08  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[2][18]/D
+                                8.91           8.98 r        -0.08  (VIOLATED)
+   u_compute_sequencer/kw_rem_q_reg[6]/D
+                                8.84           8.91 f        -0.07  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[0][15]/D
+                                8.89           8.97 r        -0.07  (VIOLATED)
+   u_compute_sequencer/kw_rem_q_reg[4]/D
+                                8.84           8.91 f        -0.07  (VIOLATED)
+   u_compute_sequencer/kw_rem_q_reg[2]/D
+                                8.84           8.91 f        -0.07  (VIOLATED)
+   u_compute_sequencer/kw_rem_q_reg[5]/D
+                                8.84           8.91 f        -0.07  (VIOLATED)
+   mem_araddr[17]               8.00           8.07 r        -0.07  (VIOLATED)
+   u_compute_sequencer/kw_rem_q_reg[1]/D
+                                8.84           8.91 f        -0.07  (VIOLATED)
+   u_compute_sequencer/kw_idx_q_reg[7]/D
+                                8.89           8.96 r        -0.07  (VIOLATED)
+   u_compute_sequencer/kw_idx_q_reg[3]/D
+                                8.89           8.96 r        -0.07  (VIOLATED)
+   u_compute_sequencer/kw_idx_q_reg[5]/D
+                                8.89           8.96 r        -0.07  (VIOLATED)
+   u_compute_sequencer/kw_rem_q_reg[3]/D
+                                8.84           8.91 f        -0.07  (VIOLATED)
+   u_compute_sequencer/kw_idx_q_reg[4]/D
+                                8.89           8.96 r        -0.07  (VIOLATED)
+   u_compute_sequencer/kw_idx_q_reg[6]/D
+                                8.89           8.96 r        -0.07  (VIOLATED)
+   u_compute_sequencer/kw_idx_q_reg[1]/D
+                                8.89           8.96 r        -0.07  (VIOLATED)
+   u_compute_sequencer/kw_idx_q_reg[2]/D
+                                8.89           8.96 r        -0.07  (VIOLATED)
+   mem_araddr[16]               8.00           8.07 r        -0.07  (VIOLATED)
+   mem_awaddr[29]               8.00           8.06 r        -0.06  (VIOLATED)
+   u_compute_sequencer/kw_quot_q_reg[5]/D
+                                8.90           8.96 r        -0.06  (VIOLATED)
+   u_compute_sequencer/kw_rem_q_reg[7]/D
+                                8.85           8.91 f        -0.06  (VIOLATED)
+   mem_arlen[2]                 8.00           8.06 r        -0.06  (VIOLATED)
+   u_compute_sequencer/kw_rem_q_reg[0]/D
+                                8.84           8.89 f        -0.05  (VIOLATED)
+   u_input_buffer/row_base_reg[1][0][59][3]/D
+                                8.88           8.93 f        -0.05  (VIOLATED)
+   u_input_buffer/row_base_reg[1][0][59][4]/D
+                                8.88           8.93 f        -0.05  (VIOLATED)
+   u_input_buffer/row_base_reg[1][0][59][5]/D
+                                8.88           8.93 f        -0.05  (VIOLATED)
+   u_input_buffer/row_base_reg[1][1][59][3]/D
+                                8.88           8.93 f        -0.05  (VIOLATED)
+   u_input_buffer/row_base_reg[1][1][59][4]/D
+                                8.88           8.93 f        -0.05  (VIOLATED)
+   u_input_buffer/row_base_reg[1][1][59][5]/D
+                                8.88           8.93 f        -0.05  (VIOLATED)
+   u_input_buffer/row_base_reg[1][2][59][3]/D
+                                8.88           8.93 f        -0.05  (VIOLATED)
+   u_input_buffer/row_base_reg[1][2][59][4]/D
+                                8.88           8.93 f        -0.05  (VIOLATED)
+   u_input_buffer/row_base_reg[1][3][59][3]/D
+                                8.88           8.93 f        -0.05  (VIOLATED)
+   u_input_buffer/row_base_reg[1][3][59][4]/D
+                                8.88           8.93 f        -0.05  (VIOLATED)
+   u_input_buffer/row_base_reg[1][4][59][3]/D
+                                8.88           8.93 f        -0.05  (VIOLATED)
+   u_input_buffer/row_base_reg[1][4][59][4]/D
+                                8.88           8.93 f        -0.05  (VIOLATED)
+   u_input_buffer/row_base_reg[1][4][59][5]/D
+                                8.88           8.93 f        -0.05  (VIOLATED)
+   u_input_buffer/row_base_reg[1][5][59][3]/D
+                                8.88           8.93 f        -0.05  (VIOLATED)
+   u_input_buffer/row_base_reg[1][5][59][4]/D
+                                8.88           8.93 f        -0.05  (VIOLATED)
+   u_input_buffer/row_base_reg[1][6][59][1]/D
+                                8.88           8.93 f        -0.05  (VIOLATED)
+   u_input_buffer/row_base_reg[1][6][59][3]/D
+                                8.88           8.93 f        -0.05  (VIOLATED)
+   u_input_buffer/row_base_reg[1][6][59][4]/D
+                                8.88           8.93 f        -0.05  (VIOLATED)
+   u_input_buffer/row_base_reg[1][7][59][1]/D
+                                8.88           8.93 f        -0.05  (VIOLATED)
+   u_input_buffer/row_base_reg[1][7][59][3]/D
+                                8.88           8.93 f        -0.05  (VIOLATED)
+   u_input_buffer/row_base_reg[1][7][59][4]/D
+                                8.88           8.93 f        -0.05  (VIOLATED)
+   u_input_buffer/row_base_reg[1][7][59][5]/D
+                                8.88           8.93 f        -0.05  (VIOLATED)
+   mem_arlen[6]                 8.00           8.05 f        -0.05  (VIOLATED)
+   u_npu_addr_gen/c0_s0_wbuf_raddr_reg[7]/D
+                                8.80           8.85 f        -0.05  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[2][17]/D
+                                8.91           8.95 r        -0.04  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[2][20]/D
+                                8.91           8.95 r        -0.04  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[2][26]/D
+                                8.91           8.95 r        -0.04  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[2][29]/D
+                                8.91           8.95 r        -0.04  (VIOLATED)
+   u_input_buffer/row_base_reg[1][0][59][0]/D
+                                8.88           8.91 f        -0.03  (VIOLATED)
+   u_input_buffer/row_base_reg[1][0][59][2]/D
+                                8.88           8.91 f        -0.03  (VIOLATED)
+   u_input_buffer/row_base_reg[1][1][59][0]/D
+                                8.88           8.91 f        -0.03  (VIOLATED)
+   u_input_buffer/row_base_reg[1][1][59][1]/D
+                                8.88           8.91 f        -0.03  (VIOLATED)
+   u_input_buffer/row_base_reg[1][1][59][2]/D
+                                8.88           8.91 f        -0.03  (VIOLATED)
+   u_input_buffer/row_base_reg[1][2][59][0]/D
+                                8.88           8.91 f        -0.03  (VIOLATED)
+   u_input_buffer/row_base_reg[1][2][59][2]/D
+                                8.88           8.91 f        -0.03  (VIOLATED)
+   u_input_buffer/row_base_reg[1][2][59][5]/D
+                                8.88           8.91 f        -0.03  (VIOLATED)
+   u_input_buffer/row_base_reg[1][3][59][0]/D
+                                8.88           8.91 f        -0.03  (VIOLATED)
+   u_input_buffer/row_base_reg[1][3][59][2]/D
+                                8.88           8.91 f        -0.03  (VIOLATED)
+   u_input_buffer/row_base_reg[1][3][59][5]/D
+                                8.88           8.91 f        -0.03  (VIOLATED)
+   u_input_buffer/row_base_reg[1][4][59][0]/D
+                                8.88           8.91 f        -0.03  (VIOLATED)
+   u_input_buffer/row_base_reg[1][4][59][2]/D
+                                8.88           8.91 f        -0.03  (VIOLATED)
+   u_input_buffer/row_base_reg[1][5][59][0]/D
+                                8.88           8.91 f        -0.03  (VIOLATED)
+   u_input_buffer/row_base_reg[1][5][59][2]/D
+                                8.88           8.91 f        -0.03  (VIOLATED)
+   u_input_buffer/row_base_reg[1][5][59][5]/D
+                                8.88           8.91 f        -0.03  (VIOLATED)
+   u_input_buffer/row_base_reg[1][6][59][0]/D
+                                8.88           8.91 f        -0.03  (VIOLATED)
+   u_input_buffer/row_base_reg[1][6][59][2]/D
+                                8.88           8.91 f        -0.03  (VIOLATED)
+   u_input_buffer/row_base_reg[1][6][59][5]/D
+                                8.88           8.91 f        -0.03  (VIOLATED)
+   u_input_buffer/row_base_reg[1][7][59][0]/D
+                                8.88           8.91 f        -0.03  (VIOLATED)
+   u_input_buffer/row_base_reg[1][7][59][2]/D
+                                8.88           8.91 f        -0.03  (VIOLATED)
+   u_npu_mem_engine/rgb_pixel_q_reg[0]/D
+                                8.85           8.88 f        -0.03  (VIOLATED)
+   u_npu_mem_engine/rgb_entry_data_q_reg[0]/D
+                                8.85           8.88 f        -0.03  (VIOLATED)
+   u_npu_mem_engine/rgb_entry_data_q_reg[1]/D
+                                8.85           8.88 f        -0.03  (VIOLATED)
+   u_npu_mem_engine/rgb_entry_data_q_reg[2]/D
+                                8.85           8.88 f        -0.03  (VIOLATED)
+   u_npu_mem_engine/rgb_entry_data_q_reg[3]/D
+                                8.85           8.88 f        -0.03  (VIOLATED)
+   u_npu_mem_engine/rgb_entry_data_q_reg[4]/D
+                                8.85           8.88 f        -0.03  (VIOLATED)
+   u_npu_mem_engine/rgb_entry_data_q_reg[5]/D
+                                8.85           8.88 f        -0.03  (VIOLATED)
+   u_npu_mem_engine/rgb_entry_data_q_reg[6]/D
+                                8.85           8.88 f        -0.03  (VIOLATED)
+   u_npu_mem_engine/rgb_entry_data_q_reg[7]/D
+                                8.85           8.88 f        -0.03  (VIOLATED)
+   u_npu_mem_engine/rgb_entry_data_q_reg[8]/D
+                                8.85           8.88 f        -0.03  (VIOLATED)
+   u_npu_mem_engine/rgb_entry_data_q_reg[9]/D
+                                8.85           8.88 f        -0.03  (VIOLATED)
+   u_npu_mem_engine/rgb_entry_data_q_reg[10]/D
+                                8.85           8.88 f        -0.03  (VIOLATED)
+   u_npu_mem_engine/rgb_entry_data_q_reg[11]/D
+                                8.85           8.88 f        -0.03  (VIOLATED)
+   u_npu_mem_engine/rgb_entry_data_q_reg[12]/D
+                                8.85           8.88 f        -0.03  (VIOLATED)
+   u_npu_mem_engine/rgb_entry_data_q_reg[13]/D
+                                8.85           8.88 f        -0.03  (VIOLATED)
+   u_npu_mem_engine/rgb_entry_data_q_reg[14]/D
+                                8.85           8.88 f        -0.03  (VIOLATED)
+   u_npu_mem_engine/rgb_entry_data_q_reg[15]/D
+                                8.85           8.88 f        -0.03  (VIOLATED)
+   u_npu_mem_engine/rgb_entry_data_q_reg[16]/D
+                                8.85           8.88 f        -0.03  (VIOLATED)
+   u_npu_mem_engine/rgb_entry_data_q_reg[17]/D
+                                8.85           8.88 f        -0.03  (VIOLATED)
+   u_npu_mem_engine/rgb_entry_data_q_reg[18]/D
+                                8.85           8.88 f        -0.03  (VIOLATED)
+   u_npu_mem_engine/rgb_entry_data_q_reg[19]/D
+                                8.85           8.88 f        -0.03  (VIOLATED)
+   u_npu_mem_engine/rgb_entry_data_q_reg[20]/D
+                                8.85           8.88 f        -0.03  (VIOLATED)
+   u_npu_mem_engine/rgb_entry_data_q_reg[21]/D
+                                8.85           8.88 f        -0.03  (VIOLATED)
+   u_npu_mem_engine/rgb_entry_data_q_reg[22]/D
+                                8.85           8.88 f        -0.03  (VIOLATED)
+   u_npu_mem_engine/rgb_entry_data_q_reg[23]/D
+                                8.85           8.88 f        -0.03  (VIOLATED)
+   u_npu_mem_engine/rd_state_q_reg[2]/D
+                                8.90           8.93 r        -0.03  (VIOLATED)
+   u_npu_mem_engine/rgb_entry_half_q_reg/D
+                                8.85           8.88 f        -0.03  (VIOLATED)
+   u_pe_array/g_pe_row[1].g_pe_col[0].u_pe/psum_reg[0][31]/D
+                                8.89           8.92 r        -0.03  (VIOLATED)
+   u_pe_array/g_pe_row[1].g_pe_col[0].u_pe/psum_reg[1][31]/D
+                                8.89           8.92 r        -0.03  (VIOLATED)
+   u_pe_array/g_pe_row[1].g_pe_col[0].u_pe/psum_reg[2][31]/D
+                                8.89           8.92 r        -0.03  (VIOLATED)
+   u_pe_array/g_pe_row[1].g_pe_col[0].u_pe/psum_reg[3][31]/D
+                                8.89           8.92 r        -0.03  (VIOLATED)
+   u_npu_addr_gen/c0_s0_addr_valid_reg[5]/D
+                                8.90           8.93 r        -0.03  (VIOLATED)
+   u_npu_addr_gen/meta_rih_reg[1][2]/D
+                                8.84           8.87 f        -0.02  (VIOLATED)
+   u_npu_addr_gen/c0_s0_offset_reg[0][18]/D
+                                8.86           8.88 f        -0.02  (VIOLATED)
+   u_compute_sequencer/ic_idx_q_reg[2]/D
+                                8.89           8.92 r        -0.02  (VIOLATED)
+   u_npu_addr_gen/meta_rih_reg[5][4]/D
+                                8.84           8.87 r        -0.02  (VIOLATED)
+   u_npu_mem_engine/rgb_payload_bytes_q_reg[13]/D
+                                8.86           8.88 f        -0.02  (VIOLATED)
+   u_pe_array/g_pe_row[1].g_pe_col[6].u_pe/psum_reg[0][31]/D
+                                8.89           8.90 r        -0.01  (VIOLATED)
+   u_pe_array/g_pe_row[1].g_pe_col[6].u_pe/psum_reg[1][31]/D
+                                8.89           8.90 r        -0.01  (VIOLATED)
+   u_pe_array/g_pe_row[1].g_pe_col[6].u_pe/psum_reg[2][31]/D
+                                8.89           8.90 r        -0.01  (VIOLATED)
+   u_pe_array/g_pe_row[1].g_pe_col[6].u_pe/psum_reg[3][31]/D
+                                8.89           8.90 r        -0.01  (VIOLATED)
+   u_npu_mem_engine/rgb_entry_pixel_q_reg[0]/D
+                                8.84           8.85 f        -0.01  (VIOLATED)
+   u_npu_mem_engine/rgb_entry_pixel_q_reg[1]/D
+                                8.84           8.85 f        -0.01  (VIOLATED)
+   u_npu_mem_engine/rgb_entry_pixel_q_reg[2]/D
+                                8.84           8.85 f        -0.01  (VIOLATED)
+   u_npu_mem_engine/rgb_entry_pixel_q_reg[3]/D
+                                8.84           8.85 f        -0.01  (VIOLATED)
+   u_npu_mem_engine/rgb_entry_pixel_q_reg[4]/D
+                                8.84           8.85 f        -0.01  (VIOLATED)
+   u_npu_mem_engine/rgb_entry_pixel_q_reg[5]/D
+                                8.84           8.85 f        -0.01  (VIOLATED)
+   u_npu_mem_engine/rgb_entry_pixel_q_reg[6]/D
+                                8.84           8.85 f        -0.01  (VIOLATED)
+   u_npu_mem_engine/rgb_entry_pixel_q_reg[7]/D
+                                8.84           8.85 f        -0.01  (VIOLATED)
+   u_npu_mem_engine/rgb_entry_pixel_q_reg[8]/D
+                                8.84           8.85 f        -0.01  (VIOLATED)
+   u_npu_mem_engine/rgb_entry_pixel_q_reg[9]/D
+                                8.84           8.85 f        -0.01  (VIOLATED)
+   u_npu_mem_engine/rgb_entry_pixel_q_reg[10]/D
+                                8.84           8.85 f        -0.01  (VIOLATED)
+   u_npu_mem_engine/rgb_entry_pixel_q_reg[11]/D
+                                8.84           8.85 f        -0.01  (VIOLATED)
+   u_npu_mem_engine/rgb_entry_pixel_q_reg[12]/D
+                                8.84           8.85 f        -0.01  (VIOLATED)
+   u_npu_mem_engine/rgb_entry_pixel_q_reg[13]/D
+                                8.84           8.85 f        -0.01  (VIOLATED)
+   u_npu_mem_engine/rgb_entry_pixel_q_reg[15]/D
+                                8.84           8.85 f        -0.01  (VIOLATED)
+   u_pe_array/g_pe_row[0].g_pe_col[1].u_pe/psum_reg[0][31]/D
+                                8.89           8.90 r        -0.01  (VIOLATED)
+   u_pe_array/g_pe_row[0].g_pe_col[1].u_pe/psum_reg[1][31]/D
+                                8.89           8.90 r        -0.01  (VIOLATED)
+   u_pe_array/g_pe_row[0].g_pe_col[1].u_pe/psum_reg[2][31]/D
+                                8.89           8.90 r        -0.01  (VIOLATED)
+   u_pe_array/g_pe_row[0].g_pe_col[1].u_pe/psum_reg[3][31]/D
+                                8.89           8.90 r        -0.01  (VIOLATED)
+   u_pe_array/g_pe_row[5].g_pe_col[0].u_pe/psum_reg[0][31]/D
+                                8.89           8.90 r        -0.01  (VIOLATED)
+   u_pe_array/g_pe_row[5].g_pe_col[0].u_pe/psum_reg[1][31]/D
+                                8.89           8.90 r        -0.01  (VIOLATED)
+   u_pe_array/g_pe_row[5].g_pe_col[0].u_pe/psum_reg[2][31]/D
+                                8.89           8.90 r        -0.01  (VIOLATED)
+   u_pe_array/g_pe_row[5].g_pe_col[0].u_pe/psum_reg[3][31]/D
+                                8.89           8.90 r        -0.01  (VIOLATED)
+   u_pe_array/g_pe_row[0].g_pe_col[2].u_pe/psum_reg[0][31]/D
+                                8.89           8.89 r         0.00  (VIOLATED: increase significant digits)
+   u_pe_array/g_pe_row[0].g_pe_col[2].u_pe/psum_reg[1][31]/D
+                                8.89           8.89 r         0.00  (VIOLATED: increase significant digits)
+   u_pe_array/g_pe_row[0].g_pe_col[2].u_pe/psum_reg[2][31]/D
+                                8.89           8.89 r         0.00  (VIOLATED: increase significant digits)
+   u_pe_array/g_pe_row[0].g_pe_col[2].u_pe/psum_reg[3][31]/D
+                                8.89           8.89 r         0.00  (VIOLATED: increase significant digits)
+   mem_araddr[15]               8.00           8.00 r         0.00  (VIOLATED: increase significant digits)
+
+
+   max_capacitance
+
+                             Required        Actual
+   Net                      Capacitance    Capacitance       Slack
+   -----------------------------------------------------------------
+   oc_valid_mask[0]             0.09           0.09           0.00  (VIOLATED: increase significant digits)
+
+   -----------------------------------------------------------------
+   Total                      1                  -0.00  
+
+   max_leakage_power
+
+                             Required        Actual
+   Design                   Leakage Power  Leakage Power     Slack
+   -----------------------------------------------------------------
+   npu_top                      0.00       74781.04       -74781.04 (VIOLATED)
+
+
+1

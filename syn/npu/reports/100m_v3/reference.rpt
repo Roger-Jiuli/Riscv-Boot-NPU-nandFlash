@@ -1,0 +1,3093 @@
+Warning: Design 'npu_top' has '3' unresolved references. For more detailed information, use the "link" command. (UID-341)
+ 
+****************************************
+Report : reference
+Design : npu_top
+Version: O-2018.06-SP1
+Date   : Sat Nov 21 19:52:35 2026
+****************************************
+
+Attributes:
+    b - black box (unknown)
+   bo - allows boundary optimization
+    d - dont_touch
+   mo - map_only
+    h - hierarchical
+    n - noncombinational
+    r - removable
+    s - synthetic operator
+    u - contains unmapped logic
+
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+BUFCLKHD4X         smic13_tt     12.103000       1     12.103000  
+BUFHD1X            smic13_tt      6.052000       3     18.156000  
+BUFHD2X            smic13_tt      7.564000       8     60.512001  
+BUFHD3X            smic13_tt     10.590000       2     21.180000  
+BUFHD6X            smic13_tt     18.155001       1     18.155001  
+BUFHDMX            smic13_tt      6.052000       2     12.104000  
+DEL1HD1X           smic13_tt     10.590000       2     21.180000  
+INVHD3X            smic13_tt      9.077000       1      9.077000  
+INVHD6X            smic13_tt     13.616000       1     13.616000  
+bias_buffer                   12679.674274       1  12679.674274  h, n
+compute_c1                     2273.898050       1   2273.898050  h, n
+compute_sequencer             17968.586823       1  17968.586823  h, n
+data_distributor              12419.224991       1  12419.224991  h, n
+input_buffer                  337368.363210
+                                                 1  337368.363210 b, h, n
+npu_addr_gen                  316348.204767
+                                                 1  316348.204767 h, n
+npu_controller                50865.177229       1  50865.177229  h, n
+npu_mem_engine                116321.091689
+                                                 1  116321.091689 h, n
+npu_regfile                   27442.517414       1  27442.517414  h, n
+output_buffer                  1260.300008       1   1260.300008  b, h, n
+pe_array                      741591.307374
+                                                 1  741591.307374 h, n
+requant_unit                  353239.750247
+                                                 1  353239.750247 h, n
+weight_buffer                  2941.039947       1   2941.039947  b, h, n
+-----------------------------------------------------------------------------
+Total 22 references                                 1992905.219027
+
+****************************************
+Design: bias_buffer 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AOI22B2HDLX        smic13_tt     12.103000     256   3098.367920  
+FFDQRHDMX          smic13_tt     36.310001     256   9295.360352  n
+INVHDLX            smic13_tt      4.539000      32    145.248001  
+NAND2B1HDMX        smic13_tt      7.564000       3     22.692000  
+NAND2HDUX          smic13_tt      4.539000       2      9.078000  
+NOR2HD3X           smic13_tt     13.616000       6     81.696001  
+NOR3HD2X           smic13_tt     13.616000       2     27.232000  
+-----------------------------------------------------------------------------
+Total 7 references                                  12679.674274
+
+****************************************
+Design: compute_c1 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AND3HD1X           smic13_tt      9.077000       1      9.077000  
+BUFHD1X            smic13_tt      6.052000       1      6.052000  
+FFDQRHDMX          smic13_tt     36.310001      47   1706.570065  n
+MUX2HDMX           smic13_tt     12.103000      45    544.634986  
+-----------------------------------------------------------------------------
+Total 5 references                                   2273.898050
+
+****************************************
+Design: compute_sequencer 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2CLKHD1X        smic13_tt      7.564000       1      7.564000  
+AND2CLKHD3X        smic13_tt     12.103000       1     12.103000  
+AND2HD1X           smic13_tt      7.564000       2     15.128000  
+AND2HD2X           smic13_tt     10.590000       2     21.180000  
+AND2HDMX           smic13_tt      7.564000       8     60.512001  
+AND3HDLX           smic13_tt      9.077000       7     63.538998  
+AND4HDLX           smic13_tt     12.103000       1     12.103000  
+AOI21HDLX          smic13_tt      7.564000      13     98.332002  
+AOI21HDMX          smic13_tt      7.564000       1      7.564000  
+AOI21HDUX          smic13_tt      7.564000       1      7.564000  
+AOI22B2HDLX        smic13_tt     12.103000      26    314.677992  
+AOI22B2HDMX        smic13_tt     12.103000       2     24.205999  
+AOI22HD1X          smic13_tt     10.590000      11    116.490002  
+AOI22HD2X          smic13_tt     16.642000       3     49.926001  
+AOI22HDLX          smic13_tt      9.077000      54    490.157982  
+AOI22HDMX          smic13_tt      9.077000      79    717.082973  
+AOI31HDLX          smic13_tt      9.077000       7     63.538998  
+AOI32HDLX          smic13_tt     10.590000      13    137.670002  
+AOI33HD1X          smic13_tt     13.616000       2     27.232000  
+AOI33HD2X          smic13_tt     21.181000       5    105.904999  
+AOI211HDLX         smic13_tt      9.077000      15    136.154995  
+AOI221HDLX         smic13_tt     13.616000       2     27.232000  
+AOI222HDLX         smic13_tt     15.129000       1     15.129000  
+BUFCLKHD3X         smic13_tt     10.590000       1     10.590000  
+BUFHD1X            smic13_tt      6.052000       1      6.052000  
+BUFHD2X            smic13_tt      7.564000      10     75.640001  
+BUFHD3X            smic13_tt     10.590000       1     10.590000  
+BUFHD4X            smic13_tt     13.616000       3     40.848001  
+FAHHDLX            smic13_tt     37.821999      92   3479.623871  r
+FAHHDMX            smic13_tt     37.821999      50   1891.099930  r
+FFDQRHD1X          smic13_tt     36.310001       5    181.550007  n
+FFDQRHD2X          smic13_tt     39.334999       5    196.674995  n
+FFDQRHDMX          smic13_tt     36.310001      92   3340.520126  n
+FFDRHDMX           smic13_tt     39.334999       1     39.334999  n
+FFDRHQHD3X         smic13_tt     55.977001       1     55.977001  n
+HAHDLX             smic13_tt     22.694000      23    521.962006  r
+INVHD2X            smic13_tt      6.052000       5     30.260000  
+INVHD3X            smic13_tt      9.077000       3     27.230999  
+INVHD6X            smic13_tt     13.616000       1     13.616000  
+INVHD8X            smic13_tt     18.155001       1     18.155001  
+INVHDLX            smic13_tt      4.539000      75    340.425003  
+INVHDMX            smic13_tt      4.539000      10     45.390000  
+INVHDPX            smic13_tt      4.539000      31    140.709001  
+INVHDUX            smic13_tt      4.539000      14     63.546000  
+MUX2HDMX           smic13_tt     12.103000      79    956.136975  
+NAND2B1HDLX        smic13_tt      7.564000       1      7.564000  
+NAND2B1HDMX        smic13_tt      7.564000      20    151.280003  
+NAND2HD1X          smic13_tt      6.052000       3     18.156000  
+NAND2HD2X          smic13_tt     10.590000       2     21.180000  
+NAND2HDLX          smic13_tt      6.052000       1      6.052000  
+NAND2HDMX          smic13_tt      6.052000       1      6.052000  
+NAND2HDUX          smic13_tt      4.539000     165    748.935006  
+NAND3B1HDLX        smic13_tt      9.077000       5     45.384998  
+NAND3HDLX          smic13_tt      7.564000      10     75.640001  
+NAND4HDLX          smic13_tt      9.077000       5     45.384998  
+NOR2B1HDLX         smic13_tt      7.564000       3     22.692000  
+NOR2B1HDUX         smic13_tt      7.564000       2     15.128000  
+NOR2HD1X           smic13_tt      6.052000       6     36.312000  
+NOR2HDMX           smic13_tt      6.052000       5     30.260000  
+NOR2HDUX           smic13_tt      4.539000      92    417.588003  
+NOR3B1HDLX         smic13_tt      9.077000       1      9.077000  
+NOR3HDLX           smic13_tt      7.564000       1      7.564000  
+OAI21HDLX          smic13_tt      7.564000      10     75.640001  
+OAI21HDMX          smic13_tt      7.564000       3     22.692000  
+OAI21HDUX          smic13_tt      7.564000       9     68.076001  
+OAI22B2HDLX        smic13_tt     12.103000       7     84.720998  
+OAI22B2HDMX        smic13_tt     12.103000       1     12.103000  
+OAI22HD1X          smic13_tt     10.590000       4     42.360001  
+OAI22HD2X          smic13_tt     18.155001       2     36.310001  
+OAI22HDLX          smic13_tt      9.077000      92    835.083969  
+OAI22HDMX          smic13_tt      9.077000      61    553.696980  
+OAI32HDMX          smic13_tt     12.103000       4     48.411999  
+OAI33HDMX          smic13_tt     13.616000       1     13.616000  
+OAI211HDLX         smic13_tt     10.590000       8     84.720001  
+OAI221HDLX         smic13_tt     13.616000       6     81.696001  
+OAI222HDLX         smic13_tt     13.616000       1     13.616000  
+OR2HDLX            smic13_tt      7.564000      22    166.408003  
+OR3HDLX            smic13_tt      9.077000       4     36.307999  
+OR4HDLX            smic13_tt     12.103000       3     36.308999  
+XNOR2HDMX          smic13_tt     15.129000       5     75.644999  
+-----------------------------------------------------------------------------
+Total 80 references                                 17968.586823
+
+****************************************
+Design: data_distributor 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI22HDLX          smic13_tt      9.077000     448   4066.495850  
+BUFCLKHD3X         smic13_tt     10.590000       1     10.590000  
+BUFHD1X            smic13_tt      6.052000       1      6.052000  
+FFDQRHD2X          smic13_tt     39.334999       1     39.334999  n
+FFDQRHDMX          smic13_tt     36.310001     148   5373.880203  n
+INVCLKHD2X         smic13_tt      6.052000       3     18.156000  
+INVHDLX            smic13_tt      4.539000       9     40.851000  
+MUX2HDMX           smic13_tt     12.103000     147   1779.140954  
+NAND2B1HDMX        smic13_tt      7.564000      16    121.024002  
+NAND2HDUX          smic13_tt      4.539000       8     36.312000  
+NAND4HDLX          smic13_tt      9.077000      64    580.927979  
+NOR2HDUX           smic13_tt      4.539000      48    217.872002  
+NOR3HDLX           smic13_tt      7.564000      16    121.024002  
+-----------------------------------------------------------------------------
+Total 14 references                                 12419.224991
+
+****************************************
+Design: input_buffer 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2CLKHD2X        smic13_tt     10.590000       3     31.770000  
+AND2CLKHD3X        smic13_tt     12.103000       5     60.514998  
+AND2CLKHD4X        smic13_tt     13.616000       9    122.544002  
+AND2HD1X           smic13_tt      7.564000      70    529.480009  
+AND2HD2X           smic13_tt     10.590000      35    370.650005  
+AND2HDMX           smic13_tt      7.564000      10     75.640001  
+AND3HD1X           smic13_tt      9.077000       5     45.384998  
+AOI22HD1X          smic13_tt     10.590000     581   6152.790089  
+AOI22HD2X          smic13_tt     16.642000       2     33.284000  
+AOI22HDLX          smic13_tt      9.077000     138   1252.625954  
+AOI22HDMX          smic13_tt      9.077000    2879  26132.682034  
+BUFCLKHD1X         smic13_tt      6.052000       1      6.052000  
+BUFCLKHD4X         smic13_tt     12.103000      48    580.943985  
+BUFHD1X            smic13_tt      6.052000       2     12.104000  
+BUFHD4X            smic13_tt     13.616000       1     13.616000  
+BUFHD6X            smic13_tt     18.155001       6    108.930004  
+FFDHDLX            smic13_tt     31.771000    5527  175598.316494 n
+FFDHDMX            smic13_tt     31.771000     713  22652.722935  n
+FFDQRHDMX          smic13_tt     36.310001       1     36.310001  n
+FFEDQHD1X          smic13_tt     39.334999       1     39.334999  n
+INVCLKHD2X         smic13_tt      6.052000      26    157.352001  
+INVCLKHD3X         smic13_tt      9.077000      12    108.923996  
+INVCLKHD14X        smic13_tt     27.232000       4    108.928001  
+INVCLKHDMX         smic13_tt      4.539000       1      4.539000  
+INVHD1X            smic13_tt      4.539000      14     63.546000  
+INVHD2X            smic13_tt      6.052000     104    629.408005  
+INVHD3X            smic13_tt      9.077000      79    717.082973  
+INVHD4X            smic13_tt     10.590000      82    868.380013  
+INVHD5X            smic13_tt     12.103000     110   1331.329966  
+INVHD6X            smic13_tt     13.616000      36    490.176006  
+INVHD7X            smic13_tt     16.642000      19    316.198004  
+INVHD8X            smic13_tt     18.155001      26    472.030018  
+INVHD12X           smic13_tt     34.797001     108   3758.076096  
+INVHD16X           smic13_tt     48.412998      37   1791.280933  
+INVHDLX            smic13_tt      4.539000     119    540.141004  
+INVHDMX            smic13_tt      4.539000      10     45.390000  
+INVHDPX            smic13_tt      4.539000      27    122.553001  
+INVHDUX            smic13_tt      4.539000       1      4.539000  
+MUX2CLKHD2X        smic13_tt     15.129000       6     90.773998  
+MUX2CLKHD3X        smic13_tt     18.155001       2     36.310001  
+MUX2HD1X           smic13_tt     13.616000      13    177.008002  
+MUX2HD2X           smic13_tt     16.642000       2     33.284000  
+MUX2HDMX           smic13_tt     12.103000     278   3364.633913  
+NAND2B1HDLX        smic13_tt      7.564000       2     15.128000  
+NAND2HD1X          smic13_tt      6.052000      38    229.976002  
+NAND2HD2X          smic13_tt     10.590000     111   1175.490017  
+NAND2HD3X          smic13_tt     13.616000     118   1606.688021  
+NAND2HDLX          smic13_tt      6.052000      94    568.888004  
+NAND2HDMX          smic13_tt      6.052000      10     60.520000  
+NAND2HDUX          smic13_tt      4.539000    6455  29299.245222  
+NAND3HDMX          smic13_tt      7.564000       1      7.564000  
+NAND4HDMX          smic13_tt      9.077000     864   7842.527710  
+NOR2B1HD1X         smic13_tt      7.564000       5     37.820001  
+NOR2B1HD2X         smic13_tt     12.103000      10    121.029997  
+NOR2B1HDLX         smic13_tt      7.564000      12     90.768002  
+NOR2B1HDMX         smic13_tt      7.564000       8     60.512001  
+NOR2HD1X           smic13_tt      6.052000      36    217.872002  
+NOR2HD2X           smic13_tt      9.077000      28    254.155991  
+NOR2HD3X           smic13_tt     13.616000       5     68.080001  
+NOR2HDLX           smic13_tt      6.052000       2     12.104000  
+NOR2HDMX           smic13_tt      6.052000      10     60.520000  
+NOR2HDUX           smic13_tt      4.539000      11     49.929000  
+NOR3HD1X           smic13_tt      7.564000       1      7.564000  
+NOR3HDLX           smic13_tt      7.564000       2     15.128000  
+OAI21HDLX          smic13_tt      7.564000    5979  45225.156775  
+OAI21HDUX          smic13_tt      7.564000      84    635.376011  
+OR2HD1X            smic13_tt      7.564000       2     15.128000  
+OR2HD2X            smic13_tt     10.590000      12    127.080002  
+OR2HDLX            smic13_tt      7.564000      63    476.532008  
+npu_mem_1rw_abstract              0.000000      16      0.000000  b
+-----------------------------------------------------------------------------
+Total 70 references                                 337368.363210
+
+****************************************
+Design: npu_addr_gen 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2CLKHD1X        smic13_tt      7.564000       9     68.076001  
+AND2CLKHD2X        smic13_tt     10.590000       4     42.360001  
+AND2CLKHD3X        smic13_tt     12.103000      74    895.621977  
+AND2CLKHD4X        smic13_tt     13.616000      31    422.096005  
+AND2HD1X           smic13_tt      7.564000     125    945.500016  
+AND2HD2X           smic13_tt     10.590000     100   1059.000015  
+AND2HDMX           smic13_tt      7.564000     446   3373.544058  
+AND3HD1X           smic13_tt      9.077000       7     63.538998  
+AND3HD2X           smic13_tt     12.103000      37    447.810988  
+AND3HDLX           smic13_tt      9.077000      23    208.770992  
+AND3HDMX           smic13_tt      9.077000      17    154.308994  
+AND4HD2X           smic13_tt     13.616000       5     68.080001  
+AND4HDLX           smic13_tt     12.103000       1     12.103000  
+AOI21B2HD1X        smic13_tt      9.077000       1      9.077000  
+AOI21B2HDLX        smic13_tt      9.077000       3     27.230999  
+AOI21B2HDMX        smic13_tt      9.077000       1      9.077000  
+AOI21HD1X          smic13_tt      9.077000      82    744.313972  
+AOI21HD2X          smic13_tt     15.129000      21    317.708994  
+AOI21HDLX          smic13_tt      7.564000     400   3025.600052  
+AOI21HDMX          smic13_tt      7.564000     204   1543.056026  
+AOI21HDUX          smic13_tt      7.564000      10     75.640001  
+AOI22B2HD1X        smic13_tt     13.616000       9    122.544002  
+AOI22B2HD2X        smic13_tt     18.155001       4     72.620003  
+AOI22B2HDLX        smic13_tt     12.103000      56    677.767982  
+AOI22B2HDMX        smic13_tt     12.103000      26    314.677992  
+AOI22HD1X          smic13_tt     10.590000      54    571.860008  
+AOI22HD2X          smic13_tt     16.642000      17    282.914003  
+AOI22HDLX          smic13_tt      9.077000     289   2623.252903  
+AOI22HDMX          smic13_tt      9.077000     470   4266.189842  
+AOI31HDLX          smic13_tt      9.077000      88    798.775970  
+AOI32HDLX          smic13_tt     10.590000      14    148.260002  
+AOI33HD1X          smic13_tt     13.616000       1     13.616000  
+AOI33HD2X          smic13_tt     21.181000       7    148.266998  
+AOI211HDLX         smic13_tt      9.077000     187   1697.398937  
+AOI222HDLX         smic13_tt     15.129000     169   2556.800951  
+BUFCLKHD1X         smic13_tt      6.052000      26    157.352001  
+BUFCLKHD2X         smic13_tt      9.077000       2     18.153999  
+BUFCLKHD3X         smic13_tt     10.590000       2     21.180000  
+BUFCLKHD4X         smic13_tt     12.103000       3     36.308999  
+BUFCLKHDMX         smic13_tt      6.052000       1      6.052000  
+BUFHD1X            smic13_tt      6.052000      36    217.872002  
+BUFHD2X            smic13_tt      7.564000      46    347.944006  
+BUFHD3X            smic13_tt     10.590000      19    201.210003  
+BUFHD4X            smic13_tt     13.616000      20    272.320004  
+BUFHD6X            smic13_tt     18.155001       8    145.240005  
+BUFHDLX            smic13_tt      6.052000       9     54.468000  
+BUFHDMX            smic13_tt      6.052000       2     12.104000  
+DEL1HD1X           smic13_tt     10.590000       3     31.770000  
+DEL2HDMX           smic13_tt     12.103000       1     12.103000  
+FAHD1X             smic13_tt     39.334999       1     39.334999  r
+FAHD2X             smic13_tt     45.387001      11    499.257011  r
+FAHHD1X            smic13_tt     37.821999     304  11497.887573  r
+FAHHD2X            smic13_tt     42.361000      35   1482.635002  r
+FAHHDLX            smic13_tt     37.821999    2145  81128.186989  r
+FAHHDMX            smic13_tt     37.821999     583  22050.225182  r
+FFDQRHDMX          smic13_tt     36.310001     105   3812.550144  n
+HAHD1X             smic13_tt     22.694000      33    748.902008  r
+HAHD2X             smic13_tt     27.232000      16    435.712006  r
+HAHDLX             smic13_tt     22.694000     438   9939.972107  r
+HAHDMX             smic13_tt     22.694000      27    612.738007  r
+INVCLKHD2X         smic13_tt      6.052000      50    302.600002  
+INVCLKHD3X         smic13_tt      9.077000       1      9.077000  
+INVCLKHD14X        smic13_tt     27.232000       2     54.464001  
+INVCLKHDMX         smic13_tt      4.539000      34    154.326001  
+INVHD1X            smic13_tt      4.539000     155    703.545005  
+INVHD2X            smic13_tt      6.052000     111    671.772005  
+INVHD3X            smic13_tt      9.077000      38    344.925987  
+INVHD4X            smic13_tt     10.590000      13    137.670002  
+INVHD5X            smic13_tt     12.103000      12    145.235996  
+INVHD6X            smic13_tt     13.616000      13    177.008002  
+INVHD7X            smic13_tt     16.642000       2     33.284000  
+INVHD8X            smic13_tt     18.155001       3     54.465002  
+INVHD12X           smic13_tt     34.797001       4    139.188004  
+INVHD16X           smic13_tt     48.412998       2     96.825996  
+INVHDLX            smic13_tt      4.539000     787   3572.193027  
+INVHDMX            smic13_tt      4.539000     507   2301.273017  
+INVHDPX            smic13_tt      4.539000     688   3122.832024  
+INVHDUX            smic13_tt      4.539000      93    422.127003  
+MUX2CLKHD2X        smic13_tt     15.129000       3     45.386999  
+MUX2HD1X           smic13_tt     13.616000       4     54.464001  
+MUX2HD2X           smic13_tt     16.642000      19    316.198004  
+MUX2HD3X           smic13_tt     19.667999       2     39.335999  
+MUX2HDMX           smic13_tt     12.103000     119   1440.256963  
+NAND2B1HD1X        smic13_tt      7.564000      16    121.024002  
+NAND2B1HD2X        smic13_tt     12.103000       8     96.823997  
+NAND2B1HDLX        smic13_tt      7.564000      10     75.640001  
+NAND2B1HDMX        smic13_tt      7.564000     220   1664.080029  
+NAND2HD1X          smic13_tt      6.052000     718   4345.336033  
+NAND2HD2X          smic13_tt     10.590000     397   4204.230061  
+NAND2HD3X          smic13_tt     13.616000     122   1661.152021  
+NAND2HDLX          smic13_tt      6.052000      36    217.872002  
+NAND2HDMX          smic13_tt      6.052000     396   2396.592018  
+NAND2HDUX          smic13_tt      4.539000    2321  10535.019080  
+NAND3B1HD1X        smic13_tt     10.590000       9     95.310001  
+NAND3B1HD2X        smic13_tt     16.642000       1     16.642000  
+NAND3B1HDLX        smic13_tt      9.077000       2     18.153999  
+NAND3B1HDMX        smic13_tt      9.077000      14    127.077995  
+NAND3HD1X          smic13_tt      9.077000      21    190.616993  
+NAND3HD2X          smic13_tt     15.129000       2     30.257999  
+NAND3HDLX          smic13_tt      7.564000      22    166.408003  
+NAND3HDMX          smic13_tt      7.564000      35    264.740005  
+NAND4B1HDLX        smic13_tt     10.590000      26    275.340004  
+NAND4B1HDMX        smic13_tt     12.103000      20    242.059994  
+NAND4HD1X          smic13_tt     15.129000      11    166.418997  
+NAND4HD2X          smic13_tt     16.642000      19    316.198004  
+NAND4HDLX          smic13_tt      9.077000      34    308.617989  
+NAND4HDMX          smic13_tt      9.077000      44    399.387985  
+NOR2B1HD1X         smic13_tt      7.564000      29    219.356004  
+NOR2B1HD2X         smic13_tt     12.103000      36    435.707989  
+NOR2B1HDLX         smic13_tt      7.564000     109    824.476014  
+NOR2B1HDMX         smic13_tt      7.564000      45    340.380006  
+NOR2B1HDUX         smic13_tt      7.564000      29    219.356004  
+NOR2HD1X           smic13_tt      6.052000     600   3631.200027  
+NOR2HD2X           smic13_tt      9.077000     243   2205.710918  
+NOR2HD3X           smic13_tt     13.616000      93   1266.288016  
+NOR2HDLX           smic13_tt      6.052000      75    453.900003  
+NOR2HDMX           smic13_tt      6.052000     295   1785.340014  
+NOR2HDUX           smic13_tt      4.539000    1193   5415.027041  
+NOR3B1HD2X         smic13_tt     18.155001       4     72.620003  
+NOR3B1HDLX         smic13_tt      9.077000       1      9.077000  
+NOR3B1HDMX         smic13_tt      9.077000       2     18.153999  
+NOR3HD1X           smic13_tt      7.564000      10     75.640001  
+NOR3HD2X           smic13_tt     13.616000       4     54.464001  
+NOR3HDLX           smic13_tt      7.564000      46    347.944006  
+NOR3HDMX           smic13_tt      7.564000       4     30.256001  
+NOR4B1HDLX         smic13_tt     12.103000       1     12.103000  
+NOR4B1HDMX         smic13_tt     12.103000       1     12.103000  
+NOR4HD3X           smic13_tt     19.667999       1     19.667999  
+NOR4HDLX           smic13_tt     10.590000      18    190.620003  
+OAI21B2HD1X        smic13_tt     10.590000       1     10.590000  
+OAI21B2HD2X        smic13_tt     13.616000       1     13.616000  
+OAI21B2HDLX        smic13_tt     10.590000      70    741.300011  
+OAI21B2HDMX        smic13_tt     10.590000       4     42.360001  
+OAI21HD1X          smic13_tt      9.077000      62    562.773979  
+OAI21HD2X          smic13_tt     15.129000      17    257.192995  
+OAI21HDLX          smic13_tt      7.564000     414   3131.496054  
+OAI21HDMX          smic13_tt      7.564000     408   3086.112053  
+OAI21HDUX          smic13_tt      7.564000     207   1565.748027  
+OAI22B2HD1X        smic13_tt     13.616000       5     68.080001  
+OAI22B2HD2X        smic13_tt     19.667999      13    255.683990  
+OAI22B2HDLX        smic13_tt     12.103000      49    593.046985  
+OAI22B2HDMX        smic13_tt     12.103000     182   2202.745943  
+OAI22HD1X          smic13_tt     10.590000     246   2605.140038  
+OAI22HD2X          smic13_tt     18.155001      21    381.255014  
+OAI22HDLX          smic13_tt      9.077000     700   6353.899765  
+OAI22HDMX          smic13_tt      9.077000    1284  11654.867569  
+OAI31HDMX          smic13_tt     10.590000      17    180.030003  
+OAI32HDMX          smic13_tt     12.103000       1     12.103000  
+OAI211HD1X         smic13_tt     10.590000      19    201.210003  
+OAI211HDLX         smic13_tt     10.590000      62    656.580009  
+OAI211HDMX         smic13_tt     10.590000       1     10.590000  
+OAI222HD1X         smic13_tt     15.129000       4     60.515999  
+OAI222HDLX         smic13_tt     13.616000     108   1470.528019  
+OR2HD1X            smic13_tt      7.564000      90    680.760012  
+OR2HD2X            smic13_tt     10.590000     102   1080.180016  
+OR2HDLX            smic13_tt      7.564000     469   3547.516061  
+OR2HDMX            smic13_tt      7.564000      42    317.688005  
+OR3HD1X            smic13_tt      9.077000      10     90.769997  
+OR3HD2X            smic13_tt     12.103000      27    326.780992  
+OR3HDLX            smic13_tt      9.077000       7     63.538998  
+OR3HDMX            smic13_tt      9.077000       1      9.077000  
+OR4HDLX            smic13_tt     12.103000       2     24.205999  
+XNOR2HD1X          smic13_tt     15.129000     418   6323.921879  
+XNOR2HD2X          smic13_tt     16.642000     196   3261.832039  
+XNOR2HD3X          smic13_tt     19.667999      33    649.043976  
+XNOR2HDMX          smic13_tt     15.129000    1807  27338.102476  
+XOR2CLKHD1X        smic13_tt     15.129000      10    151.289997  
+XOR2CLKHD2X        smic13_tt     16.642000       8    133.136002  
+XOR2CLKHD3X        smic13_tt     19.667999      18    354.023987  
+XOR2HD1X           smic13_tt     15.129000     249   3767.120928  
+XOR2HD2X           smic13_tt     16.642000      91   1514.422018  
+XOR2HD3X           smic13_tt     19.667999      17    334.355988  
+XOR2HDMX           smic13_tt     15.129000     432   6535.727875  
+XOR3HD1X           smic13_tt     28.745001       7    201.215006  
+XOR3HD2X           smic13_tt     28.745001       6    172.470005  
+XOR3HDLX           smic13_tt     27.232000      62   1688.384022  
+XOR3HDMX           smic13_tt     27.232000       6    163.392002  
+-----------------------------------------------------------------------------
+Total 177 references                                316348.204767
+
+****************************************
+Design: npu_controller 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2CLKHD2X        smic13_tt     10.590000       2     21.180000  
+AND2CLKHD3X        smic13_tt     12.103000       2     24.205999  
+AND2CLKHD4X        smic13_tt     13.616000       1     13.616000  
+AND2HD1X           smic13_tt      7.564000       5     37.820001  
+AND2HDMX           smic13_tt      7.564000      30    226.920004  
+AND3HDLX           smic13_tt      9.077000       2     18.153999  
+AOI21B2HDLX        smic13_tt      9.077000       3     27.230999  
+AOI21HD1X          smic13_tt      9.077000      13    118.000996  
+AOI21HD2X          smic13_tt     15.129000       1     15.129000  
+AOI21HDLX          smic13_tt      7.564000      43    325.252006  
+AOI21HDMX          smic13_tt      7.564000       5     37.820001  
+AOI21HDUX          smic13_tt      7.564000       3     22.692000  
+AOI22B2HD2X        smic13_tt     18.155001       2     36.310001  
+AOI22B2HDLX        smic13_tt     12.103000      22    266.265993  
+AOI22B2HDMX        smic13_tt     12.103000       5     60.514998  
+AOI22HD1X          smic13_tt     10.590000       8     84.720001  
+AOI22HD2X          smic13_tt     16.642000       6     99.852001  
+AOI22HDLX          smic13_tt      9.077000     192   1742.783936  
+AOI22HDMX          smic13_tt      9.077000      78    708.005974  
+AOI31HDLX          smic13_tt      9.077000       7     63.538998  
+AOI32HDLX          smic13_tt     10.590000      17    180.030003  
+AOI211HDLX         smic13_tt      9.077000      18    163.385994  
+AOI222HDLX         smic13_tt     15.129000       6     90.773998  
+BUFHD2X            smic13_tt      7.564000       1      7.564000  
+BUFHD3X            smic13_tt     10.590000       2     21.180000  
+BUFHD4X            smic13_tt     13.616000       1     13.616000  
+BUFHD6X            smic13_tt     18.155001       5     90.775003  
+BUFHDLX            smic13_tt      6.052000       5     30.260000  
+BUFHDMX            smic13_tt      6.052000       6     36.312000  
+DEL1HD1X           smic13_tt     10.590000       1     10.590000  
+FAHHD1X            smic13_tt     37.821999      10    378.219986  r
+FAHHD2X            smic13_tt     42.361000       6    254.166000  r
+FAHHDLX            smic13_tt     37.821999      95   3593.089867  r
+FAHHDMX            smic13_tt     37.821999      42   1588.523941  r
+FFDQRHD1X          smic13_tt     36.310001      36   1307.160049  n
+FFDQRHD2X          smic13_tt     39.334999      47   1848.744957  n
+FFDQRHDMX          smic13_tt     36.310001     454  16484.740623  n
+FFDQSHDLX          smic13_tt     31.771000       2     63.542000  n
+FFDRHQHD1X         smic13_tt     39.334999       2     78.669998  n
+FFDRHQHD3X         smic13_tt     55.977001      58   3246.666069  n
+FFDSHQHD3X         smic13_tt     49.925999       1     49.925999  n
+HAHD1X             smic13_tt     22.694000       8    181.552002  r
+HAHDLX             smic13_tt     22.694000      37    839.678009  r
+HAHDMX             smic13_tt     22.694000       7    158.858002  r
+INVCLKHD2X         smic13_tt      6.052000       6     36.312000  
+INVCLKHD3X         smic13_tt      9.077000       1      9.077000  
+INVCLKHD14X        smic13_tt     27.232000       2     54.464001  
+INVCLKHDMX         smic13_tt      4.539000       1      4.539000  
+INVHD1X            smic13_tt      4.539000      14     63.546000  
+INVHD2X            smic13_tt      6.052000       5     30.260000  
+INVHD4X            smic13_tt     10.590000       1     10.590000  
+INVHD6X            smic13_tt     13.616000       2     27.232000  
+INVHD8X            smic13_tt     18.155001       2     36.310001  
+INVHDLX            smic13_tt      4.539000     140    635.460005  
+INVHDMX            smic13_tt      4.539000     116    526.524004  
+INVHDPX            smic13_tt      4.539000      82    372.198003  
+INVHDUX            smic13_tt      4.539000      27    122.553001  
+MUX2CLKHD2X        smic13_tt     15.129000       6     90.773998  
+MUX2HD1X           smic13_tt     13.616000      16    217.856003  
+MUX2HD2X           smic13_tt     16.642000       7    116.494001  
+MUX2HD3X           smic13_tt     19.667999      24    472.031982  
+MUX2HDMX           smic13_tt     12.103000     507   6136.220841  
+NAND2B1HD2X        smic13_tt     12.103000       1     12.103000  
+NAND2B1HDMX        smic13_tt      7.564000       9     68.076001  
+NAND2HD1X          smic13_tt      6.052000      24    145.248001  
+NAND2HD2X          smic13_tt     10.590000      33    349.470005  
+NAND2HD3X          smic13_tt     13.616000       8    108.928001  
+NAND2HDLX          smic13_tt      6.052000       2     12.104000  
+NAND2HDMX          smic13_tt      6.052000      13     78.676001  
+NAND2HDUX          smic13_tt      4.539000     309   1402.551011  
+NAND3B1HD1X        smic13_tt     10.590000       1     10.590000  
+NAND3B1HDLX        smic13_tt      9.077000       2     18.153999  
+NAND3HDLX          smic13_tt      7.564000      12     90.768002  
+NAND3HDMX          smic13_tt      7.564000       1      7.564000  
+NAND4HDLX          smic13_tt      9.077000       7     63.538998  
+NOR2B1HD2X         smic13_tt     12.103000       5     60.514998  
+NOR2B1HDLX         smic13_tt      7.564000       6     45.384001  
+NOR2B1HDUX         smic13_tt      7.564000       6     45.384001  
+NOR2HD1X           smic13_tt      6.052000      17    102.884001  
+NOR2HD2X           smic13_tt      9.077000      17    154.308994  
+NOR2HD3X           smic13_tt     13.616000      14    190.624002  
+NOR2HDLX           smic13_tt      6.052000       1      6.052000  
+NOR2HDMX           smic13_tt      6.052000       3     18.156000  
+NOR2HDUX           smic13_tt      4.539000     120    544.680004  
+NOR3HD1X           smic13_tt      7.564000       7     52.948001  
+NOR3HD2X           smic13_tt     13.616000       4     54.464001  
+NOR3HDLX           smic13_tt      7.564000       1      7.564000  
+NOR4HDLX           smic13_tt     10.590000      12    127.080002  
+NOR4HDMX           smic13_tt     10.590000       1     10.590000  
+OAI21B2HDLX        smic13_tt     10.590000       1     10.590000  
+OAI21HD1X          smic13_tt      9.077000       1      9.077000  
+OAI21HD2X          smic13_tt     15.129000       2     30.257999  
+OAI21HDLX          smic13_tt      7.564000       7     52.948001  
+OAI21HDMX          smic13_tt      7.564000      21    158.844003  
+OAI21HDUX          smic13_tt      7.564000      17    128.588002  
+OAI22B2HD2X        smic13_tt     19.667999       1     19.667999  
+OAI22B2HDLX        smic13_tt     12.103000      51    617.252984  
+OAI22B2HDMX        smic13_tt     12.103000      47    568.840985  
+OAI22HD1X          smic13_tt     10.590000       4     42.360001  
+OAI22HDLX          smic13_tt      9.077000      46    417.541985  
+OAI22HDMX          smic13_tt      9.077000      34    308.617989  
+OAI211HD1X         smic13_tt     10.590000       2     21.180000  
+OAI211HDLX         smic13_tt     10.590000       6     63.540001  
+OAI221HDLX         smic13_tt     13.616000       2     27.232000  
+OAI222HD1X         smic13_tt     15.129000       1     15.129000  
+OAI222HDLX         smic13_tt     13.616000      27    367.632005  
+OAI222HDMX         smic13_tt     15.129000       3     45.386999  
+OR2HD1X            smic13_tt      7.564000       2     15.128000  
+OR2HD2X            smic13_tt     10.590000       3     31.770000  
+OR2HDLX            smic13_tt      7.564000      20    151.280003  
+OR2HDMX            smic13_tt      7.564000       1      7.564000  
+OR3HD2X            smic13_tt     12.103000       1     12.103000  
+OR3HDLX            smic13_tt      9.077000       2     18.153999  
+OR4HDLX            smic13_tt     12.103000       1     12.103000  
+XNOR2HD1X          smic13_tt     15.129000       2     30.257999  
+XNOR2HD2X          smic13_tt     16.642000       2     33.284000  
+XNOR2HDMX          smic13_tt     15.129000       1     15.129000  
+XOR2HD1X           smic13_tt     15.129000       3     45.386999  
+XOR2HD2X           smic13_tt     16.642000       9    149.778002  
+XOR2HD3X           smic13_tt     19.667999       1     19.667999  
+-----------------------------------------------------------------------------
+Total 120 references                                50865.177229
+
+****************************************
+Design: npu_mem_engine 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2CLKHD1X        smic13_tt      7.564000      13     98.332002  
+AND2CLKHD2X        smic13_tt     10.590000      28    296.520004  
+AND2CLKHD3X        smic13_tt     12.103000      74    895.621977  
+AND2CLKHD4X        smic13_tt     13.616000      25    340.400004  
+AND2HD1X           smic13_tt      7.564000      70    529.480009  
+AND2HD2X           smic13_tt     10.590000      45    476.550007  
+AND2HDMX           smic13_tt      7.564000     238   1800.232031  
+AND3HD1X           smic13_tt      9.077000       1      9.077000  
+AND3HD2X           smic13_tt     12.103000      21    254.162993  
+AND3HDLX           smic13_tt      9.077000      11     99.846996  
+AND3HDMX           smic13_tt      9.077000       2     18.153999  
+AND4HD2X           smic13_tt     13.616000       3     40.848001  
+AND4HDLX           smic13_tt     12.103000       2     24.205999  
+AND4HDMX           smic13_tt     12.103000       1     12.103000  
+AOI21B2HD1X        smic13_tt      9.077000       3     27.230999  
+AOI21B2HD2X        smic13_tt     13.616000       2     27.232000  
+AOI21B2HDLX        smic13_tt      9.077000       8     72.615997  
+AOI21HD1X          smic13_tt      9.077000      62    562.773979  
+AOI21HD2X          smic13_tt     15.129000       3     45.386999  
+AOI21HDLX          smic13_tt      7.564000     189   1429.596025  
+AOI21HDMX          smic13_tt      7.564000      66    499.224009  
+AOI21HDUX          smic13_tt      7.564000       1      7.564000  
+AOI22B2HD1X        smic13_tt     13.616000      13    177.008002  
+AOI22B2HDLX        smic13_tt     12.103000      58    701.973982  
+AOI22B2HDMX        smic13_tt     12.103000       7     84.720998  
+AOI22HD1X          smic13_tt     10.590000      23    243.570004  
+AOI22HD2X          smic13_tt     16.642000       1     16.642000  
+AOI22HDLX          smic13_tt      9.077000     156   1416.011948  
+AOI22HDMX          smic13_tt      9.077000      61    553.696980  
+AOI31HD1X          smic13_tt     10.590000      16    169.440002  
+AOI31HDLX          smic13_tt      9.077000      11     99.846996  
+AOI31HDMX          smic13_tt     10.590000       1     10.590000  
+AOI32HD1X          smic13_tt     12.103000       3     36.308999  
+AOI32HDLX          smic13_tt     10.590000      16    169.440002  
+AOI211HD1X         smic13_tt     15.129000       1     15.129000  
+AOI211HD2X         smic13_tt     16.642000       2     33.284000  
+AOI211HDLX         smic13_tt      9.077000      25    226.924992  
+BUFCLKHD1X         smic13_tt      6.052000      10     60.520000  
+BUFCLKHD2X         smic13_tt      9.077000       8     72.615997  
+BUFCLKHD3X         smic13_tt     10.590000       2     21.180000  
+BUFCLKHD4X         smic13_tt     12.103000       3     36.308999  
+BUFHD1X            smic13_tt      6.052000      14     84.728001  
+BUFHD2X            smic13_tt      7.564000      49    370.636006  
+BUFHD3X            smic13_tt     10.590000      23    243.570004  
+BUFHD4X            smic13_tt     13.616000      43    585.488008  
+BUFHD6X            smic13_tt     18.155001      53    962.215036  
+BUFHDLX            smic13_tt      6.052000       2     12.104000  
+DEL1HD1X           smic13_tt     10.590000      16    169.440002  
+FAHD2X             smic13_tt     45.387001       1     45.387001  r
+FAHDMX             smic13_tt     39.334999       1     39.334999  r
+FAHHD1X            smic13_tt     37.821999      37   1399.413948  r
+FAHHD2X            smic13_tt     42.361000       4    169.444000  r
+FAHHDLX            smic13_tt     37.821999     120   4538.639832  r
+FAHHDMX            smic13_tt     37.821999      41   1550.701942  r
+FFDQRHD1X          smic13_tt     36.310001       6    217.860008  n
+FFDQRHD2X          smic13_tt     39.334999       2     78.669998  n
+FFDQRHDMX          smic13_tt     36.310001     509  18481.790699  n
+FFDRHQHD3X         smic13_tt     55.977001      11    615.747013  n
+HAHD1X             smic13_tt     22.694000      10    226.940002  r
+HAHD2X             smic13_tt     27.232000      16    435.712006  r
+HAHDLX             smic13_tt     22.694000     124   2814.056030  r
+HAHDMX             smic13_tt     22.694000      20    453.880005  r
+INVCLKHD2X         smic13_tt      6.052000      80    484.160004  
+INVCLKHD3X         smic13_tt      9.077000      10     90.769997  
+INVCLKHD14X        smic13_tt     27.232000       8    217.856003  
+INVCLKHDMX         smic13_tt      4.539000      37    167.943001  
+INVHD1X            smic13_tt      4.539000      71    322.269002  
+INVHD2X            smic13_tt      6.052000     169   1022.788008  
+INVHD3X            smic13_tt      9.077000      69    626.312977  
+INVHD4X            smic13_tt     10.590000      67    709.530010  
+INVHD5X            smic13_tt     12.103000      13    157.338996  
+INVHD6X            smic13_tt     13.616000      17    231.472003  
+INVHD7X            smic13_tt     16.642000       8    133.136002  
+INVHD8X            smic13_tt     18.155001      35    635.425024  
+INVHD12X           smic13_tt     34.797001       2     69.594002  
+INVHD16X           smic13_tt     48.412998       2     96.825996  
+INVHDLX            smic13_tt      4.539000     555   2519.145019  
+INVHDMX            smic13_tt      4.539000     187    848.793006  
+INVHDPX            smic13_tt      4.539000     323   1466.097011  
+INVHDUX            smic13_tt      4.539000      41    186.099001  
+MUX2CLKHD2X        smic13_tt     15.129000      14    211.805996  
+MUX2CLKHD3X        smic13_tt     18.155001      19    344.945013  
+MUX2HD1X           smic13_tt     13.616000      13    177.008002  
+MUX2HD2X           smic13_tt     16.642000      47    782.174009  
+MUX2HD3X           smic13_tt     19.667999      40    786.719971  
+MUX2HDMX           smic13_tt     12.103000     113   1367.638965  
+MUXI2HD1X          smic13_tt     16.642000       2     33.284000  
+MUXI2HDMX          smic13_tt     16.642000       1     16.642000  
+NAND2B1HD1X        smic13_tt      7.564000      17    128.588002  
+NAND2B1HD2X        smic13_tt     12.103000      13    157.338996  
+NAND2B1HDMX        smic13_tt      7.564000      71    537.044009  
+NAND2HD1X          smic13_tt      6.052000     601   3637.252028  
+NAND2HD2X          smic13_tt     10.590000     768   8133.120117  
+NAND2HD3X          smic13_tt     13.616000     525   7148.400092  
+NAND2HDLX          smic13_tt      6.052000      78    472.056004  
+NAND2HDMX          smic13_tt      6.052000     364   2202.928017  
+NAND2HDUX          smic13_tt      4.539000    1314   5964.246045  
+NAND3B1HD1X        smic13_tt     10.590000       9     95.310001  
+NAND3B1HDLX        smic13_tt      9.077000       1      9.077000  
+NAND3B1HDMX        smic13_tt      9.077000       3     27.230999  
+NAND3HD1X          smic13_tt      9.077000      71    644.466976  
+NAND3HDLX          smic13_tt      7.564000      23    173.972003  
+NAND3HDMX          smic13_tt      7.564000      44    332.816006  
+NAND4B1HDLX        smic13_tt     10.590000       7     74.130001  
+NAND4B1HDMX        smic13_tt     12.103000       2     24.205999  
+NAND4HDLX          smic13_tt      9.077000       4     36.307999  
+NAND4HDMX          smic13_tt      9.077000      18    163.385994  
+NOR2B1HD1X         smic13_tt      7.564000      14    105.896002  
+NOR2B1HD2X         smic13_tt     12.103000      47    568.840985  
+NOR2B1HDLX         smic13_tt      7.564000      31    234.484004  
+NOR2B1HDMX         smic13_tt      7.564000       6     45.384001  
+NOR2B1HDUX         smic13_tt      7.564000      44    332.816006  
+NOR2HD1X           smic13_tt      6.052000     222   1343.544010  
+NOR2HD2X           smic13_tt      9.077000     222   2015.093925  
+NOR2HD3X           smic13_tt     13.616000      90   1225.440016  
+NOR2HDLX           smic13_tt      6.052000      36    217.872002  
+NOR2HDMX           smic13_tt      6.052000      68    411.536003  
+NOR2HDUX           smic13_tt      4.539000     573   2600.847020  
+NOR3B1HDMX         smic13_tt      9.077000       1      9.077000  
+NOR3HD1X           smic13_tt      7.564000       1      7.564000  
+NOR3HDLX           smic13_tt      7.564000       4     30.256001  
+NOR3HDMX           smic13_tt      7.564000       2     15.128000  
+NOR4HDLX           smic13_tt     10.590000       1     10.590000  
+NOR4HDMX           smic13_tt     10.590000       5     52.950001  
+OAI21B2HD2X        smic13_tt     13.616000       2     27.232000  
+OAI21B2HDMX        smic13_tt     10.590000       1     10.590000  
+OAI21HD1X          smic13_tt      9.077000      28    254.155991  
+OAI21HD2X          smic13_tt     15.129000       2     30.257999  
+OAI21HDLX          smic13_tt      7.564000      33    249.612004  
+OAI21HDMX          smic13_tt      7.564000     119    900.116015  
+OAI21HDUX          smic13_tt      7.564000      68    514.352009  
+OAI22B2HD1X        smic13_tt     13.616000      28    381.248005  
+OAI22B2HD2X        smic13_tt     19.667999      18    354.023987  
+OAI22B2HDLX        smic13_tt     12.103000      33    399.398990  
+OAI22B2HDMX        smic13_tt     12.103000     138   1670.213957  
+OAI22HD1X          smic13_tt     10.590000       6     63.540001  
+OAI22HDLX          smic13_tt      9.077000      85    771.544971  
+OAI22HDMX          smic13_tt      9.077000      20    181.539993  
+OAI31HDMX          smic13_tt     10.590000       3     31.770000  
+OAI32HDMX          smic13_tt     12.103000       1     12.103000  
+OAI211HD1X         smic13_tt     10.590000       8     84.720001  
+OAI211HD2X         smic13_tt     18.155001       1     18.155001  
+OAI211HDLX         smic13_tt     10.590000     111   1175.490017  
+OAI211HDMX         smic13_tt     10.590000       1     10.590000  
+OAI221HDLX         smic13_tt     13.616000       6     81.696001  
+OAI222HD1X         smic13_tt     15.129000       4     60.515999  
+OAI222HDLX         smic13_tt     13.616000      25    340.400004  
+OAI222HDMX         smic13_tt     15.129000       4     60.515999  
+OR2HD1X            smic13_tt      7.564000      36    272.304005  
+OR2HD2X            smic13_tt     10.590000      69    730.710011  
+OR2HDLX            smic13_tt      7.564000     125    945.500016  
+OR2HDMX            smic13_tt      7.564000      30    226.920004  
+OR3HD1X            smic13_tt      9.077000       1      9.077000  
+OR3HD2X            smic13_tt     12.103000       6     72.617998  
+OR3HDLX            smic13_tt      9.077000       4     36.307999  
+OR4HDMX            smic13_tt     12.103000       1     12.103000  
+XNOR2HD1X          smic13_tt     15.129000      45    680.804987  
+XNOR2HD2X          smic13_tt     16.642000     100   1664.200020  
+XNOR2HD3X          smic13_tt     19.667999      21    413.027985  
+XNOR2HDMX          smic13_tt     15.129000     116   1754.963966  
+XOR2CLKHD1X        smic13_tt     15.129000       6     90.773998  
+XOR2CLKHD3X        smic13_tt     19.667999       2     39.335999  
+XOR2HD1X           smic13_tt     15.129000      24    363.095993  
+XOR2HD2X           smic13_tt     16.642000      26    432.692005  
+XOR2HD3X           smic13_tt     19.667999       1     19.667999  
+XOR2HDMX           smic13_tt     15.129000      72   1089.287979  
+XOR3HD1X           smic13_tt     28.745001       7    201.215006  
+XOR3HD2X           smic13_tt     28.745001       3     86.235003  
+XOR3HD3X           smic13_tt     31.771000       1     31.771000  
+XOR3HDLX           smic13_tt     27.232000      48   1307.136017  
+XOR3HDMX           smic13_tt     27.232000       2     54.464001  
+-----------------------------------------------------------------------------
+Total 171 references                                116321.091689
+
+****************************************
+Design: npu_regfile 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HD1X           smic13_tt      7.564000       3     22.692000  
+AND3HDLX           smic13_tt      9.077000       1      9.077000  
+AOI21HDLX          smic13_tt      7.564000      30    226.920004  
+AOI22B2HDLX        smic13_tt     12.103000     452   5470.555859  
+AOI22HDLX          smic13_tt      9.077000     238   2160.325920  
+AOI211HDLX         smic13_tt      9.077000       2     18.153999  
+BUFCLKHDMX         smic13_tt      6.052000       3     18.156000  
+BUFHDMX            smic13_tt      6.052000      20    121.040001  
+FFDQRHD1X          smic13_tt     36.310001       5    181.550007  n
+FFDQRHD2X          smic13_tt     39.334999       8    314.679993  n
+FFDQRHDMX          smic13_tt     36.310001     468  16993.080643  n
+INVCLKHDMX         smic13_tt      4.539000       1      4.539000  
+INVHDLX            smic13_tt      4.539000      39    177.021001  
+INVHDMX            smic13_tt      4.539000      38    172.482001  
+NAND2B1HDMX        smic13_tt      7.564000       2     15.128000  
+NAND2HDMX          smic13_tt      6.052000       2     12.104000  
+NAND2HDUX          smic13_tt      4.539000      70    317.730002  
+NAND3HDLX          smic13_tt      7.564000      16    121.024002  
+NAND4HDLX          smic13_tt      9.077000      47    426.618984  
+NOR2B1HD2X         smic13_tt     12.103000       1     12.103000  
+NOR2HD1X           smic13_tt      6.052000      36    217.872002  
+NOR2HD2X           smic13_tt      9.077000       6     54.461998  
+NOR2HDLX           smic13_tt      6.052000       4     24.208000  
+NOR2HDMX           smic13_tt      6.052000       1      6.052000  
+NOR2HDUX           smic13_tt      4.539000      32    145.248001  
+NOR3HDLX           smic13_tt      7.564000       2     15.128000  
+NOR4HDLX           smic13_tt     10.590000       2     21.180000  
+OAI21HDUX          smic13_tt      7.564000       1      7.564000  
+OAI22HDLX          smic13_tt      9.077000      14    127.077995  
+OAI211HDLX         smic13_tt     10.590000       2     21.180000  
+OR2HDLX            smic13_tt      7.564000       1      7.564000  
+-----------------------------------------------------------------------------
+Total 31 references                                 27442.517414
+
+****************************************
+Design: output_buffer 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HD1X           smic13_tt      7.564000       2     15.128000  
+AND2HD2X           smic13_tt     10.590000       1     10.590000  
+AOI22B2HDLX        smic13_tt     12.103000       1     12.103000  
+AOI22HDLX          smic13_tt      9.077000      11     99.846996  
+FFDQRHDMX          smic13_tt     36.310001       3    108.930004  n
+INVHDLX            smic13_tt      4.539000      15     68.085001  
+INVHDPX            smic13_tt      4.539000       1      4.539000  
+NAND2HDUX          smic13_tt      4.539000     189    857.871006  
+NAND4HDMX          smic13_tt      9.077000       1      9.077000  
+NOR2HD3X           smic13_tt     13.616000       1     13.616000  
+NOR2HDUX           smic13_tt      4.539000       2      9.078000  
+NOR3HDLX           smic13_tt      7.564000       1      7.564000  
+NOR4HDLX           smic13_tt     10.590000       2     21.180000  
+OAI21HDUX          smic13_tt      7.564000       1      7.564000  
+OR2HDLX            smic13_tt      7.564000       2     15.128000  
+npu_mem_1rw_abstract              0.000000       2      0.000000  b
+-----------------------------------------------------------------------------
+Total 16 references                                  1260.300008
+
+****************************************
+Design: pe_array 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       3     22.692000  
+AOI22HDLX          smic13_tt      9.077000    1024   9294.847656  
+BUFCLKHD3X         smic13_tt     10.590000      13    137.670002  
+BUFHD2X            smic13_tt      7.564000      12     90.768002  
+BUFHD3X            smic13_tt     10.590000       2     21.180000  
+BUFHD4X            smic13_tt     13.616000       7     95.312001  
+BUFHD6X            smic13_tt     18.155001       2     36.310001  
+FFDQRHDMX          smic13_tt     36.310001       2     72.620003  n
+INVCLKHD2X         smic13_tt      6.052000      17    102.884001  
+INVCLKHD3X         smic13_tt      9.077000       8     72.615997  
+INVHD1X            smic13_tt      4.539000      22     99.858001  
+INVHD2X            smic13_tt      6.052000       1      6.052000  
+INVHD3X            smic13_tt      9.077000       1      9.077000  
+INVHD4X            smic13_tt     10.590000       1     10.590000  
+INVHD5X            smic13_tt     12.103000       3     36.308999  
+INVHD7X            smic13_tt     16.642000       1     16.642000  
+INVHDLX            smic13_tt      4.539000      43    195.177001  
+INVHDPX            smic13_tt      4.539000      13     59.007000  
+INVHDUX            smic13_tt      4.539000       1      4.539000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HDUX          smic13_tt      4.539000      10     45.390000  
+NAND4HDLX          smic13_tt      9.077000     256   2323.711914  
+NOR2HDUX           smic13_tt      4.539000      70    317.730002  
+NOR3HDLX           smic13_tt      7.564000       1      7.564000  
+OR3HDLX            smic13_tt      9.077000       1      9.077000  
+pe_0                          11357.316998       1  11357.316998  h, n
+pe_1                          11373.958998       1  11373.958998  h, n
+pe_2                          11373.959998       1  11373.959998  h, n
+pe_3                          11386.061997       1  11386.061997  h, n
+pe_4                          11376.983997       1  11376.983997  h, n
+pe_5                          11363.365996       1  11363.365996  h, n
+pe_6                          11372.444997       1  11372.444997  h, n
+pe_7                          11366.390996       1  11366.390996  h, n
+pe_8                          11360.340997       1  11360.340997  h, n
+pe_9                          11360.338996       1  11360.338996  h, n
+pe_10                         11364.878996       1  11364.878996  h, n
+pe_11                         11363.365996       1  11363.365996  h, n
+pe_12                         11370.930996       1  11370.930996  h, n
+pe_13                         11363.365996       1  11363.365996  h, n
+pe_14                         11373.957997       1  11373.957997  h, n
+pe_15                         11367.905997       1  11367.905997  h, n
+pe_16                         11361.853997       1  11361.853997  h, n
+pe_17                         11393.626997       1  11393.626997  h, n
+pe_18                         11393.626997       1  11393.626997  h, n
+pe_19                         11387.574997       1  11387.574997  h, n
+pe_20                         11366.392997       1  11366.392997  h, n
+pe_21                         11395.139997       1  11395.139997  h, n
+pe_22                         11383.034997       1  11383.034997  h, n
+pe_23                         11367.905997       1  11367.905997  h, n
+pe_24                         11357.315997       1  11357.315997  h, n
+pe_25                         11393.625997       1  11393.625997  h, n
+pe_26                         11399.679997       1  11399.679997  h, n
+pe_27                         11387.572996       1  11387.572996  h, n
+pe_28                         11372.444997       1  11372.444997  h, n
+pe_29                         11383.033996       1  11383.033996  h, n
+pe_30                         11386.061997       1  11386.061997  h, n
+pe_31                         11369.417996       1  11369.417996  h, n
+pe_32                         11354.286996       1  11354.286996  h, n
+pe_33                         11398.165997       1  11398.165997  h, n
+pe_34                         11420.859997       1  11420.859997  h, n
+pe_35                         11390.599997       1  11390.599997  h, n
+pe_36                         11369.417996       1  11369.417996  h, n
+pe_37                         11387.572996       1  11387.572996  h, n
+pe_38                         11393.625997       1  11393.625997  h, n
+pe_39                         11372.444997       1  11372.444997  h, n
+pe_40                         11355.801997       1  11355.801997  h, n
+pe_41                         11414.807997       1  11414.807997  h, n
+pe_42                         11395.138997       1  11395.138997  h, n
+pe_43                         11393.626997       1  11393.626997  h, n
+pe_44                         11372.444997       1  11372.444997  h, n
+pe_45                         11393.626997       1  11393.626997  h, n
+pe_46                         11387.573997       1  11387.573997  h, n
+pe_47                         11393.626997       1  11393.626997  h, n
+pe_48                         11366.392997       1  11366.392997  h, n
+pe_49                         11398.165997       1  11398.165997  h, n
+pe_50                         11398.165997       1  11398.165997  h, n
+pe_51                         11405.729997       1  11405.729997  h, n
+pe_52                         11363.365996       1  11363.365996  h, n
+pe_53                         11401.190997       1  11401.190997  h, n
+pe_54                         11387.573997       1  11387.573997  h, n
+pe_55                         11396.651997       1  11396.651997  h, n
+pe_56                         11395.138997       1  11395.138997  h, n
+pe_57                         11396.652997       1  11396.652997  h, n
+pe_58                         11402.704997       1  11402.704997  h, n
+pe_59                         11404.217997       1  11404.217997  h, n
+pe_60                         11420.859997       1  11420.859997  h, n
+pe_61                         11410.269997       1  11410.269997  h, n
+pe_62                         11401.190997       1  11401.190997  h, n
+pe_63                         11360.340997       1  11360.340997  h, n
+-----------------------------------------------------------------------------
+Total 89 references                                 741591.307374
+
+****************************************
+Design: pe_0 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       6     72.617998  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFCLKHDMX         smic13_tt      6.052000       3     18.156000  
+BUFHDLX            smic13_tt      6.052000       1      6.052000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVHDLX            smic13_tt      4.539000     197    894.183007  
+INVHDMX            smic13_tt      4.539000       3     13.617000  
+INVHDPX            smic13_tt      4.539000       2      9.078000  
+INVHDUX            smic13_tt      4.539000       1      4.539000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD1X           smic13_tt      6.052000       1      6.052000  
+NOR2HD2X           smic13_tt      9.077000       4     36.307999  
+NOR2HDMX           smic13_tt      6.052000       1      6.052000  
+NOR2HDUX           smic13_tt      4.539000       9     40.851000  
+OAI21B2HD1X        smic13_tt     10.590000       4     42.360001  
+OAI21HDUX          smic13_tt      7.564000       3     22.692000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 25 references                                 11357.316998
+
+****************************************
+Design: pe_1 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       6     72.617998  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFCLKHDMX         smic13_tt      6.052000       2     12.104000  
+BUFHD2X            smic13_tt      7.564000       1      7.564000  
+BUFHDLX            smic13_tt      6.052000       2     12.104000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVHDLX            smic13_tt      4.539000     196    889.644007  
+INVHDMX            smic13_tt      4.539000       5     22.695000  
+INVHDPX            smic13_tt      4.539000       2      9.078000  
+INVHDUX            smic13_tt      4.539000       1      4.539000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD1X           smic13_tt      6.052000       1      6.052000  
+NOR2HD2X           smic13_tt      9.077000       4     36.307999  
+NOR2HDLX           smic13_tt      6.052000       1      6.052000  
+NOR2HDMX           smic13_tt      6.052000       1      6.052000  
+NOR2HDUX           smic13_tt      4.539000       8     36.312000  
+OAI21B2HD1X        smic13_tt     10.590000       3     31.770000  
+OAI21B2HD2X        smic13_tt     13.616000       1     13.616000  
+OAI21HDUX          smic13_tt      7.564000       3     22.692000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 28 references                                 11373.958998
+
+****************************************
+Design: pe_2 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       6     72.617998  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFCLKHDMX         smic13_tt      6.052000       3     18.156000  
+BUFHDLX            smic13_tt      6.052000       3     18.156000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVHDLX            smic13_tt      4.539000     197    894.183007  
+INVHDMX            smic13_tt      4.539000       3     13.617000  
+INVHDPX            smic13_tt      4.539000       3     13.617000  
+INVHDUX            smic13_tt      4.539000       1      4.539000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD2X           smic13_tt      9.077000       4     36.307999  
+NOR2HDMX           smic13_tt      6.052000       2     12.104000  
+NOR2HDUX           smic13_tt      4.539000       9     40.851000  
+OAI21B2HD1X        smic13_tt     10.590000       4     42.360001  
+OAI21HDUX          smic13_tt      7.564000       3     22.692000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 24 references                                 11373.959998
+
+****************************************
+Design: pe_3 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       6     72.617998  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFCLKHDMX         smic13_tt      6.052000       1      6.052000  
+BUFHD1X            smic13_tt      6.052000       1      6.052000  
+BUFHDLX            smic13_tt      6.052000       3     18.156000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVCLKHDMX         smic13_tt      4.539000       2      9.078000  
+INVHDLX            smic13_tt      4.539000     199    903.261007  
+INVHDMX            smic13_tt      4.539000       2      9.078000  
+INVHDPX            smic13_tt      4.539000       2      9.078000  
+INVHDUX            smic13_tt      4.539000       1      4.539000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD1X           smic13_tt      6.052000       2     12.104000  
+NOR2HD2X           smic13_tt      9.077000       6     54.461998  
+NOR2HDUX           smic13_tt      4.539000       7     31.773000  
+OAI21B2HD1X        smic13_tt     10.590000       4     42.360001  
+OAI21HDUX          smic13_tt      7.564000       3     22.692000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 26 references                                 11386.061997
+
+****************************************
+Design: pe_4 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       6     72.617998  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFCLKHDMX         smic13_tt      6.052000       1      6.052000  
+BUFHD1X            smic13_tt      6.052000       1      6.052000  
+BUFHDLX            smic13_tt      6.052000       3     18.156000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVCLKHDMX         smic13_tt      4.539000       1      4.539000  
+INVHDLX            smic13_tt      4.539000     198    898.722007  
+INVHDMX            smic13_tt      4.539000       2      9.078000  
+INVHDPX            smic13_tt      4.539000       2      9.078000  
+INVHDUX            smic13_tt      4.539000       1      4.539000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD1X           smic13_tt      6.052000       2     12.104000  
+NOR2HD2X           smic13_tt      9.077000       6     54.461998  
+NOR2HDUX           smic13_tt      4.539000       7     31.773000  
+OAI21B2HD1X        smic13_tt     10.590000       4     42.360001  
+OAI21HDUX          smic13_tt      7.564000       3     22.692000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 26 references                                 11376.983997
+
+****************************************
+Design: pe_5 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       5     60.514998  
+AOI22B2HDMX        smic13_tt     12.103000       1     12.103000  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFCLKHDMX         smic13_tt      6.052000       1      6.052000  
+BUFHDLX            smic13_tt      6.052000       2     12.104000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVHDLX            smic13_tt      4.539000     198    898.722007  
+INVHDMX            smic13_tt      4.539000       4     18.156000  
+INVHDUX            smic13_tt      4.539000       1      4.539000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD1X           smic13_tt      6.052000       1      6.052000  
+NOR2HD2X           smic13_tt      9.077000       7     63.538998  
+NOR2HDUX           smic13_tt      4.539000       7     31.773000  
+OAI21B2HD1X        smic13_tt     10.590000       4     42.360001  
+OAI21HDUX          smic13_tt      7.564000       3     22.692000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 24 references                                 11363.365996
+
+****************************************
+Design: pe_6 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       6     72.617998  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFCLKHDMX         smic13_tt      6.052000       1      6.052000  
+BUFHD1X            smic13_tt      6.052000       1      6.052000  
+BUFHDLX            smic13_tt      6.052000       3     18.156000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVHDLX            smic13_tt      4.539000     198    898.722007  
+INVHDMX            smic13_tt      4.539000       2      9.078000  
+INVHDPX            smic13_tt      4.539000       2      9.078000  
+INVHDUX            smic13_tt      4.539000       1      4.539000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD1X           smic13_tt      6.052000       2     12.104000  
+NOR2HD2X           smic13_tt      9.077000       6     54.461998  
+NOR2HDUX           smic13_tt      4.539000       7     31.773000  
+OAI21B2HD1X        smic13_tt     10.590000       4     42.360001  
+OAI21HDUX          smic13_tt      7.564000       3     22.692000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 25 references                                 11372.444997
+
+****************************************
+Design: pe_7 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       6     72.617998  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFHDLX            smic13_tt      6.052000       3     18.156000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVHDLX            smic13_tt      4.539000     198    898.722007  
+INVHDMX            smic13_tt      4.539000       3     13.617000  
+INVHDPX            smic13_tt      4.539000       1      4.539000  
+INVHDUX            smic13_tt      4.539000       1      4.539000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD2X           smic13_tt      9.077000       8     72.615997  
+NOR2HDUX           smic13_tt      4.539000       7     31.773000  
+OAI21B2HD1X        smic13_tt     10.590000       4     42.360001  
+OAI21HDUX          smic13_tt      7.564000       3     22.692000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 22 references                                 11366.390996
+
+****************************************
+Design: pe_8 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       5     60.514998  
+AOI22B2HDMX        smic13_tt     12.103000       1     12.103000  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFCLKHDMX         smic13_tt      6.052000       1      6.052000  
+BUFHD1X            smic13_tt      6.052000       1      6.052000  
+BUFHDLX            smic13_tt      6.052000       1      6.052000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVHDLX            smic13_tt      4.539000     201    912.339007  
+INVHDMX            smic13_tt      4.539000       1      4.539000  
+INVHDUX            smic13_tt      4.539000       1      4.539000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD1X           smic13_tt      6.052000       2     12.104000  
+NOR2HD2X           smic13_tt      9.077000       6     54.461998  
+NOR2HDUX           smic13_tt      4.539000       7     31.773000  
+OAI21B2HD1X        smic13_tt     10.590000       4     42.360001  
+OAI21HDUX          smic13_tt      7.564000       3     22.692000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 25 references                                 11360.340997
+
+****************************************
+Design: pe_9 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       6     72.617998  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFHDLX            smic13_tt      6.052000       2     12.104000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVHDLX            smic13_tt      4.539000     200    907.800007  
+INVHDMX            smic13_tt      4.539000       1      4.539000  
+INVHDPX            smic13_tt      4.539000       1      4.539000  
+INVHDUX            smic13_tt      4.539000       1      4.539000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD2X           smic13_tt      9.077000       8     72.615997  
+NOR2HDUX           smic13_tt      4.539000       7     31.773000  
+OAI21B2HD1X        smic13_tt     10.590000       4     42.360001  
+OAI21HDUX          smic13_tt      7.564000       3     22.692000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 22 references                                 11360.338996
+
+****************************************
+Design: pe_10 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       6     72.617998  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFCLKHDMX         smic13_tt      6.052000       1      6.052000  
+BUFHDLX            smic13_tt      6.052000       2     12.104000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVHDLX            smic13_tt      4.539000     198    898.722007  
+INVHDMX            smic13_tt      4.539000       3     13.617000  
+INVHDPX            smic13_tt      4.539000       1      4.539000  
+INVHDUX            smic13_tt      4.539000       1      4.539000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD1X           smic13_tt      6.052000       1      6.052000  
+NOR2HD2X           smic13_tt      9.077000       7     63.538998  
+NOR2HDLX           smic13_tt      6.052000       1      6.052000  
+NOR2HDUX           smic13_tt      4.539000       6     27.234000  
+OAI21B2HD1X        smic13_tt     10.590000       4     42.360001  
+OAI21HDUX          smic13_tt      7.564000       3     22.692000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 25 references                                 11364.878996
+
+****************************************
+Design: pe_11 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       6     72.617998  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFCLKHDMX         smic13_tt      6.052000       1      6.052000  
+BUFHDLX            smic13_tt      6.052000       2     12.104000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVHDLX            smic13_tt      4.539000     198    898.722007  
+INVHDMX            smic13_tt      4.539000       3     13.617000  
+INVHDPX            smic13_tt      4.539000       2      9.078000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD1X           smic13_tt      6.052000       1      6.052000  
+NOR2HD2X           smic13_tt      9.077000       7     63.538998  
+NOR2HDUX           smic13_tt      4.539000       7     31.773000  
+OAI21B2HD1X        smic13_tt     10.590000       4     42.360001  
+OAI21HDUX          smic13_tt      7.564000       3     22.692000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 23 references                                 11363.365996
+
+****************************************
+Design: pe_12 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       6     72.617998  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFCLKHDMX         smic13_tt      6.052000       1      6.052000  
+BUFHDLX            smic13_tt      6.052000       3     18.156000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVHDLX            smic13_tt      4.539000     199    903.261007  
+INVHDMX            smic13_tt      4.539000       2      9.078000  
+INVHDPX            smic13_tt      4.539000       2      9.078000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD2X           smic13_tt      9.077000       7     63.538998  
+NOR2HDLX           smic13_tt      6.052000       2     12.104000  
+NOR2HDUX           smic13_tt      4.539000       6     27.234000  
+OAI21B2HD1X        smic13_tt     10.590000       4     42.360001  
+OAI21HDUX          smic13_tt      7.564000       3     22.692000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 23 references                                 11370.930996
+
+****************************************
+Design: pe_13 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       6     72.617998  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFCLKHDMX         smic13_tt      6.052000       1      6.052000  
+BUFHDLX            smic13_tt      6.052000       2     12.104000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVHDLX            smic13_tt      4.539000     198    898.722007  
+INVHDMX            smic13_tt      4.539000       3     13.617000  
+INVHDPX            smic13_tt      4.539000       2      9.078000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD2X           smic13_tt      9.077000       7     63.538998  
+NOR2HDLX           smic13_tt      6.052000       1      6.052000  
+NOR2HDUX           smic13_tt      4.539000       7     31.773000  
+OAI21B2HD1X        smic13_tt     10.590000       4     42.360001  
+OAI21HDLX          smic13_tt      7.564000       1      7.564000  
+OAI21HDUX          smic13_tt      7.564000       2     15.128000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 24 references                                 11363.365996
+
+****************************************
+Design: pe_14 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       6     72.617998  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFCLKHDMX         smic13_tt      6.052000       2     12.104000  
+BUFHDLX            smic13_tt      6.052000       3     18.156000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVHDLX            smic13_tt      4.539000     199    903.261007  
+INVHDMX            smic13_tt      4.539000       1      4.539000  
+INVHDPX            smic13_tt      4.539000       3     13.617000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD1X           smic13_tt      6.052000       1      6.052000  
+NOR2HD2X           smic13_tt      9.077000       6     54.461998  
+NOR2HDLX           smic13_tt      6.052000       2     12.104000  
+NOR2HDUX           smic13_tt      4.539000       6     27.234000  
+OAI21B2HD1X        smic13_tt     10.590000       4     42.360001  
+OAI21HDLX          smic13_tt      7.564000       1      7.564000  
+OAI21HDUX          smic13_tt      7.564000       2     15.128000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 25 references                                 11373.957997
+
+****************************************
+Design: pe_15 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       5     60.514998  
+AOI22B2HDMX        smic13_tt     12.103000       1     12.103000  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFCLKHDMX         smic13_tt      6.052000       2     12.104000  
+BUFHDLX            smic13_tt      6.052000       3     18.156000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVHDLX            smic13_tt      4.539000     199    903.261007  
+INVHDMX            smic13_tt      4.539000       1      4.539000  
+INVHDUX            smic13_tt      4.539000       1      4.539000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD1X           smic13_tt      6.052000       2     12.104000  
+NOR2HD2X           smic13_tt      9.077000       5     45.384998  
+NOR2HD3X           smic13_tt     13.616000       1     13.616000  
+NOR2HDUX           smic13_tt      4.539000       7     31.773000  
+OAI21B2HD1X        smic13_tt     10.590000       4     42.360001  
+OAI21HDUX          smic13_tt      7.564000       3     22.692000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 25 references                                 11367.905997
+
+****************************************
+Design: pe_16 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       4     48.411999  
+AOI22B2HDMX        smic13_tt     12.103000       2     24.205999  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFCLKHDMX         smic13_tt      6.052000       2     12.104000  
+BUFHDLX            smic13_tt      6.052000       2     12.104000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVHDLX            smic13_tt      4.539000     196    889.644007  
+INVHDMX            smic13_tt      4.539000       4     18.156000  
+INVHDPX            smic13_tt      4.539000       1      4.539000  
+INVHDUX            smic13_tt      4.539000       1      4.539000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD1X           smic13_tt      6.052000       2     12.104000  
+NOR2HD2X           smic13_tt      9.077000       6     54.461998  
+NOR2HDUX           smic13_tt      4.539000       7     31.773000  
+OAI21B2HD1X        smic13_tt     10.590000       4     42.360001  
+OAI21HDUX          smic13_tt      7.564000       3     22.692000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 25 references                                 11361.853997
+
+****************************************
+Design: pe_17 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       4     48.411999  
+AOI22B2HDMX        smic13_tt     12.103000       2     24.205999  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFCLKHDMX         smic13_tt      6.052000       2     12.104000  
+BUFHDLX            smic13_tt      6.052000       2     12.104000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVHDLX            smic13_tt      4.539000     204    925.956007  
+INVHDMX            smic13_tt      4.539000       3     13.617000  
+INVHDPX            smic13_tt      4.539000       2      9.078000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD2X           smic13_tt      9.077000       6     54.461998  
+NOR2HDMX           smic13_tt      6.052000       2     12.104000  
+NOR2HDUX           smic13_tt      4.539000       7     31.773000  
+OAI21B2HD1X        smic13_tt     10.590000       4     42.360001  
+OAI21HDUX          smic13_tt      7.564000       3     22.692000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 24 references                                 11393.626997
+
+****************************************
+Design: pe_18 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       4     48.411999  
+AOI22B2HDMX        smic13_tt     12.103000       2     24.205999  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFCLKHDMX         smic13_tt      6.052000       2     12.104000  
+BUFHDLX            smic13_tt      6.052000       2     12.104000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVHDLX            smic13_tt      4.539000     204    925.956007  
+INVHDMX            smic13_tt      4.539000       3     13.617000  
+INVHDPX            smic13_tt      4.539000       2      9.078000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD2X           smic13_tt      9.077000       6     54.461998  
+NOR2HDMX           smic13_tt      6.052000       2     12.104000  
+NOR2HDUX           smic13_tt      4.539000       7     31.773000  
+OAI21B2HD1X        smic13_tt     10.590000       4     42.360001  
+OAI21HDUX          smic13_tt      7.564000       3     22.692000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 24 references                                 11393.626997
+
+****************************************
+Design: pe_19 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+AOI22B2HDMX        smic13_tt     12.103000       3     36.308999  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFCLKHDMX         smic13_tt      6.052000       2     12.104000  
+BUFHDLX            smic13_tt      6.052000       1      6.052000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVHDLX            smic13_tt      4.539000     205    930.495007  
+INVHDMX            smic13_tt      4.539000       3     13.617000  
+INVHDUX            smic13_tt      4.539000       1      4.539000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD1X           smic13_tt      6.052000       2     12.104000  
+NOR2HD2X           smic13_tt      9.077000       6     54.461998  
+NOR2HDUX           smic13_tt      4.539000       7     31.773000  
+OAI21B2HD1X        smic13_tt     10.590000       4     42.360001  
+OAI21HDUX          smic13_tt      7.564000       3     22.692000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 24 references                                 11387.574997
+
+****************************************
+Design: pe_20 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+AOI22B2HDMX        smic13_tt     12.103000       3     36.308999  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFCLKHDMX         smic13_tt      6.052000       2     12.104000  
+BUFHDLX            smic13_tt      6.052000       2     12.104000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVHDLX            smic13_tt      4.539000     199    903.261007  
+INVHDMX            smic13_tt      4.539000       3     13.617000  
+INVHDUX            smic13_tt      4.539000       1      4.539000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD1X           smic13_tt      6.052000       2     12.104000  
+NOR2HD2X           smic13_tt      9.077000       6     54.461998  
+NOR2HDUX           smic13_tt      4.539000       7     31.773000  
+OAI21B2HD1X        smic13_tt     10.590000       4     42.360001  
+OAI21HDUX          smic13_tt      7.564000       3     22.692000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 24 references                                 11366.392997
+
+****************************************
+Design: pe_21 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       4     48.411999  
+AOI22B2HDMX        smic13_tt     12.103000       2     24.205999  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFCLKHDMX         smic13_tt      6.052000       2     12.104000  
+BUFHDLX            smic13_tt      6.052000       3     18.156000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVHDLX            smic13_tt      4.539000     203    921.417007  
+INVHDMX            smic13_tt      4.539000       3     13.617000  
+INVHDPX            smic13_tt      4.539000       1      4.539000  
+INVHDUX            smic13_tt      4.539000       1      4.539000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD2X           smic13_tt      9.077000       6     54.461998  
+NOR2HDMX           smic13_tt      6.052000       2     12.104000  
+NOR2HDUX           smic13_tt      4.539000       7     31.773000  
+OAI21B2HD1X        smic13_tt     10.590000       4     42.360001  
+OAI21HDUX          smic13_tt      7.564000       3     22.692000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 25 references                                 11395.139997
+
+****************************************
+Design: pe_22 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       5     60.514998  
+AOI22B2HDMX        smic13_tt     12.103000       1     12.103000  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFCLKHDMX         smic13_tt      6.052000       1      6.052000  
+BUFHDLX            smic13_tt      6.052000       3     18.156000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVCLKHDMX         smic13_tt      4.539000       1      4.539000  
+INVHDLX            smic13_tt      4.539000     200    907.800007  
+INVHDMX            smic13_tt      4.539000       2      9.078000  
+INVHDPX            smic13_tt      4.539000       2      9.078000  
+INVHDUX            smic13_tt      4.539000       1      4.539000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD1X           smic13_tt      6.052000       1      6.052000  
+NOR2HD2X           smic13_tt      9.077000       7     63.538998  
+NOR2HDUX           smic13_tt      4.539000       7     31.773000  
+OAI21B2HD1X        smic13_tt     10.590000       4     42.360001  
+OAI21HDUX          smic13_tt      7.564000       3     22.692000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 26 references                                 11383.034997
+
+****************************************
+Design: pe_23 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       4     48.411999  
+AOI22B2HDMX        smic13_tt     12.103000       2     24.205999  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFCLKHDMX         smic13_tt      6.052000       2     12.104000  
+BUFHDLX            smic13_tt      6.052000       3     18.156000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVHDLX            smic13_tt      4.539000     197    894.183007  
+INVHDMX            smic13_tt      4.539000       3     13.617000  
+INVHDPX            smic13_tt      4.539000       1      4.539000  
+INVHDUX            smic13_tt      4.539000       1      4.539000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD1X           smic13_tt      6.052000       1      6.052000  
+NOR2HD2X           smic13_tt      9.077000       6     54.461998  
+NOR2HDMX           smic13_tt      6.052000       1      6.052000  
+NOR2HDUX           smic13_tt      4.539000       7     31.773000  
+OAI21B2HD1X        smic13_tt     10.590000       4     42.360001  
+OAI21HDUX          smic13_tt      7.564000       3     22.692000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 26 references                                 11367.905997
+
+****************************************
+Design: pe_24 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       5     60.514998  
+AOI22B2HDMX        smic13_tt     12.103000       1     12.103000  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFCLKHDMX         smic13_tt      6.052000       3     18.156000  
+BUFHDLX            smic13_tt      6.052000       1      6.052000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVHDLX            smic13_tt      4.539000     199    903.261007  
+INVHDMX            smic13_tt      4.539000       2      9.078000  
+INVHDPX            smic13_tt      4.539000       1      4.539000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD1X           smic13_tt      6.052000       2     12.104000  
+NOR2HD2X           smic13_tt      9.077000       5     45.384998  
+NOR2HDUX           smic13_tt      4.539000       8     36.312000  
+OAI21B2HD1X        smic13_tt     10.590000       4     42.360001  
+OAI21HDUX          smic13_tt      7.564000       3     22.692000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 24 references                                 11357.315997
+
+****************************************
+Design: pe_25 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       5     60.514998  
+AOI22B2HDMX        smic13_tt     12.103000       1     12.103000  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFCLKHDMX         smic13_tt      6.052000       1      6.052000  
+BUFHDLX            smic13_tt      6.052000       2     12.104000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVHDLX            smic13_tt      4.539000     206    935.034007  
+INVHDMX            smic13_tt      4.539000       3     13.617000  
+INVHDPX            smic13_tt      4.539000       1      4.539000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD2X           smic13_tt      9.077000       7     63.538998  
+NOR2HDUX           smic13_tt      4.539000       8     36.312000  
+OAI21B2HD1X        smic13_tt     10.590000       4     42.360001  
+OAI21HDUX          smic13_tt      7.564000       3     22.692000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 23 references                                 11393.625997
+
+****************************************
+Design: pe_26 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       5     60.514998  
+AOI22B2HDMX        smic13_tt     12.103000       1     12.103000  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFCLKHDMX         smic13_tt      6.052000       3     18.156000  
+BUFHDLX            smic13_tt      6.052000       2     12.104000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVHDLX            smic13_tt      4.539000     206    935.034007  
+INVHDMX            smic13_tt      4.539000       3     13.617000  
+INVHDPX            smic13_tt      4.539000       1      4.539000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD2X           smic13_tt      9.077000       5     45.384998  
+NOR2HDMX           smic13_tt      6.052000       2     12.104000  
+NOR2HDUX           smic13_tt      4.539000       8     36.312000  
+OAI21B2HD1X        smic13_tt     10.590000       4     42.360001  
+OAI21HDUX          smic13_tt      7.564000       3     22.692000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 24 references                                 11399.679997
+
+****************************************
+Design: pe_27 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       5     60.514998  
+AOI22B2HDMX        smic13_tt     12.103000       1     12.103000  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFHDLX            smic13_tt      6.052000       2     12.104000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVHDLX            smic13_tt      4.539000     206    935.034007  
+INVHDMX            smic13_tt      4.539000       3     13.617000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD2X           smic13_tt      9.077000       8     72.615997  
+NOR2HDUX           smic13_tt      4.539000       7     31.773000  
+OAI21B2HD1X        smic13_tt     10.590000       4     42.360001  
+OAI21HDUX          smic13_tt      7.564000       3     22.692000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 21 references                                 11387.572996
+
+****************************************
+Design: pe_28 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       5     60.514998  
+AOI22B2HDMX        smic13_tt     12.103000       1     12.103000  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFCLKHDMX         smic13_tt      6.052000       2     12.104000  
+BUFHDLX            smic13_tt      6.052000       3     18.156000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVHDLX            smic13_tt      4.539000     199    903.261007  
+INVHDMX            smic13_tt      4.539000       4     18.156000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD2X           smic13_tt      9.077000       6     54.461998  
+NOR2HDMX           smic13_tt      6.052000       2     12.104000  
+NOR2HDUX           smic13_tt      4.539000       7     31.773000  
+OAI21B2HD1X        smic13_tt     10.590000       4     42.360001  
+OAI21HDUX          smic13_tt      7.564000       3     22.692000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 23 references                                 11372.444997
+
+****************************************
+Design: pe_29 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       5     60.514998  
+AOI22B2HDMX        smic13_tt     12.103000       1     12.103000  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFHDLX            smic13_tt      6.052000       2     12.104000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVHDLX            smic13_tt      4.539000     205    930.495007  
+INVHDMX            smic13_tt      4.539000       3     13.617000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD2X           smic13_tt      9.077000       8     72.615997  
+NOR2HDUX           smic13_tt      4.539000       7     31.773000  
+OAI21B2HD1X        smic13_tt     10.590000       4     42.360001  
+OAI21HDUX          smic13_tt      7.564000       3     22.692000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 21 references                                 11383.033996
+
+****************************************
+Design: pe_30 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       5     60.514998  
+AOI22B2HDMX        smic13_tt     12.103000       1     12.103000  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFCLKHDMX         smic13_tt      6.052000       2     12.104000  
+BUFHDLX            smic13_tt      6.052000       3     18.156000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVHDLX            smic13_tt      4.539000     202    916.878007  
+INVHDMX            smic13_tt      4.539000       4     18.156000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD2X           smic13_tt      9.077000       6     54.461998  
+NOR2HDMX           smic13_tt      6.052000       2     12.104000  
+NOR2HDUX           smic13_tt      4.539000       7     31.773000  
+OAI21B2HD1X        smic13_tt     10.590000       4     42.360001  
+OAI21HDUX          smic13_tt      7.564000       3     22.692000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 23 references                                 11386.061997
+
+****************************************
+Design: pe_31 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       4     48.411999  
+AOI22B2HDMX        smic13_tt     12.103000       2     24.205999  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFHD1X            smic13_tt      6.052000       1      6.052000  
+BUFHDLX            smic13_tt      6.052000       3     18.156000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVHDLX            smic13_tt      4.539000     200    907.800007  
+INVHDMX            smic13_tt      4.539000       3     13.617000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD2X           smic13_tt      9.077000       7     63.538998  
+NOR2HDMX           smic13_tt      6.052000       1      6.052000  
+NOR2HDUX           smic13_tt      4.539000       7     31.773000  
+OAI21B2HD1X        smic13_tt     10.590000       4     42.360001  
+OAI21HDUX          smic13_tt      7.564000       3     22.692000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 23 references                                 11369.417996
+
+****************************************
+Design: pe_32 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       5     60.514998  
+AOI22B2HDMX        smic13_tt     12.103000       1     12.103000  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFHDLX            smic13_tt      6.052000       1      6.052000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVCLKHDMX         smic13_tt      4.539000       1      4.539000  
+INVHDLX            smic13_tt      4.539000     200    907.800007  
+INVHDMX            smic13_tt      4.539000       2      9.078000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD2X           smic13_tt      9.077000       8     72.615997  
+NOR2HDUX           smic13_tt      4.539000       7     31.773000  
+OAI21B2HD1X        smic13_tt     10.590000       4     42.360001  
+OAI21HDUX          smic13_tt      7.564000       3     22.692000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 22 references                                 11354.286996
+
+****************************************
+Design: pe_33 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       5     60.514998  
+AOI22B2HDMX        smic13_tt     12.103000       1     12.103000  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFCLKHDMX         smic13_tt      6.052000       2     12.104000  
+BUFHDLX            smic13_tt      6.052000       2     12.104000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVHDLX            smic13_tt      4.539000     205    930.495007  
+INVHDMX            smic13_tt      4.539000       5     22.695000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD2X           smic13_tt      9.077000       6     54.461998  
+NOR2HDMX           smic13_tt      6.052000       2     12.104000  
+NOR2HDUX           smic13_tt      4.539000       7     31.773000  
+OAI21B2HD1X        smic13_tt     10.590000       4     42.360001  
+OAI21HDUX          smic13_tt      7.564000       3     22.692000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 23 references                                 11398.165997
+
+****************************************
+Design: pe_34 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       5     60.514998  
+AOI22B2HDMX        smic13_tt     12.103000       1     12.103000  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFCLKHDMX         smic13_tt      6.052000       1      6.052000  
+BUFHD1X            smic13_tt      6.052000       1      6.052000  
+BUFHDLX            smic13_tt      6.052000       3     18.156000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVCLKHDMX         smic13_tt      4.539000       2      9.078000  
+INVHDLX            smic13_tt      4.539000     207    939.573007  
+INVHDMX            smic13_tt      4.539000       4     18.156000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD2X           smic13_tt      9.077000       7     63.538998  
+NOR2HDMX           smic13_tt      6.052000       1      6.052000  
+NOR2HDUX           smic13_tt      4.539000       7     31.773000  
+OAI21B2HD1X        smic13_tt     10.590000       4     42.360001  
+OAI21HDUX          smic13_tt      7.564000       3     22.692000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 25 references                                 11420.859997
+
+****************************************
+Design: pe_35 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       5     60.514998  
+AOI22B2HDMX        smic13_tt     12.103000       1     12.103000  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFHD1X            smic13_tt      6.052000       1      6.052000  
+BUFHDLX            smic13_tt      6.052000       2     12.104000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVHDLX            smic13_tt      4.539000     205    930.495007  
+INVHDMX            smic13_tt      4.539000       4     18.156000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD2X           smic13_tt      9.077000       7     63.538998  
+NOR2HDMX           smic13_tt      6.052000       1      6.052000  
+NOR2HDUX           smic13_tt      4.539000       7     31.773000  
+OAI21B2HD1X        smic13_tt     10.590000       4     42.360001  
+OAI21HDUX          smic13_tt      7.564000       3     22.692000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 23 references                                 11390.599997
+
+****************************************
+Design: pe_36 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       5     60.514998  
+AOI22B2HDMX        smic13_tt     12.103000       1     12.103000  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFCLKHDMX         smic13_tt      6.052000       1      6.052000  
+BUFHDLX            smic13_tt      6.052000       3     18.156000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVHDLX            smic13_tt      4.539000     198    898.722007  
+INVHDMX            smic13_tt      4.539000       5     22.695000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD2X           smic13_tt      9.077000       7     63.538998  
+NOR2HDMX           smic13_tt      6.052000       1      6.052000  
+NOR2HDUX           smic13_tt      4.539000       7     31.773000  
+OAI21B2HD1X        smic13_tt     10.590000       4     42.360001  
+OAI21HDUX          smic13_tt      7.564000       3     22.692000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 23 references                                 11369.417996
+
+****************************************
+Design: pe_37 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       5     60.514998  
+AOI22B2HDMX        smic13_tt     12.103000       1     12.103000  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFHDLX            smic13_tt      6.052000       2     12.104000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVCLKHDMX         smic13_tt      4.539000       1      4.539000  
+INVHDLX            smic13_tt      4.539000     205    930.495007  
+INVHDMX            smic13_tt      4.539000       3     13.617000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD2X           smic13_tt      9.077000       8     72.615997  
+NOR2HDUX           smic13_tt      4.539000       7     31.773000  
+OAI21B2HD1X        smic13_tt     10.590000       4     42.360001  
+OAI21HDUX          smic13_tt      7.564000       3     22.692000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 22 references                                 11387.572996
+
+****************************************
+Design: pe_38 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       5     60.514998  
+AOI22B2HDMX        smic13_tt     12.103000       1     12.103000  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFCLKHDMX         smic13_tt      6.052000       1      6.052000  
+BUFHDLX            smic13_tt      6.052000       4     24.208000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVHDLX            smic13_tt      4.539000     202    916.878007  
+INVHDMX            smic13_tt      4.539000       5     22.695000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD2X           smic13_tt      9.077000       7     63.538998  
+NOR2HDMX           smic13_tt      6.052000       1      6.052000  
+NOR2HDUX           smic13_tt      4.539000       7     31.773000  
+OAI21B2HD1X        smic13_tt     10.590000       4     42.360001  
+OAI21HDUX          smic13_tt      7.564000       3     22.692000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 23 references                                 11393.625997
+
+****************************************
+Design: pe_39 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       5     60.514998  
+AOI22B2HDMX        smic13_tt     12.103000       1     12.103000  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFCLKHDMX         smic13_tt      6.052000       1      6.052000  
+BUFHD1X            smic13_tt      6.052000       1      6.052000  
+BUFHDLX            smic13_tt      6.052000       3     18.156000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVCLKHDMX         smic13_tt      4.539000       1      4.539000  
+INVHDLX            smic13_tt      4.539000     198    898.722007  
+INVHDMX            smic13_tt      4.539000       3     13.617000  
+INVHDPX            smic13_tt      4.539000       1      4.539000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD2X           smic13_tt      9.077000       6     54.461998  
+NOR2HDMX           smic13_tt      6.052000       2     12.104000  
+NOR2HDUX           smic13_tt      4.539000       7     31.773000  
+OAI21B2HD1X        smic13_tt     10.590000       4     42.360001  
+OAI21HDUX          smic13_tt      7.564000       3     22.692000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 26 references                                 11372.444997
+
+****************************************
+Design: pe_40 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       5     60.514998  
+AOI22B2HDMX        smic13_tt     12.103000       1     12.103000  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFCLKHDMX         smic13_tt      6.052000       2     12.104000  
+BUFHDLX            smic13_tt      6.052000       1      6.052000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVHDLX            smic13_tt      4.539000     197    894.183007  
+INVHDMX            smic13_tt      4.539000       4     18.156000  
+INVHDUX            smic13_tt      4.539000       1      4.539000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD1X           smic13_tt      6.052000       2     12.104000  
+NOR2HD2X           smic13_tt      9.077000       6     54.461998  
+NOR2HDUX           smic13_tt      4.539000       7     31.773000  
+OAI21B2HD1X        smic13_tt     10.590000       4     42.360001  
+OAI21HDUX          smic13_tt      7.564000       3     22.692000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 24 references                                 11355.801997
+
+****************************************
+Design: pe_41 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       5     60.514998  
+AOI22B2HDMX        smic13_tt     12.103000       1     12.103000  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFCLKHDMX         smic13_tt      6.052000       1      6.052000  
+BUFHD1X            smic13_tt      6.052000       1      6.052000  
+BUFHDLX            smic13_tt      6.052000       2     12.104000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVCLKHDMX         smic13_tt      4.539000       2      9.078000  
+INVHDLX            smic13_tt      4.539000     206    935.034007  
+INVHDMX            smic13_tt      4.539000       4     18.156000  
+INVHDUX            smic13_tt      4.539000       1      4.539000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD2X           smic13_tt      9.077000       7     63.538998  
+NOR2HDMX           smic13_tt      6.052000       1      6.052000  
+NOR2HDUX           smic13_tt      4.539000       7     31.773000  
+OAI21B2HD1X        smic13_tt     10.590000       4     42.360001  
+OAI21HDUX          smic13_tt      7.564000       3     22.692000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 26 references                                 11414.807997
+
+****************************************
+Design: pe_42 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       5     60.514998  
+AOI22B2HDMX        smic13_tt     12.103000       1     12.103000  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFHD1X            smic13_tt      6.052000       1      6.052000  
+BUFHDLX            smic13_tt      6.052000       2     12.104000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVCLKHDMX         smic13_tt      4.539000       1      4.539000  
+INVHDLX            smic13_tt      4.539000     205    930.495007  
+INVHDMX            smic13_tt      4.539000       3     13.617000  
+INVHDUX            smic13_tt      4.539000       1      4.539000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD2X           smic13_tt      9.077000       7     63.538998  
+NOR2HDMX           smic13_tt      6.052000       1      6.052000  
+NOR2HDUX           smic13_tt      4.539000       7     31.773000  
+OAI21B2HD1X        smic13_tt     10.590000       4     42.360001  
+OAI21HDUX          smic13_tt      7.564000       3     22.692000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 25 references                                 11395.138997
+
+****************************************
+Design: pe_43 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       5     60.514998  
+AOI22B2HDMX        smic13_tt     12.103000       1     12.103000  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFCLKHDMX         smic13_tt      6.052000       2     12.104000  
+BUFHDLX            smic13_tt      6.052000       2     12.104000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVCLKHDMX         smic13_tt      4.539000       1      4.539000  
+INVHDLX            smic13_tt      4.539000     204    925.956007  
+INVHDMX            smic13_tt      4.539000       3     13.617000  
+INVHDUX            smic13_tt      4.539000       1      4.539000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD1X           smic13_tt      6.052000       2     12.104000  
+NOR2HD2X           smic13_tt      9.077000       6     54.461998  
+NOR2HDUX           smic13_tt      4.539000       7     31.773000  
+OAI21B2HD1X        smic13_tt     10.590000       4     42.360001  
+OAI21HDUX          smic13_tt      7.564000       3     22.692000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 25 references                                 11393.626997
+
+****************************************
+Design: pe_44 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       5     60.514998  
+AOI22B2HDMX        smic13_tt     12.103000       1     12.103000  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFCLKHDMX         smic13_tt      6.052000       1      6.052000  
+BUFHD1X            smic13_tt      6.052000       1      6.052000  
+BUFHDLX            smic13_tt      6.052000       3     18.156000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVHDLX            smic13_tt      4.539000     198    898.722007  
+INVHDMX            smic13_tt      4.539000       4     18.156000  
+INVHDPX            smic13_tt      4.539000       1      4.539000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD2X           smic13_tt      9.077000       6     54.461998  
+NOR2HDMX           smic13_tt      6.052000       2     12.104000  
+NOR2HDUX           smic13_tt      4.539000       7     31.773000  
+OAI21B2HD1X        smic13_tt     10.590000       4     42.360001  
+OAI21HDUX          smic13_tt      7.564000       3     22.692000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 25 references                                 11372.444997
+
+****************************************
+Design: pe_45 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       6     72.617998  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFCLKHDMX         smic13_tt      6.052000       1      6.052000  
+BUFHD1X            smic13_tt      6.052000       1      6.052000  
+BUFHDLX            smic13_tt      6.052000       2     12.104000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVCLKHDMX         smic13_tt      4.539000       1      4.539000  
+INVHDLX            smic13_tt      4.539000     203    921.417007  
+INVHDMX            smic13_tt      4.539000       3     13.617000  
+INVHDPX            smic13_tt      4.539000       1      4.539000  
+INVHDUX            smic13_tt      4.539000       1      4.539000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD1X           smic13_tt      6.052000       1      6.052000  
+NOR2HD2X           smic13_tt      9.077000       6     54.461998  
+NOR2HDMX           smic13_tt      6.052000       1      6.052000  
+NOR2HDUX           smic13_tt      4.539000       7     31.773000  
+OAI21B2HD1X        smic13_tt     10.590000       4     42.360001  
+OAI21HDUX          smic13_tt      7.564000       3     22.692000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 27 references                                 11393.626997
+
+****************************************
+Design: pe_46 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       5     60.514998  
+AOI22B2HDMX        smic13_tt     12.103000       1     12.103000  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFHD1X            smic13_tt      6.052000       1      6.052000  
+BUFHDLX            smic13_tt      6.052000       3     18.156000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVHDLX            smic13_tt      4.539000     202    916.878007  
+INVHDMX            smic13_tt      4.539000       4     18.156000  
+INVHDUX            smic13_tt      4.539000       1      4.539000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD2X           smic13_tt      9.077000       7     63.538998  
+NOR2HDMX           smic13_tt      6.052000       1      6.052000  
+NOR2HDUX           smic13_tt      4.539000       7     31.773000  
+OAI21B2HD1X        smic13_tt     10.590000       4     42.360001  
+OAI21HDUX          smic13_tt      7.564000       3     22.692000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 24 references                                 11387.573997
+
+****************************************
+Design: pe_47 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       5     60.514998  
+AOI22B2HDMX        smic13_tt     12.103000       1     12.103000  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFCLKHDMX         smic13_tt      6.052000       2     12.104000  
+BUFHD1X            smic13_tt      6.052000       1      6.052000  
+BUFHDLX            smic13_tt      6.052000       4     24.208000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVCLKHDMX         smic13_tt      4.539000       1      4.539000  
+INVHDLX            smic13_tt      4.539000     199    903.261007  
+INVHDMX            smic13_tt      4.539000       4     18.156000  
+INVHDPX            smic13_tt      4.539000       1      4.539000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD2X           smic13_tt      9.077000       6     54.461998  
+NOR2HDMX           smic13_tt      6.052000       2     12.104000  
+NOR2HDUX           smic13_tt      4.539000       7     31.773000  
+OAI21B2HD1X        smic13_tt     10.590000       4     42.360001  
+OAI21HDUX          smic13_tt      7.564000       3     22.692000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 26 references                                 11393.626997
+
+****************************************
+Design: pe_48 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       5     60.514998  
+AOI22B2HDMX        smic13_tt     12.103000       1     12.103000  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFCLKHDMX         smic13_tt      6.052000       2     12.104000  
+BUFHDLX            smic13_tt      6.052000       2     12.104000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVCLKHDMX         smic13_tt      4.539000       3     13.617000  
+INVHDLX            smic13_tt      4.539000     199    903.261007  
+INVHDPX            smic13_tt      4.539000       1      4.539000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD1X           smic13_tt      6.052000       1      6.052000  
+NOR2HD2X           smic13_tt      9.077000       6     54.461998  
+NOR2HDMX           smic13_tt      6.052000       1      6.052000  
+NOR2HDUX           smic13_tt      4.539000       7     31.773000  
+OAI21B2HD1X        smic13_tt     10.590000       4     42.360001  
+OAI21HDUX          smic13_tt      7.564000       3     22.692000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 25 references                                 11366.392997
+
+****************************************
+Design: pe_49 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       5     60.514998  
+AOI22B2HDMX        smic13_tt     12.103000       1     12.103000  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFCLKHDMX         smic13_tt      6.052000       2     12.104000  
+BUFHDLX            smic13_tt      6.052000       2     12.104000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVCLKHDMX         smic13_tt      4.539000       3     13.617000  
+INVHDLX            smic13_tt      4.539000     206    935.034007  
+INVHDUX            smic13_tt      4.539000       1      4.539000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD1X           smic13_tt      6.052000       2     12.104000  
+NOR2HD2X           smic13_tt      9.077000       6     54.461998  
+NOR2HDUX           smic13_tt      4.539000       7     31.773000  
+OAI21B2HD1X        smic13_tt     10.590000       4     42.360001  
+OAI21HDUX          smic13_tt      7.564000       3     22.692000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 24 references                                 11398.165997
+
+****************************************
+Design: pe_50 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       5     60.514998  
+AOI22B2HDMX        smic13_tt     12.103000       1     12.103000  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFCLKHDMX         smic13_tt      6.052000       2     12.104000  
+BUFHDLX            smic13_tt      6.052000       2     12.104000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVCLKHDMX         smic13_tt      4.539000       2      9.078000  
+INVHDLX            smic13_tt      4.539000     206    935.034007  
+INVHDMX            smic13_tt      4.539000       1      4.539000  
+INVHDUX            smic13_tt      4.539000       1      4.539000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD1X           smic13_tt      6.052000       2     12.104000  
+NOR2HD2X           smic13_tt      9.077000       6     54.461998  
+NOR2HDUX           smic13_tt      4.539000       7     31.773000  
+OAI21B2HD1X        smic13_tt     10.590000       4     42.360001  
+OAI21HDUX          smic13_tt      7.564000       3     22.692000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 25 references                                 11398.165997
+
+****************************************
+Design: pe_51 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       5     60.514998  
+AOI22B2HDMX        smic13_tt     12.103000       1     12.103000  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFCLKHDMX         smic13_tt      6.052000       1      6.052000  
+BUFHD1X            smic13_tt      6.052000       1      6.052000  
+BUFHDLX            smic13_tt      6.052000       2     12.104000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVCLKHDMX         smic13_tt      4.539000       3     13.617000  
+INVHDLX            smic13_tt      4.539000     206    935.034007  
+INVHDMX            smic13_tt      4.539000       2      9.078000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD2X           smic13_tt      9.077000       7     63.538998  
+NOR2HDMX           smic13_tt      6.052000       1      6.052000  
+NOR2HDUX           smic13_tt      4.539000       7     31.773000  
+OAI21B2HD1X        smic13_tt     10.590000       4     42.360001  
+OAI21HDUX          smic13_tt      7.564000       3     22.692000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 25 references                                 11405.729997
+
+****************************************
+Design: pe_52 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       5     60.514998  
+AOI22B2HDMX        smic13_tt     12.103000       1     12.103000  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFHD1X            smic13_tt      6.052000       1      6.052000  
+BUFHDLX            smic13_tt      6.052000       2     12.104000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVCLKHDMX         smic13_tt      4.539000       1      4.539000  
+INVHDLX            smic13_tt      4.539000     200    907.800007  
+INVHDMX            smic13_tt      4.539000       2      9.078000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD2X           smic13_tt      9.077000       7     63.538998  
+NOR2HDMX           smic13_tt      6.052000       1      6.052000  
+NOR2HDUX           smic13_tt      4.539000       7     31.773000  
+OAI21B2HD1X        smic13_tt     10.590000       4     42.360001  
+OAI21HDUX          smic13_tt      7.564000       3     22.692000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 24 references                                 11363.365996
+
+****************************************
+Design: pe_53 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       5     60.514998  
+AOI22B2HDMX        smic13_tt     12.103000       1     12.103000  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFHD1X            smic13_tt      6.052000       1      6.052000  
+BUFHDLX            smic13_tt      6.052000       3     18.156000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVCLKHDMX         smic13_tt      4.539000       1      4.539000  
+INVHDLX            smic13_tt      4.539000     207    939.573007  
+INVHDMX            smic13_tt      4.539000       2      9.078000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD2X           smic13_tt      9.077000       7     63.538998  
+NOR2HDMX           smic13_tt      6.052000       1      6.052000  
+NOR2HDUX           smic13_tt      4.539000       7     31.773000  
+OAI21B2HD1X        smic13_tt     10.590000       4     42.360001  
+OAI21HDUX          smic13_tt      7.564000       3     22.692000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 24 references                                 11401.190997
+
+****************************************
+Design: pe_54 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       5     60.514998  
+AOI22B2HDMX        smic13_tt     12.103000       1     12.103000  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFHD1X            smic13_tt      6.052000       1      6.052000  
+BUFHDLX            smic13_tt      6.052000       3     18.156000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVCLKHDMX         smic13_tt      4.539000       1      4.539000  
+INVHDLX            smic13_tt      4.539000     204    925.956007  
+INVHDMX            smic13_tt      4.539000       2      9.078000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD2X           smic13_tt      9.077000       7     63.538998  
+NOR2HDMX           smic13_tt      6.052000       1      6.052000  
+NOR2HDUX           smic13_tt      4.539000       7     31.773000  
+OAI21B2HD1X        smic13_tt     10.590000       4     42.360001  
+OAI21HDUX          smic13_tt      7.564000       3     22.692000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 24 references                                 11387.573997
+
+****************************************
+Design: pe_55 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       5     60.514998  
+AOI22B2HDMX        smic13_tt     12.103000       1     12.103000  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFHD1X            smic13_tt      6.052000       1      6.052000  
+BUFHDLX            smic13_tt      6.052000       3     18.156000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVCLKHDMX         smic13_tt      4.539000       1      4.539000  
+INVHDLX            smic13_tt      4.539000     206    935.034007  
+INVHDMX            smic13_tt      4.539000       2      9.078000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD2X           smic13_tt      9.077000       7     63.538998  
+NOR2HDMX           smic13_tt      6.052000       1      6.052000  
+NOR2HDUX           smic13_tt      4.539000       7     31.773000  
+OAI21B2HD1X        smic13_tt     10.590000       4     42.360001  
+OAI21HDUX          smic13_tt      7.564000       3     22.692000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 24 references                                 11396.651997
+
+****************************************
+Design: pe_56 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       6     72.617998  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFCLKHDMX         smic13_tt      6.052000       1      6.052000  
+BUFHDLX            smic13_tt      6.052000       2     12.104000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVHDLX            smic13_tt      4.539000     205    930.495007  
+INVHDMX            smic13_tt      4.539000       4     18.156000  
+INVHDPX            smic13_tt      4.539000       1      4.539000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD2X           smic13_tt      9.077000       7     63.538998  
+NOR2HDMX           smic13_tt      6.052000       1      6.052000  
+NOR2HDUX           smic13_tt      4.539000       7     31.773000  
+OAI21B2HD1X        smic13_tt     10.590000       4     42.360001  
+OAI21HDUX          smic13_tt      7.564000       3     22.692000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 23 references                                 11395.138997
+
+****************************************
+Design: pe_57 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       6     72.617998  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFCLKHDMX         smic13_tt      6.052000       2     12.104000  
+BUFHDLX            smic13_tt      6.052000       1      6.052000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVHDLX            smic13_tt      4.539000     207    939.573007  
+INVHDMX            smic13_tt      4.539000       4     18.156000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD2X           smic13_tt      9.077000       6     54.461998  
+NOR2HDMX           smic13_tt      6.052000       2     12.104000  
+NOR2HDUX           smic13_tt      4.539000       7     31.773000  
+OAI21B2HD1X        smic13_tt     10.590000       4     42.360001  
+OAI21HDUX          smic13_tt      7.564000       3     22.692000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 22 references                                 11396.652997
+
+****************************************
+Design: pe_58 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       6     72.617998  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFCLKHDMX         smic13_tt      6.052000       2     12.104000  
+BUFHDLX            smic13_tt      6.052000       2     12.104000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVHDLX            smic13_tt      4.539000     208    944.112007  
+INVHDMX            smic13_tt      4.539000       3     13.617000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD2X           smic13_tt      9.077000       6     54.461998  
+NOR2HDMX           smic13_tt      6.052000       2     12.104000  
+NOR2HDUX           smic13_tt      4.539000       7     31.773000  
+OAI21B2HD1X        smic13_tt     10.590000       4     42.360001  
+OAI21HDUX          smic13_tt      7.564000       3     22.692000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 22 references                                 11402.704997
+
+****************************************
+Design: pe_59 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       5     60.514998  
+AOI22B2HDMX        smic13_tt     12.103000       1     12.103000  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFCLKHDMX         smic13_tt      6.052000       2     12.104000  
+BUFHDLX            smic13_tt      6.052000       3     18.156000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVHDLX            smic13_tt      4.539000     208    944.112007  
+INVHDMX            smic13_tt      4.539000       2      9.078000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD2X           smic13_tt      9.077000       6     54.461998  
+NOR2HDMX           smic13_tt      6.052000       2     12.104000  
+NOR2HDUX           smic13_tt      4.539000       7     31.773000  
+OAI21B2HD1X        smic13_tt     10.590000       4     42.360001  
+OAI21HDUX          smic13_tt      7.564000       3     22.692000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 23 references                                 11404.217997
+
+****************************************
+Design: pe_60 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       6     72.617998  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFCLKHDMX         smic13_tt      6.052000       1      6.052000  
+BUFHD1X            smic13_tt      6.052000       1      6.052000  
+BUFHDLX            smic13_tt      6.052000       2     12.104000  
+BUFHDMX            smic13_tt      6.052000       1      6.052000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVCLKHDMX         smic13_tt      4.539000       2      9.078000  
+INVHDLX            smic13_tt      4.539000     206    935.034007  
+INVHDMX            smic13_tt      4.539000       4     18.156000  
+INVHDPX            smic13_tt      4.539000       1      4.539000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD2X           smic13_tt      9.077000       7     63.538998  
+NOR2HDMX           smic13_tt      6.052000       1      6.052000  
+NOR2HDUX           smic13_tt      4.539000       7     31.773000  
+OAI21B2HD1X        smic13_tt     10.590000       4     42.360001  
+OAI21HDUX          smic13_tt      7.564000       3     22.692000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 26 references                                 11420.859997
+
+****************************************
+Design: pe_61 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       5     60.514998  
+AOI22B2HDMX        smic13_tt     12.103000       1     12.103000  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFCLKHDMX         smic13_tt      6.052000       2     12.104000  
+BUFHDLX            smic13_tt      6.052000       3     18.156000  
+BUFHDMX            smic13_tt      6.052000       1      6.052000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVHDLX            smic13_tt      4.539000     208    944.112007  
+INVHDMX            smic13_tt      4.539000       2      9.078000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD2X           smic13_tt      9.077000       6     54.461998  
+NOR2HDMX           smic13_tt      6.052000       2     12.104000  
+NOR2HDUX           smic13_tt      4.539000       7     31.773000  
+OAI21B2HD1X        smic13_tt     10.590000       4     42.360001  
+OAI21HDUX          smic13_tt      7.564000       3     22.692000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 24 references                                 11410.269997
+
+****************************************
+Design: pe_62 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       5     60.514998  
+AOI22B2HDMX        smic13_tt     12.103000       1     12.103000  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFHD1X            smic13_tt      6.052000       1      6.052000  
+BUFHDLX            smic13_tt      6.052000       3     18.156000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVCLKHDMX         smic13_tt      4.539000       1      4.539000  
+INVHDLX            smic13_tt      4.539000     207    939.573007  
+INVHDMX            smic13_tt      4.539000       2      9.078000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD2X           smic13_tt      9.077000       7     63.538998  
+NOR2HDMX           smic13_tt      6.052000       1      6.052000  
+NOR2HDUX           smic13_tt      4.539000       7     31.773000  
+OAI21B2HD1X        smic13_tt     10.590000       4     42.360001  
+OAI21HDUX          smic13_tt      7.564000       3     22.692000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 24 references                                 11401.190997
+
+****************************************
+Design: pe_63 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HDMX           smic13_tt      7.564000       1      7.564000  
+AOI21HDLX          smic13_tt      7.564000       2     15.128000  
+AOI22B2HDLX        smic13_tt     12.103000       6     72.617998  
+AOI22HDLX          smic13_tt      9.077000     159   1443.242947  
+AOI211HDLX         smic13_tt      9.077000       6     54.461998  
+BUFCLKHDMX         smic13_tt      6.052000       1      6.052000  
+BUFHDLX            smic13_tt      6.052000       2     12.104000  
+FAHHDLX            smic13_tt     37.821999      57   2155.853920  r
+FFDQRHDMX          smic13_tt     36.310001     128   4647.680176  n
+HAHDLX             smic13_tt     22.694000       5    113.470001  r
+INVHDLX            smic13_tt      4.539000     195    885.105007  
+INVHDMX            smic13_tt      4.539000       5     22.695000  
+INVHDPX            smic13_tt      4.539000       2      9.078000  
+INVHDUX            smic13_tt      4.539000       1      4.539000  
+NAND2B1HDMX        smic13_tt      7.564000       1      7.564000  
+NAND2HD1X          smic13_tt      6.052000       4     24.208000  
+NAND2HDUX          smic13_tt      4.539000      64    290.496002  
+NOR2HD2X           smic13_tt      9.077000       6     54.461998  
+NOR2HDLX           smic13_tt      6.052000       2     12.104000  
+NOR2HDUX           smic13_tt      4.539000       7     31.773000  
+OAI21B2HD1X        smic13_tt     10.590000       4     42.360001  
+OAI21HDUX          smic13_tt      7.564000       3     22.692000  
+OAI22B2HDLX        smic13_tt     12.103000       3     36.308999  
+OAI22HDLX          smic13_tt      9.077000     153   1388.780949  
+-----------------------------------------------------------------------------
+Total 24 references                                 11360.340997
+
+****************************************
+Design: requant_unit 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HD1X           smic13_tt      7.564000       1      7.564000  
+AND2HDMX           smic13_tt      7.564000     109    824.476014  
+AND3HDLX           smic13_tt      9.077000       7     63.538998  
+AOI21B2HDLX        smic13_tt      9.077000      49    444.772984  
+AOI21HDLX          smic13_tt      7.564000     502   3797.128065  
+AOI21HDMX          smic13_tt      7.564000       1      7.564000  
+AOI22B2HD2X        smic13_tt     18.155001       1     18.155001  
+AOI22B2HDLX        smic13_tt     12.103000     737   8919.910769  
+AOI22B2HDMX        smic13_tt     12.103000      31    375.192990  
+AOI22HDLX          smic13_tt      9.077000    8341  75711.254200  
+AOI22HDMX          smic13_tt      9.077000     126   1143.701958  
+AOI31HDLX          smic13_tt      9.077000      55    499.234982  
+AOI32HDLX          smic13_tt     10.590000      50    529.500008  
+AOI33HD1X          smic13_tt     13.616000       2     27.232000  
+AOI33HD2X          smic13_tt     21.181000       5    105.904999  
+AOI211HDLX         smic13_tt      9.077000     801   7270.676731  
+AOI221HDLX         smic13_tt     13.616000       9    122.544002  
+AOI222HDLX         smic13_tt     15.129000     120   1815.479965  
+BUFCLKHD1X         smic13_tt      6.052000       3     18.156000  
+BUFCLKHD2X         smic13_tt      9.077000       1      9.077000  
+BUFCLKHD4X         smic13_tt     12.103000       1     12.103000  
+BUFCLKHDMX         smic13_tt      6.052000       8     48.416000  
+BUFHD1X            smic13_tt      6.052000       5     30.260000  
+BUFHD2X            smic13_tt      7.564000       6     45.384001  
+BUFHDLX            smic13_tt      6.052000       6     36.312000  
+BUFHDMX            smic13_tt      6.052000       5     30.260000  
+FAHHD1X            smic13_tt     37.821999     237   8963.813667  r
+FAHHDLX            smic13_tt     37.821999    3948  149321.250458 r
+FAHHDMX            smic13_tt     37.821999       8    302.575989  r
+FFDQRHD1X          smic13_tt     36.310001       1     36.310001  n
+FFDQRHDMX          smic13_tt     36.310001      12    435.720016  n
+HAHDLX             smic13_tt     22.694000       8    181.552002  r
+INVCLKHD2X         smic13_tt      6.052000      77    466.004004  
+INVCLKHD3X         smic13_tt      9.077000      30    272.309990  
+INVCLKHDMX         smic13_tt      4.539000      35    158.865001  
+INVHD1X            smic13_tt      4.539000     177    803.403006  
+INVHD2X            smic13_tt      6.052000       2     12.104000  
+INVHD3X            smic13_tt      9.077000       1      9.077000  
+INVHD4X            smic13_tt     10.590000      32    338.880005  
+INVHD5X            smic13_tt     12.103000      13    157.338996  
+INVHDLX            smic13_tt      4.539000    2212  10040.268076  
+INVHDMX            smic13_tt      4.539000     101    458.439003  
+INVHDPX            smic13_tt      4.539000     113    512.907004  
+INVHDUX            smic13_tt      4.539000       4     18.156000  
+MUX2HDMX           smic13_tt     12.103000     123   1488.668962  
+MUXI2HDMX          smic13_tt     16.642000      43    715.606009  
+NAND2B1HDMX        smic13_tt      7.564000     131    990.884017  
+NAND2HD1X          smic13_tt      6.052000       9     54.468000  
+NAND2HD2X          smic13_tt     10.590000       1     10.590000  
+NAND2HDLX          smic13_tt      6.052000      11     66.572001  
+NAND2HDMX          smic13_tt      6.052000      13     78.676001  
+NAND2HDUX          smic13_tt      4.539000    5536  25127.904190  
+NAND3B1HDLX        smic13_tt      9.077000       5     45.384998  
+NAND3HDLX          smic13_tt      7.564000       2     15.128000  
+NAND4B1HDLX        smic13_tt     10.590000      38    402.420006  
+NAND4B2HDLX        smic13_tt     13.616000      27    367.632005  
+NAND4HDLX          smic13_tt      9.077000      89    807.852970  
+NOR2B1HDLX         smic13_tt      7.564000       2     15.128000  
+NOR2B1HDUX         smic13_tt      7.564000      67    506.788009  
+NOR2HD1X           smic13_tt      6.052000       5     30.260000  
+NOR2HD2X           smic13_tt      9.077000       2     18.153999  
+NOR2HDLX           smic13_tt      6.052000      31    187.612001  
+NOR2HDMX           smic13_tt      6.052000      20    121.040001  
+NOR2HDUX           smic13_tt      4.539000    1290   5855.310044  
+NOR3B1HDLX         smic13_tt      9.077000      13    118.000996  
+NOR3HDLX           smic13_tt      7.564000     229   1732.156030  
+NOR3HDMX           smic13_tt      7.564000       1      7.564000  
+NOR4B1HDLX         smic13_tt     12.103000      25    302.574992  
+NOR4B2HDLX         smic13_tt     15.129000      13    196.676996  
+NOR4HDLX           smic13_tt     10.590000      58    614.220009  
+OAI21B2HDLX        smic13_tt     10.590000      36    381.240005  
+OAI21HDLX          smic13_tt      7.564000       2     15.128000  
+OAI21HDMX          smic13_tt      7.564000      14    105.896002  
+OAI21HDUX          smic13_tt      7.564000    3028  22903.792393  
+OAI22B2HDLX        smic13_tt     12.103000     258   3122.573919  
+OAI22B2HDMX        smic13_tt     12.103000       8     96.823997  
+OAI22HD1X          smic13_tt     10.590000       8     84.720001  
+OAI22HD2X          smic13_tt     18.155001       7    127.085005  
+OAI22HDLX          smic13_tt      9.077000     666   6045.281776  
+OAI22HDMX          smic13_tt      9.077000     109    989.392963  
+OAI31HDMX          smic13_tt     10.590000      11    116.490002  
+OAI32HDMX          smic13_tt     12.103000       1     12.103000  
+OAI211HDLX         smic13_tt     10.590000      64    677.760010  
+OAI221HDLX         smic13_tt     13.616000      11    149.776002  
+OAI222HDLX         smic13_tt     13.616000     220   2995.520039  
+OR2HD1X            smic13_tt      7.564000       1      7.564000  
+OR2HD2X            smic13_tt     10.590000       1     10.590000  
+OR2HDLX            smic13_tt      7.564000     125    945.500016  
+OR3HDLX            smic13_tt      9.077000       3     27.230999  
+OR4HDLX            smic13_tt     12.103000      12    145.235996  
+-----------------------------------------------------------------------------
+Total 90 references                                 353239.750247
+
+****************************************
+Design: weight_buffer 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2HD1X           smic13_tt      7.564000      16    121.024002  
+AND2HDMX           smic13_tt      7.564000       2     15.128000  
+AOI22HDLX          smic13_tt      9.077000     128   1161.855957  
+BUFHDMX            smic13_tt      6.052000       1      6.052000  
+FFDQRHDMX          smic13_tt     36.310001       1     36.310001  n
+FFEDQHD1X          smic13_tt     39.334999       1     39.334999  n
+INVHDLX            smic13_tt      4.539000     145    658.155005  
+MUX2HDMX           smic13_tt     12.103000      64    774.591980  
+NOR2B1HDUX         smic13_tt      7.564000       1      7.564000  
+OR2HDLX            smic13_tt      7.564000      16    121.024002  
+npu_mem_1rw_abstract              0.000000      16      0.000000  b
+-----------------------------------------------------------------------------
+Total 11 references                                  2941.039947
+1

@@ -1,0 +1,880 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 5
+Design : npu_top
+Version: O-2018.06-SP1
+Date   : Thu Nov 26 10:42:15 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: TYPICAL   Library: smic13_tt
+Wire Load Model Mode: segmented
+
+  Startpoint: u_npu_controller/current_oc_base_reg[11]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: mem_araddr[31]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  pe_62              reference_area_20000  smic13_tt
+  pe_61              reference_area_20000  smic13_tt
+  pe_60              reference_area_20000  smic13_tt
+  pe_59              reference_area_20000  smic13_tt
+  pe_58              reference_area_20000  smic13_tt
+  pe_57              reference_area_20000  smic13_tt
+  pe_56              reference_area_20000  smic13_tt
+  pe_55              reference_area_20000  smic13_tt
+  pe_54              reference_area_20000  smic13_tt
+  pe_53              reference_area_20000  smic13_tt
+  pe_52              reference_area_20000  smic13_tt
+  pe_51              reference_area_20000  smic13_tt
+  pe_50              reference_area_20000  smic13_tt
+  pe_49              reference_area_20000  smic13_tt
+  pe_48              reference_area_20000  smic13_tt
+  pe_47              reference_area_20000  smic13_tt
+  pe_46              reference_area_20000  smic13_tt
+  pe_45              reference_area_20000  smic13_tt
+  pe_44              reference_area_20000  smic13_tt
+  pe_43              reference_area_20000  smic13_tt
+  pe_42              reference_area_20000  smic13_tt
+  pe_41              reference_area_20000  smic13_tt
+  pe_40              reference_area_20000  smic13_tt
+  pe_39              reference_area_20000  smic13_tt
+  pe_38              reference_area_20000  smic13_tt
+  pe_37              reference_area_20000  smic13_tt
+  pe_36              reference_area_20000  smic13_tt
+  pe_35              reference_area_20000  smic13_tt
+  pe_34              reference_area_20000  smic13_tt
+  pe_33              reference_area_20000  smic13_tt
+  pe_32              reference_area_20000  smic13_tt
+  pe_31              reference_area_20000  smic13_tt
+  pe_30              reference_area_20000  smic13_tt
+  pe_29              reference_area_20000  smic13_tt
+  pe_28              reference_area_20000  smic13_tt
+  pe_27              reference_area_20000  smic13_tt
+  pe_26              reference_area_20000  smic13_tt
+  pe_25              reference_area_20000  smic13_tt
+  pe_24              reference_area_20000  smic13_tt
+  pe_23              reference_area_20000  smic13_tt
+  pe_22              reference_area_20000  smic13_tt
+  pe_21              reference_area_20000  smic13_tt
+  pe_20              reference_area_20000  smic13_tt
+  pe_19              reference_area_20000  smic13_tt
+  pe_18              reference_area_20000  smic13_tt
+  pe_17              reference_area_20000  smic13_tt
+  pe_16              reference_area_20000  smic13_tt
+  pe_15              reference_area_20000  smic13_tt
+  pe_14              reference_area_20000  smic13_tt
+  pe_13              reference_area_20000  smic13_tt
+  pe_12              reference_area_20000  smic13_tt
+  pe_11              reference_area_20000  smic13_tt
+  pe_10              reference_area_20000  smic13_tt
+  pe_9               reference_area_20000  smic13_tt
+  pe_8               reference_area_20000  smic13_tt
+  pe_7               reference_area_20000  smic13_tt
+  pe_6               reference_area_20000  smic13_tt
+  pe_5               reference_area_20000  smic13_tt
+  pe_4               reference_area_20000  smic13_tt
+  pe_3               reference_area_20000  smic13_tt
+  pe_2               reference_area_20000  smic13_tt
+  pe_1               reference_area_20000  smic13_tt
+  pe_0               reference_area_20000  smic13_tt
+  pe_63              reference_area_20000  smic13_tt
+  output_buffer      reference_area_20000  smic13_tt
+  requant_unit       reference_area_1000000
+                                           smic13_tt
+  pe_array           reference_area_1000000
+                                           smic13_tt
+  data_distributor   reference_area_20000  smic13_tt
+  compute_c1         reference_area_20000  smic13_tt
+  compute_sequencer  reference_area_100000 smic13_tt
+  bias_buffer        reference_area_20000  smic13_tt
+  weight_buffer      reference_area_20000  smic13_tt
+  input_buffer       reference_area_100000 smic13_tt
+  npu_mem_engine     reference_area_100000 smic13_tt
+  npu_addr_gen       reference_area_1000000
+                                           smic13_tt
+  npu_controller     reference_area_100000 smic13_tt
+  npu_top            reference_area_2500000
+                                           smic13_tt
+  npu_regfile        reference_area_100000 smic13_tt
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_npu_controller/current_oc_base_reg[11]/CK (FFDQRHDMX)
+                                                          0.00 #     0.00 r
+  u_npu_controller/current_oc_base_reg[11]/Q (FFDQRHDMX)
+                                                          0.96       0.96 r
+  u_npu_controller/current_oc_base[11] (npu_controller)
+                                                          0.00       0.96 r
+  u_npu_addr_gen/current_oc_base[11] (npu_addr_gen)       0.00       0.96 r
+  u_npu_addr_gen/U15547/Z (XNOR2HD1X)                     0.35       1.32 f
+  u_npu_addr_gen/U15548/Z (OAI22HDMX)                     0.26       1.58 r
+  u_npu_addr_gen/U15550/S (FAHHDMX)                       0.28       1.86 f
+  u_npu_addr_gen/U15551/CO (FAHHDMX)                      0.28       2.14 f
+  u_npu_addr_gen/U15561/S (FAHHDMX)                       0.27       2.41 f
+  u_npu_addr_gen/U15559/S (HAHDLX)                        0.23       2.65 r
+  u_npu_addr_gen/U2763/Z (INVCLKHD2X)                     0.16       2.80 f
+  u_npu_addr_gen/U15753/Z (NOR2HDUX)                      0.28       3.08 r
+  u_npu_addr_gen/U15756/S (FAHHDMX)                       0.32       3.40 f
+  u_npu_addr_gen/U15755/CO (FAHHDMX)                      0.28       3.67 f
+  u_npu_addr_gen/U15760/S (FAHHDMX)                       0.27       3.94 f
+  u_npu_addr_gen/U15775/S (HAHDLX)                        0.21       4.16 r
+  u_npu_addr_gen/U2586/Z (INVHD1X)                        0.18       4.33 f
+  u_npu_addr_gen/U15900/Z (NOR2HDUX)                      0.33       4.67 r
+  u_npu_addr_gen/U15909/S (FAHHDMX)                       0.32       4.99 r
+  u_npu_addr_gen/U15918/S (FAHHDMX)                       0.28       5.26 r
+  u_npu_addr_gen/U15944/S (FAHHDMX)                       0.22       5.48 f
+  u_npu_addr_gen/U17673/CO (FAHHDMX)                      0.27       5.74 f
+  u_npu_addr_gen/U17674/CO (FAHHDMX)                      0.16       5.90 f
+  u_npu_addr_gen/U17675/CO (FAHHDMX)                      0.16       6.07 f
+  u_npu_addr_gen/U17678/CO (FAHHDMX)                      0.17       6.24 f
+  u_npu_addr_gen/U3333/CO (FAHHD2X)                       0.16       6.39 f
+  u_npu_addr_gen/U3391/CO (FAHHD2X)                       0.15       6.54 f
+  u_npu_addr_gen/U3390/CO (FAHHD2X)                       0.15       6.69 f
+  u_npu_addr_gen/U10797/CO (FAHHD2X)                      0.14       6.83 f
+  u_npu_addr_gen/U17676/CO (FAHHDMX)                      0.16       6.99 f
+  u_npu_addr_gen/U17679/CO (FAHHD1X)                      0.17       7.16 f
+  u_npu_addr_gen/U17677/CO (FAHHDMX)                      0.16       7.32 f
+  u_npu_addr_gen/U3352/CO (FAHHD2X)                       0.18       7.50 f
+  u_npu_addr_gen/U3098/Z (NAND2HD2X)                      0.06       7.56 r
+  u_npu_addr_gen/U3097/Z (NAND2HD2X)                      0.04       7.60 f
+  u_npu_addr_gen/U3115/Z (XNOR2HD2X)                      0.17       7.76 f
+  u_npu_addr_gen/weight_addr[31] (npu_addr_gen)           0.00       7.76 f
+  u_npu_mem_engine/weight_addr[31] (npu_mem_engine)       0.00       7.76 f
+  u_npu_mem_engine/U797/Z (AOI21HD1X)                     0.13       7.89 r
+  u_npu_mem_engine/U795/Z (NAND3HD1X)                     0.11       8.00 f
+  u_npu_mem_engine/mem_araddr[31] (npu_mem_engine)        0.00       8.00 f
+  mem_araddr[31] (out)                                    0.00       8.00 f
+  data arrival time                                                  8.00
+
+  clock clk (rise edge)                                  10.00      10.00
+  clock network delay (ideal)                             0.00      10.00
+  clock uncertainty                                      -1.00       9.00
+  output external delay                                  -1.00       8.00
+  data required time                                                 8.00
+  --------------------------------------------------------------------------
+  data required time                                                 8.00
+  data arrival time                                                 -8.00
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+  Startpoint: u_compute_sequencer/ibuf_pp_q_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_npu_addr_gen/c0_s0_offset_reg[4][28]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  pe_62              reference_area_20000  smic13_tt
+  pe_61              reference_area_20000  smic13_tt
+  pe_60              reference_area_20000  smic13_tt
+  pe_59              reference_area_20000  smic13_tt
+  pe_58              reference_area_20000  smic13_tt
+  pe_57              reference_area_20000  smic13_tt
+  pe_56              reference_area_20000  smic13_tt
+  pe_55              reference_area_20000  smic13_tt
+  pe_54              reference_area_20000  smic13_tt
+  pe_53              reference_area_20000  smic13_tt
+  pe_52              reference_area_20000  smic13_tt
+  pe_51              reference_area_20000  smic13_tt
+  pe_50              reference_area_20000  smic13_tt
+  pe_49              reference_area_20000  smic13_tt
+  pe_48              reference_area_20000  smic13_tt
+  pe_47              reference_area_20000  smic13_tt
+  pe_46              reference_area_20000  smic13_tt
+  pe_45              reference_area_20000  smic13_tt
+  pe_44              reference_area_20000  smic13_tt
+  pe_43              reference_area_20000  smic13_tt
+  pe_42              reference_area_20000  smic13_tt
+  pe_41              reference_area_20000  smic13_tt
+  pe_40              reference_area_20000  smic13_tt
+  pe_39              reference_area_20000  smic13_tt
+  pe_38              reference_area_20000  smic13_tt
+  pe_37              reference_area_20000  smic13_tt
+  pe_36              reference_area_20000  smic13_tt
+  pe_35              reference_area_20000  smic13_tt
+  pe_34              reference_area_20000  smic13_tt
+  pe_33              reference_area_20000  smic13_tt
+  pe_32              reference_area_20000  smic13_tt
+  pe_31              reference_area_20000  smic13_tt
+  pe_30              reference_area_20000  smic13_tt
+  pe_29              reference_area_20000  smic13_tt
+  pe_28              reference_area_20000  smic13_tt
+  pe_27              reference_area_20000  smic13_tt
+  pe_26              reference_area_20000  smic13_tt
+  pe_25              reference_area_20000  smic13_tt
+  pe_24              reference_area_20000  smic13_tt
+  pe_23              reference_area_20000  smic13_tt
+  pe_22              reference_area_20000  smic13_tt
+  pe_21              reference_area_20000  smic13_tt
+  pe_20              reference_area_20000  smic13_tt
+  pe_19              reference_area_20000  smic13_tt
+  pe_18              reference_area_20000  smic13_tt
+  pe_17              reference_area_20000  smic13_tt
+  pe_16              reference_area_20000  smic13_tt
+  pe_15              reference_area_20000  smic13_tt
+  pe_14              reference_area_20000  smic13_tt
+  pe_13              reference_area_20000  smic13_tt
+  pe_12              reference_area_20000  smic13_tt
+  pe_11              reference_area_20000  smic13_tt
+  pe_10              reference_area_20000  smic13_tt
+  pe_9               reference_area_20000  smic13_tt
+  pe_8               reference_area_20000  smic13_tt
+  pe_7               reference_area_20000  smic13_tt
+  pe_6               reference_area_20000  smic13_tt
+  pe_5               reference_area_20000  smic13_tt
+  pe_4               reference_area_20000  smic13_tt
+  pe_3               reference_area_20000  smic13_tt
+  pe_2               reference_area_20000  smic13_tt
+  pe_1               reference_area_20000  smic13_tt
+  pe_0               reference_area_20000  smic13_tt
+  pe_63              reference_area_20000  smic13_tt
+  output_buffer      reference_area_20000  smic13_tt
+  requant_unit       reference_area_1000000
+                                           smic13_tt
+  pe_array           reference_area_1000000
+                                           smic13_tt
+  data_distributor   reference_area_20000  smic13_tt
+  compute_c1         reference_area_20000  smic13_tt
+  compute_sequencer  reference_area_100000 smic13_tt
+  bias_buffer        reference_area_20000  smic13_tt
+  weight_buffer      reference_area_20000  smic13_tt
+  input_buffer       reference_area_100000 smic13_tt
+  npu_mem_engine     reference_area_100000 smic13_tt
+  npu_addr_gen       reference_area_1000000
+                                           smic13_tt
+  npu_controller     reference_area_100000 smic13_tt
+  npu_top            reference_area_2500000
+                                           smic13_tt
+  npu_regfile        reference_area_100000 smic13_tt
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_compute_sequencer/ibuf_pp_q_reg/CK (FFDRHQHD3X)       0.00 #     0.00 r
+  u_compute_sequencer/ibuf_pp_q_reg/Q (FFDRHQHD3X)        0.24       0.24 r
+  u_compute_sequencer/req_ibuf_pp (compute_sequencer)     0.00       0.24 r
+  u_npu_addr_gen/req_ibuf_pp (npu_addr_gen)               0.00       0.24 r
+  u_npu_addr_gen/U360/Z (NAND2B1HD1X)                     0.11       0.35 r
+  u_npu_addr_gen/U3220/Z (AND2CLKHD3X)                    0.13       0.48 r
+  u_npu_addr_gen/U2931/Z (INVHD8X)                        0.07       0.55 f
+  u_npu_addr_gen/U3433/Z (INVHD4X)                        0.08       0.63 r
+  u_npu_addr_gen/U12905/CO (HAHDLX)                       0.16       0.80 r
+  u_npu_addr_gen/U10316/S (HAHD1X)                        0.29       1.09 r
+  u_npu_addr_gen/U12903/Z (INVHDPX)                       0.05       1.14 f
+  u_npu_addr_gen/U1182/Z (BUFCLKHD3X)                     0.19       1.32 f
+  u_npu_addr_gen/U14986/Z (NOR2HDUX)                      0.24       1.57 r
+  u_npu_addr_gen/U14988/Z (OAI21HDLX)                     0.15       1.71 f
+  u_npu_addr_gen/U14990/Z (AOI21HDLX)                     0.22       1.93 r
+  u_npu_addr_gen/U14991/Z (OAI21HDMX)                     0.10       2.03 f
+  u_npu_addr_gen/U2639/Z (AOI21HDMX)                      0.15       2.18 r
+  u_npu_addr_gen/U4648/Z (NOR2HDLX)                       0.08       2.26 f
+  u_npu_addr_gen/U14992/Z (AND2HD2X)                      0.14       2.40 f
+  u_npu_addr_gen/U11457/Z (NOR2HD1X)                      0.18       2.58 r
+  u_npu_addr_gen/U15028/Z (NAND2HD2X)                     0.17       2.75 f
+  u_npu_addr_gen/U15030/Z (NOR2HD2X)                      0.27       3.02 r
+  u_npu_addr_gen/U4803/Z (AOI22HDMX)                      0.14       3.16 f
+  u_npu_addr_gen/U7862/Z (NAND2HDUX)                      0.23       3.39 r
+  u_npu_addr_gen/U3571/Z (AOI22HD1X)                      0.08       3.47 f
+  u_npu_addr_gen/U2331/Z (AND2CLKHD3X)                    0.21       3.69 f
+  u_npu_addr_gen/U22410/Z (NOR2HDUX)                      0.27       3.96 r
+  u_npu_addr_gen/U22413/Z (OAI21HDMX)                     0.18       4.14 f
+  u_npu_addr_gen/U22416/Z (AOI21HD1X)                     0.21       4.35 r
+  u_npu_addr_gen/U5058/Z (XOR2HDMX)                       0.17       4.52 r
+  u_npu_addr_gen/U5057/Z (AND2HDMX)                       0.34       4.86 r
+  u_npu_addr_gen/U22587/Z (XNOR2HDMX)                     0.25       5.11 r
+  u_npu_addr_gen/U5369/Z (OAI22HDMX)                      0.15       5.26 f
+  u_npu_addr_gen/U9795/Z (NAND2HDUX)                      0.42       5.68 r
+  u_npu_addr_gen/U22588/Z (INVHDLX)                       0.10       5.78 f
+  u_npu_addr_gen/U22589/Z (AOI21HDLX)                     0.30       6.07 r
+  u_npu_addr_gen/U11560/Z (OAI21HDLX)                     0.21       6.29 f
+  u_npu_addr_gen/U3470/Z (AOI21HDLX)                      0.34       6.63 r
+  u_npu_addr_gen/U22595/Z (OAI21HDLX)                     0.20       6.83 f
+  u_npu_addr_gen/U5606/Z (AOI21HDLX)                      0.37       7.20 r
+  u_npu_addr_gen/U22596/Z (OAI21HDMX)                     0.16       7.36 f
+  u_npu_addr_gen/U3468/Z (AOI21HDMX)                      0.28       7.64 r
+  u_npu_addr_gen/U22604/Z (OAI21HDMX)                     0.15       7.79 f
+  u_npu_addr_gen/U22605/Z (AOI21HD2X)                     0.22       8.01 r
+  u_npu_addr_gen/U22607/Z (OAI21HDMX)                     0.12       8.13 f
+  u_npu_addr_gen/U22616/Z (AOI21HD2X)                     0.30       8.42 r
+  u_npu_addr_gen/U22819/Z (OAI21HDMX)                     0.09       8.52 f
+  u_npu_addr_gen/U22822/Z (XNOR2HD1X)                     0.18       8.69 f
+  u_npu_addr_gen/U22823/Z (AOI22HD1X)                     0.13       8.82 r
+  u_npu_addr_gen/U22824/Z (INVHDPX)                       0.04       8.87 f
+  u_npu_addr_gen/c0_s0_offset_reg[4][28]/D (FFDQRHDMX)
+                                                          0.00       8.87 f
+  data arrival time                                                  8.87
+
+  clock clk (rise edge)                                  10.00      10.00
+  clock network delay (ideal)                             0.00      10.00
+  clock uncertainty                                      -1.00       9.00
+  u_npu_addr_gen/c0_s0_offset_reg[4][28]/CK (FFDQRHDMX)
+                                                          0.00       9.00 r
+  library setup time                                     -0.13       8.87
+  data required time                                                 8.87
+  --------------------------------------------------------------------------
+  data required time                                                 8.87
+  data arrival time                                                 -8.87
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+  Startpoint: u_compute_sequencer/ibuf_pp_q_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_npu_addr_gen/c0_s0_phase_base_reg[5][2]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  pe_62              reference_area_20000  smic13_tt
+  pe_61              reference_area_20000  smic13_tt
+  pe_60              reference_area_20000  smic13_tt
+  pe_59              reference_area_20000  smic13_tt
+  pe_58              reference_area_20000  smic13_tt
+  pe_57              reference_area_20000  smic13_tt
+  pe_56              reference_area_20000  smic13_tt
+  pe_55              reference_area_20000  smic13_tt
+  pe_54              reference_area_20000  smic13_tt
+  pe_53              reference_area_20000  smic13_tt
+  pe_52              reference_area_20000  smic13_tt
+  pe_51              reference_area_20000  smic13_tt
+  pe_50              reference_area_20000  smic13_tt
+  pe_49              reference_area_20000  smic13_tt
+  pe_48              reference_area_20000  smic13_tt
+  pe_47              reference_area_20000  smic13_tt
+  pe_46              reference_area_20000  smic13_tt
+  pe_45              reference_area_20000  smic13_tt
+  pe_44              reference_area_20000  smic13_tt
+  pe_43              reference_area_20000  smic13_tt
+  pe_42              reference_area_20000  smic13_tt
+  pe_41              reference_area_20000  smic13_tt
+  pe_40              reference_area_20000  smic13_tt
+  pe_39              reference_area_20000  smic13_tt
+  pe_38              reference_area_20000  smic13_tt
+  pe_37              reference_area_20000  smic13_tt
+  pe_36              reference_area_20000  smic13_tt
+  pe_35              reference_area_20000  smic13_tt
+  pe_34              reference_area_20000  smic13_tt
+  pe_33              reference_area_20000  smic13_tt
+  pe_32              reference_area_20000  smic13_tt
+  pe_31              reference_area_20000  smic13_tt
+  pe_30              reference_area_20000  smic13_tt
+  pe_29              reference_area_20000  smic13_tt
+  pe_28              reference_area_20000  smic13_tt
+  pe_27              reference_area_20000  smic13_tt
+  pe_26              reference_area_20000  smic13_tt
+  pe_25              reference_area_20000  smic13_tt
+  pe_24              reference_area_20000  smic13_tt
+  pe_23              reference_area_20000  smic13_tt
+  pe_22              reference_area_20000  smic13_tt
+  pe_21              reference_area_20000  smic13_tt
+  pe_20              reference_area_20000  smic13_tt
+  pe_19              reference_area_20000  smic13_tt
+  pe_18              reference_area_20000  smic13_tt
+  pe_17              reference_area_20000  smic13_tt
+  pe_16              reference_area_20000  smic13_tt
+  pe_15              reference_area_20000  smic13_tt
+  pe_14              reference_area_20000  smic13_tt
+  pe_13              reference_area_20000  smic13_tt
+  pe_12              reference_area_20000  smic13_tt
+  pe_11              reference_area_20000  smic13_tt
+  pe_10              reference_area_20000  smic13_tt
+  pe_9               reference_area_20000  smic13_tt
+  pe_8               reference_area_20000  smic13_tt
+  pe_7               reference_area_20000  smic13_tt
+  pe_6               reference_area_20000  smic13_tt
+  pe_5               reference_area_20000  smic13_tt
+  pe_4               reference_area_20000  smic13_tt
+  pe_3               reference_area_20000  smic13_tt
+  pe_2               reference_area_20000  smic13_tt
+  pe_1               reference_area_20000  smic13_tt
+  pe_0               reference_area_20000  smic13_tt
+  pe_63              reference_area_20000  smic13_tt
+  output_buffer      reference_area_20000  smic13_tt
+  requant_unit       reference_area_1000000
+                                           smic13_tt
+  pe_array           reference_area_1000000
+                                           smic13_tt
+  data_distributor   reference_area_20000  smic13_tt
+  compute_c1         reference_area_20000  smic13_tt
+  compute_sequencer  reference_area_100000 smic13_tt
+  bias_buffer        reference_area_20000  smic13_tt
+  weight_buffer      reference_area_20000  smic13_tt
+  input_buffer       reference_area_100000 smic13_tt
+  npu_mem_engine     reference_area_100000 smic13_tt
+  npu_addr_gen       reference_area_1000000
+                                           smic13_tt
+  npu_controller     reference_area_100000 smic13_tt
+  npu_top            reference_area_2500000
+                                           smic13_tt
+  npu_regfile        reference_area_100000 smic13_tt
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_compute_sequencer/ibuf_pp_q_reg/CK (FFDRHQHD3X)       0.00 #     0.00 r
+  u_compute_sequencer/ibuf_pp_q_reg/Q (FFDRHQHD3X)        0.24       0.24 r
+  u_compute_sequencer/req_ibuf_pp (compute_sequencer)     0.00       0.24 r
+  u_npu_addr_gen/req_ibuf_pp (npu_addr_gen)               0.00       0.24 r
+  u_npu_addr_gen/U3382/Z (BUFHD6X)                        0.17       0.41 r
+  u_npu_addr_gen/U12834/Z (INVHDPX)                       0.04       0.45 f
+  u_npu_addr_gen/U12848/Z (AOI21HD1X)                     0.11       0.56 r
+  u_npu_addr_gen/U12850/Z (NAND3HD1X)                     0.09       0.65 f
+  u_npu_addr_gen/U10594/Z (AND2CLKHD4X)                   0.22       0.87 f
+  u_npu_addr_gen/U14686/Z (XNOR2HD2X)                     0.24       1.11 f
+  u_npu_addr_gen/U15121/Z (BUFHD4X)                       0.17       1.28 f
+  u_npu_addr_gen/U15142/Z (NOR2HDUX)                      0.24       1.53 r
+  u_npu_addr_gen/U15144/Z (OAI21HDLX)                     0.14       1.66 f
+  u_npu_addr_gen/U15146/Z (AOI21HDLX)                     0.22       1.89 r
+  u_npu_addr_gen/U15148/Z (OAI21HDMX)                     0.11       1.99 f
+  u_npu_addr_gen/U15149/Z (AOI21HD1X)                     0.14       2.13 r
+  u_npu_addr_gen/U15150/Z (NOR2HDMX)                      0.10       2.23 f
+  u_npu_addr_gen/U15161/Z (NOR2HDMX)                      0.15       2.39 r
+  u_npu_addr_gen/U15170/Z (OAI21HDMX)                     0.13       2.52 f
+  u_npu_addr_gen/U15182/Z (NAND2HD3X)                     0.11       2.63 r
+  u_npu_addr_gen/U15183/Z (NAND2HD2X)                     0.05       2.68 f
+  u_npu_addr_gen/U15191/Z (NAND2HD3X)                     0.10       2.78 r
+  u_npu_addr_gen/U10825/S (HAHD2X)                        0.19       2.96 f
+  u_npu_addr_gen/U10823/Z (INVHD1X)                       0.24       3.21 r
+  u_npu_addr_gen/U10724/Z (OAI22HDLX)                     0.15       3.36 f
+  u_npu_addr_gen/U15244/S (FAHHDMX)                       0.29       3.65 r
+  u_npu_addr_gen/U15245/S (FAHHD1X)                       0.30       3.95 f
+  u_npu_addr_gen/U10646/Z (XNOR2HD2X)                     0.21       4.15 f
+  u_npu_addr_gen/U15274/Z (NOR2HDMX)                      0.20       4.35 r
+  u_npu_addr_gen/U15275/Z (NOR2HD1X)                      0.07       4.42 f
+  u_npu_addr_gen/U10652/Z (NAND2HD1X)                     0.08       4.50 r
+  u_npu_addr_gen/U10651/Z (AND3HD2X)                      0.13       4.63 r
+  u_npu_addr_gen/U10650/Z (OR2HDLX)                       0.13       4.76 r
+  u_npu_addr_gen/U10649/Z (AND3HD2X)                      0.12       4.88 r
+  u_npu_addr_gen/U3496/Z (NAND2HD1X)                      0.07       4.94 f
+  u_npu_addr_gen/U10671/Z (NOR2B1HD2X)                    0.12       5.06 r
+  u_npu_addr_gen/U15497/Z (NAND2HD2X)                     0.09       5.16 f
+  u_npu_addr_gen/U15498/Z (INVHDPX)                       0.07       5.22 r
+  u_npu_addr_gen/U15499/Z (NAND2HD1X)                     0.10       5.32 f
+  u_npu_addr_gen/U15500/Z (INVHDMX)                       0.11       5.43 r
+  u_npu_addr_gen/U15501/Z (NAND2HD1X)                     0.12       5.55 f
+  u_npu_addr_gen/U15505/Z (INVHDMX)                       0.39       5.94 r
+  u_npu_addr_gen/U21904/Z (AOI211HDLX)                    0.20       6.14 f
+  u_npu_addr_gen/U21906/Z (OAI211HDLX)                    0.27       6.41 r
+  u_npu_addr_gen/U21907/Z (OAI22HD2X)                     0.25       6.66 f
+  u_npu_addr_gen/meta_rgroup[5][2] (npu_addr_gen)         0.00       6.66 f
+  u_input_buffer/meta_rgroup[5][2] (input_buffer)         0.00       6.66 f
+  u_input_buffer/U1617/Z (NAND2HD1X)                      0.14       6.80 r
+  u_input_buffer/U1642/Z (INVHDPX)                        0.04       6.84 f
+  u_input_buffer/U1643/Z (BUFHD2X)                        0.15       6.99 f
+  u_input_buffer/U1652/Z (NAND2HDUX)                      0.17       7.15 r
+  u_input_buffer/U1656/Z (NAND4HDMX)                      0.11       7.26 f
+  u_input_buffer/U1657/Z (NAND2HDUX)                      0.18       7.44 r
+  u_input_buffer/U1661/Z (NAND4HDMX)                      0.12       7.57 f
+  u_input_buffer/U1662/Z (NOR2HD1X)                       0.21       7.77 r
+  u_input_buffer/U489/Z (NAND2HDMX)                       0.10       7.87 f
+  u_input_buffer/U117/Z (NAND2HD1X)                       0.11       7.98 r
+  u_input_buffer/U1752/Z (NAND2HD2X)                      0.08       8.05 f
+  u_input_buffer/U1842/Z (NAND2HD1X)                      0.10       8.15 r
+  u_input_buffer/U1844/Z (INVHDPX)                        0.05       8.21 f
+  u_input_buffer/U1846/Z (NOR2HD2X)                       0.09       8.30 r
+  u_input_buffer/U1847/Z (NAND2HD2X)                      0.06       8.36 f
+  u_input_buffer/U1848/Z (INVHDPX)                        0.06       8.42 r
+  u_input_buffer/U1849/Z (AOI22HDMX)                      0.08       8.50 f
+  u_input_buffer/U1851/Z (OAI21HDMX)                      0.22       8.72 r
+  u_input_buffer/meta_phase_base[5][2] (input_buffer)     0.00       8.72 r
+  u_npu_addr_gen/meta_phase_base[5][2] (npu_addr_gen)     0.00       8.72 r
+  u_npu_addr_gen/U10549/Z (OR2HD2X)                       0.10       8.82 r
+  u_npu_addr_gen/U681/Z (NAND2HD1X)                       0.05       8.87 f
+  u_npu_addr_gen/c0_s0_phase_base_reg[5][2]/D (FFDQSHDMX)
+                                                          0.00       8.87 f
+  data arrival time                                                  8.87
+
+  clock clk (rise edge)                                  10.00      10.00
+  clock network delay (ideal)                             0.00      10.00
+  clock uncertainty                                      -1.00       9.00
+  u_npu_addr_gen/c0_s0_phase_base_reg[5][2]/CK (FFDQSHDMX)
+                                                          0.00       9.00 r
+  library setup time                                     -0.13       8.87
+  data required time                                                 8.87
+  --------------------------------------------------------------------------
+  data required time                                                 8.87
+  data arrival time                                                 -8.87
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+  Startpoint: u_compute_sequencer/ibuf_pp_q_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_npu_addr_gen/c0_s0_phase_base_reg[1][3]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  pe_62              reference_area_20000  smic13_tt
+  pe_61              reference_area_20000  smic13_tt
+  pe_60              reference_area_20000  smic13_tt
+  pe_59              reference_area_20000  smic13_tt
+  pe_58              reference_area_20000  smic13_tt
+  pe_57              reference_area_20000  smic13_tt
+  pe_56              reference_area_20000  smic13_tt
+  pe_55              reference_area_20000  smic13_tt
+  pe_54              reference_area_20000  smic13_tt
+  pe_53              reference_area_20000  smic13_tt
+  pe_52              reference_area_20000  smic13_tt
+  pe_51              reference_area_20000  smic13_tt
+  pe_50              reference_area_20000  smic13_tt
+  pe_49              reference_area_20000  smic13_tt
+  pe_48              reference_area_20000  smic13_tt
+  pe_47              reference_area_20000  smic13_tt
+  pe_46              reference_area_20000  smic13_tt
+  pe_45              reference_area_20000  smic13_tt
+  pe_44              reference_area_20000  smic13_tt
+  pe_43              reference_area_20000  smic13_tt
+  pe_42              reference_area_20000  smic13_tt
+  pe_41              reference_area_20000  smic13_tt
+  pe_40              reference_area_20000  smic13_tt
+  pe_39              reference_area_20000  smic13_tt
+  pe_38              reference_area_20000  smic13_tt
+  pe_37              reference_area_20000  smic13_tt
+  pe_36              reference_area_20000  smic13_tt
+  pe_35              reference_area_20000  smic13_tt
+  pe_34              reference_area_20000  smic13_tt
+  pe_33              reference_area_20000  smic13_tt
+  pe_32              reference_area_20000  smic13_tt
+  pe_31              reference_area_20000  smic13_tt
+  pe_30              reference_area_20000  smic13_tt
+  pe_29              reference_area_20000  smic13_tt
+  pe_28              reference_area_20000  smic13_tt
+  pe_27              reference_area_20000  smic13_tt
+  pe_26              reference_area_20000  smic13_tt
+  pe_25              reference_area_20000  smic13_tt
+  pe_24              reference_area_20000  smic13_tt
+  pe_23              reference_area_20000  smic13_tt
+  pe_22              reference_area_20000  smic13_tt
+  pe_21              reference_area_20000  smic13_tt
+  pe_20              reference_area_20000  smic13_tt
+  pe_19              reference_area_20000  smic13_tt
+  pe_18              reference_area_20000  smic13_tt
+  pe_17              reference_area_20000  smic13_tt
+  pe_16              reference_area_20000  smic13_tt
+  pe_15              reference_area_20000  smic13_tt
+  pe_14              reference_area_20000  smic13_tt
+  pe_13              reference_area_20000  smic13_tt
+  pe_12              reference_area_20000  smic13_tt
+  pe_11              reference_area_20000  smic13_tt
+  pe_10              reference_area_20000  smic13_tt
+  pe_9               reference_area_20000  smic13_tt
+  pe_8               reference_area_20000  smic13_tt
+  pe_7               reference_area_20000  smic13_tt
+  pe_6               reference_area_20000  smic13_tt
+  pe_5               reference_area_20000  smic13_tt
+  pe_4               reference_area_20000  smic13_tt
+  pe_3               reference_area_20000  smic13_tt
+  pe_2               reference_area_20000  smic13_tt
+  pe_1               reference_area_20000  smic13_tt
+  pe_0               reference_area_20000  smic13_tt
+  pe_63              reference_area_20000  smic13_tt
+  output_buffer      reference_area_20000  smic13_tt
+  requant_unit       reference_area_1000000
+                                           smic13_tt
+  pe_array           reference_area_1000000
+                                           smic13_tt
+  data_distributor   reference_area_20000  smic13_tt
+  compute_c1         reference_area_20000  smic13_tt
+  compute_sequencer  reference_area_100000 smic13_tt
+  bias_buffer        reference_area_20000  smic13_tt
+  weight_buffer      reference_area_20000  smic13_tt
+  input_buffer       reference_area_100000 smic13_tt
+  npu_mem_engine     reference_area_100000 smic13_tt
+  npu_addr_gen       reference_area_1000000
+                                           smic13_tt
+  npu_controller     reference_area_100000 smic13_tt
+  npu_top            reference_area_2500000
+                                           smic13_tt
+  npu_regfile        reference_area_100000 smic13_tt
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_compute_sequencer/ibuf_pp_q_reg/CK (FFDRHQHD3X)       0.00 #     0.00 r
+  u_compute_sequencer/ibuf_pp_q_reg/Q (FFDRHQHD3X)        0.24       0.24 r
+  u_compute_sequencer/req_ibuf_pp (compute_sequencer)     0.00       0.24 r
+  u_npu_addr_gen/req_ibuf_pp (npu_addr_gen)               0.00       0.24 r
+  u_npu_addr_gen/U3382/Z (BUFHD6X)                        0.17       0.41 r
+  u_npu_addr_gen/U12834/Z (INVHDPX)                       0.04       0.45 f
+  u_npu_addr_gen/U12848/Z (AOI21HD1X)                     0.11       0.56 r
+  u_npu_addr_gen/U12850/Z (NAND3HD1X)                     0.09       0.65 f
+  u_npu_addr_gen/U10594/Z (AND2CLKHD4X)                   0.22       0.87 f
+  u_npu_addr_gen/U14686/Z (XNOR2HD2X)                     0.24       1.11 f
+  u_npu_addr_gen/U15121/Z (BUFHD4X)                       0.17       1.28 f
+  u_npu_addr_gen/U15142/Z (NOR2HDUX)                      0.24       1.53 r
+  u_npu_addr_gen/U15144/Z (OAI21HDLX)                     0.14       1.66 f
+  u_npu_addr_gen/U15146/Z (AOI21HDLX)                     0.22       1.89 r
+  u_npu_addr_gen/U15148/Z (OAI21HDMX)                     0.11       1.99 f
+  u_npu_addr_gen/U15149/Z (AOI21HD1X)                     0.14       2.13 r
+  u_npu_addr_gen/U15150/Z (NOR2HDMX)                      0.10       2.23 f
+  u_npu_addr_gen/U15161/Z (NOR2HDMX)                      0.15       2.39 r
+  u_npu_addr_gen/U15170/Z (OAI21HDMX)                     0.13       2.52 f
+  u_npu_addr_gen/U15182/Z (NAND2HD3X)                     0.11       2.63 r
+  u_npu_addr_gen/U15183/Z (NAND2HD2X)                     0.05       2.68 f
+  u_npu_addr_gen/U15191/Z (NAND2HD3X)                     0.10       2.78 r
+  u_npu_addr_gen/U10825/S (HAHD2X)                        0.19       2.96 f
+  u_npu_addr_gen/U10823/Z (INVHD1X)                       0.24       3.21 r
+  u_npu_addr_gen/U10724/Z (OAI22HDLX)                     0.15       3.36 f
+  u_npu_addr_gen/U15244/S (FAHHDMX)                       0.29       3.65 r
+  u_npu_addr_gen/U15245/S (FAHHD1X)                       0.30       3.95 f
+  u_npu_addr_gen/U10646/Z (XNOR2HD2X)                     0.21       4.15 f
+  u_npu_addr_gen/U15274/Z (NOR2HDMX)                      0.20       4.35 r
+  u_npu_addr_gen/U15275/Z (NOR2HD1X)                      0.07       4.42 f
+  u_npu_addr_gen/U10652/Z (NAND2HD1X)                     0.08       4.50 r
+  u_npu_addr_gen/U10651/Z (AND3HD2X)                      0.13       4.63 r
+  u_npu_addr_gen/U10650/Z (OR2HDLX)                       0.13       4.76 r
+  u_npu_addr_gen/U10649/Z (AND3HD2X)                      0.12       4.88 r
+  u_npu_addr_gen/U3496/Z (NAND2HD1X)                      0.07       4.94 f
+  u_npu_addr_gen/U10671/Z (NOR2B1HD2X)                    0.12       5.06 r
+  u_npu_addr_gen/U15497/Z (NAND2HD2X)                     0.09       5.16 f
+  u_npu_addr_gen/U15498/Z (INVHDPX)                       0.07       5.22 r
+  u_npu_addr_gen/U15499/Z (NAND2HD1X)                     0.10       5.32 f
+  u_npu_addr_gen/U16078/Z (NOR2HD2X)                      0.28       5.60 r
+  u_npu_addr_gen/U16079/Z (NOR2HD1X)                      0.13       5.72 f
+  u_npu_addr_gen/U16085/Z (INVHDPX)                       0.08       5.80 r
+  u_npu_addr_gen/U3434/Z (AOI31HD1X)                      0.11       5.91 f
+  u_npu_addr_gen/U3431/Z (AND2CLKHD3X)                    0.20       6.11 f
+  u_npu_addr_gen/U21911/Z (NAND2HDUX)                     0.17       6.28 r
+  u_npu_addr_gen/U21912/Z (OAI211HDLX)                    0.15       6.43 f
+  u_npu_addr_gen/U21916/Z (OAI22HD2X)                     0.32       6.75 r
+  u_npu_addr_gen/meta_rgroup[1][2] (npu_addr_gen)         0.00       6.75 r
+  u_input_buffer/meta_rgroup[1][2] (input_buffer)         0.00       6.75 r
+  u_input_buffer/U281/Z (INVHDLX)                         0.08       6.83 f
+  u_input_buffer/U862/Z (NOR2HD1X)                        0.15       6.98 r
+  u_input_buffer/U863/Z (INVHDPX)                         0.08       7.06 f
+  u_input_buffer/U864/Z (NAND2HD1X)                       0.19       7.24 r
+  u_input_buffer/U945/Z (AOI31HDLX)                       0.10       7.34 f
+  u_input_buffer/U950/Z (NOR2HDMX)                        0.14       7.49 r
+  u_input_buffer/U133/Z (NAND2B1HDMX)                     0.07       7.56 f
+  u_input_buffer/U126/Z (OR2HD1X)                         0.16       7.71 f
+  u_input_buffer/U559/Z (NAND2HD2X)                       0.09       7.81 r
+  u_input_buffer/U63/Z (INVHDMX)                          0.06       7.87 f
+  u_input_buffer/U558/Z (NAND2B1HDMX)                     0.10       7.97 r
+  u_input_buffer/U554/Z (NAND2HD1X)                       0.06       8.03 f
+  u_input_buffer/U553/Z (NAND2HD1X)                       0.12       8.15 r
+  u_input_buffer/U1001/Z (OAI21HDMX)                      0.09       8.24 f
+  u_input_buffer/U1002/Z (NAND3HDMX)                      0.18       8.42 r
+  u_input_buffer/U1003/Z (MUX2HD1X)                       0.25       8.67 f
+  u_input_buffer/meta_phase_base[1][3] (input_buffer)     0.00       8.67 f
+  u_npu_addr_gen/meta_phase_base[1][3] (npu_addr_gen)     0.00       8.67 f
+  u_npu_addr_gen/U22326/Z (MUX2HDMX)                      0.19       8.86 f
+  u_npu_addr_gen/c0_s0_phase_base_reg[1][3]/D (FFDQRHDMX)
+                                                          0.00       8.86 f
+  data arrival time                                                  8.86
+
+  clock clk (rise edge)                                  10.00      10.00
+  clock network delay (ideal)                             0.00      10.00
+  clock uncertainty                                      -1.00       9.00
+  u_npu_addr_gen/c0_s0_phase_base_reg[1][3]/CK (FFDQRHDMX)
+                                                          0.00       9.00 r
+  library setup time                                     -0.14       8.86
+  data required time                                                 8.86
+  --------------------------------------------------------------------------
+  data required time                                                 8.86
+  data arrival time                                                 -8.86
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+  Startpoint: u_compute_sequencer/ibuf_pp_q_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_npu_addr_gen/c0_s0_phase_base_reg[3][2]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  pe_62              reference_area_20000  smic13_tt
+  pe_61              reference_area_20000  smic13_tt
+  pe_60              reference_area_20000  smic13_tt
+  pe_59              reference_area_20000  smic13_tt
+  pe_58              reference_area_20000  smic13_tt
+  pe_57              reference_area_20000  smic13_tt
+  pe_56              reference_area_20000  smic13_tt
+  pe_55              reference_area_20000  smic13_tt
+  pe_54              reference_area_20000  smic13_tt
+  pe_53              reference_area_20000  smic13_tt
+  pe_52              reference_area_20000  smic13_tt
+  pe_51              reference_area_20000  smic13_tt
+  pe_50              reference_area_20000  smic13_tt
+  pe_49              reference_area_20000  smic13_tt
+  pe_48              reference_area_20000  smic13_tt
+  pe_47              reference_area_20000  smic13_tt
+  pe_46              reference_area_20000  smic13_tt
+  pe_45              reference_area_20000  smic13_tt
+  pe_44              reference_area_20000  smic13_tt
+  pe_43              reference_area_20000  smic13_tt
+  pe_42              reference_area_20000  smic13_tt
+  pe_41              reference_area_20000  smic13_tt
+  pe_40              reference_area_20000  smic13_tt
+  pe_39              reference_area_20000  smic13_tt
+  pe_38              reference_area_20000  smic13_tt
+  pe_37              reference_area_20000  smic13_tt
+  pe_36              reference_area_20000  smic13_tt
+  pe_35              reference_area_20000  smic13_tt
+  pe_34              reference_area_20000  smic13_tt
+  pe_33              reference_area_20000  smic13_tt
+  pe_32              reference_area_20000  smic13_tt
+  pe_31              reference_area_20000  smic13_tt
+  pe_30              reference_area_20000  smic13_tt
+  pe_29              reference_area_20000  smic13_tt
+  pe_28              reference_area_20000  smic13_tt
+  pe_27              reference_area_20000  smic13_tt
+  pe_26              reference_area_20000  smic13_tt
+  pe_25              reference_area_20000  smic13_tt
+  pe_24              reference_area_20000  smic13_tt
+  pe_23              reference_area_20000  smic13_tt
+  pe_22              reference_area_20000  smic13_tt
+  pe_21              reference_area_20000  smic13_tt
+  pe_20              reference_area_20000  smic13_tt
+  pe_19              reference_area_20000  smic13_tt
+  pe_18              reference_area_20000  smic13_tt
+  pe_17              reference_area_20000  smic13_tt
+  pe_16              reference_area_20000  smic13_tt
+  pe_15              reference_area_20000  smic13_tt
+  pe_14              reference_area_20000  smic13_tt
+  pe_13              reference_area_20000  smic13_tt
+  pe_12              reference_area_20000  smic13_tt
+  pe_11              reference_area_20000  smic13_tt
+  pe_10              reference_area_20000  smic13_tt
+  pe_9               reference_area_20000  smic13_tt
+  pe_8               reference_area_20000  smic13_tt
+  pe_7               reference_area_20000  smic13_tt
+  pe_6               reference_area_20000  smic13_tt
+  pe_5               reference_area_20000  smic13_tt
+  pe_4               reference_area_20000  smic13_tt
+  pe_3               reference_area_20000  smic13_tt
+  pe_2               reference_area_20000  smic13_tt
+  pe_1               reference_area_20000  smic13_tt
+  pe_0               reference_area_20000  smic13_tt
+  pe_63              reference_area_20000  smic13_tt
+  output_buffer      reference_area_20000  smic13_tt
+  requant_unit       reference_area_1000000
+                                           smic13_tt
+  pe_array           reference_area_1000000
+                                           smic13_tt
+  data_distributor   reference_area_20000  smic13_tt
+  compute_c1         reference_area_20000  smic13_tt
+  compute_sequencer  reference_area_100000 smic13_tt
+  bias_buffer        reference_area_20000  smic13_tt
+  weight_buffer      reference_area_20000  smic13_tt
+  input_buffer       reference_area_100000 smic13_tt
+  npu_mem_engine     reference_area_100000 smic13_tt
+  npu_addr_gen       reference_area_1000000
+                                           smic13_tt
+  npu_controller     reference_area_100000 smic13_tt
+  npu_top            reference_area_2500000
+                                           smic13_tt
+  npu_regfile        reference_area_100000 smic13_tt
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_compute_sequencer/ibuf_pp_q_reg/CK (FFDRHQHD3X)       0.00 #     0.00 r
+  u_compute_sequencer/ibuf_pp_q_reg/Q (FFDRHQHD3X)        0.24       0.24 r
+  u_compute_sequencer/req_ibuf_pp (compute_sequencer)     0.00       0.24 r
+  u_npu_addr_gen/req_ibuf_pp (npu_addr_gen)               0.00       0.24 r
+  u_npu_addr_gen/U360/Z (NAND2B1HD1X)                     0.11       0.35 r
+  u_npu_addr_gen/U3220/Z (AND2CLKHD3X)                    0.13       0.48 r
+  u_npu_addr_gen/U2931/Z (INVHD8X)                        0.07       0.55 f
+  u_npu_addr_gen/U3433/Z (INVHD4X)                        0.08       0.63 r
+  u_npu_addr_gen/U12905/CO (HAHDLX)                       0.16       0.80 r
+  u_npu_addr_gen/U10316/S (HAHD1X)                        0.29       1.09 r
+  u_npu_addr_gen/U12903/Z (INVHDPX)                       0.05       1.14 f
+  u_npu_addr_gen/U1182/Z (BUFCLKHD3X)                     0.19       1.32 f
+  u_npu_addr_gen/U14986/Z (NOR2HDUX)                      0.24       1.57 r
+  u_npu_addr_gen/U14988/Z (OAI21HDLX)                     0.15       1.71 f
+  u_npu_addr_gen/U14990/Z (AOI21HDLX)                     0.22       1.93 r
+  u_npu_addr_gen/U14991/Z (OAI21HDMX)                     0.10       2.03 f
+  u_npu_addr_gen/U2639/Z (AOI21HDMX)                      0.15       2.18 r
+  u_npu_addr_gen/U4648/Z (NOR2HDLX)                       0.08       2.26 f
+  u_npu_addr_gen/U14992/Z (AND2HD2X)                      0.14       2.40 f
+  u_npu_addr_gen/U11457/Z (NOR2HD1X)                      0.18       2.58 r
+  u_npu_addr_gen/U15028/Z (NAND2HD2X)                     0.17       2.75 f
+  u_npu_addr_gen/U15036/CO (HAHDLX)                       0.18       2.93 f
+  u_npu_addr_gen/U15035/Z (INVHD1X)                       0.25       3.18 r
+  u_npu_addr_gen/U10842/Z (OAI22HDMX)                     0.16       3.34 f
+  u_npu_addr_gen/U15046/S (FAHHDMX)                       0.37       3.70 f
+  u_npu_addr_gen/U10841/S (FAHHD1X)                       0.32       4.02 f
+  u_npu_addr_gen/U15076/Z (XNOR2HDMX)                     0.21       4.23 f
+  u_npu_addr_gen/U15077/Z (NOR2HDUX)                      0.23       4.46 r
+  u_npu_addr_gen/U15081/Z (NOR2HDUX)                      0.14       4.60 f
+  u_npu_addr_gen/U15085/Z (AOI21HDMX)                     0.25       4.84 r
+  u_npu_addr_gen/U15088/Z (OAI21HD1X)                     0.07       4.92 f
+  u_npu_addr_gen/U15091/Z (NOR2HDLX)                      0.17       5.09 r
+  u_npu_addr_gen/U10765/Z (NAND2HDLX)                     0.12       5.21 f
+  u_npu_addr_gen/U10764/Z (NOR2HD1X)                      0.14       5.35 r
+  u_npu_addr_gen/U10844/Z (NAND2HD1X)                     0.08       5.43 f
+  u_npu_addr_gen/U1992/Z (NOR2HD2X)                       0.12       5.55 r
+  u_npu_addr_gen/U1971/Z (AND2CLKHD3X)                    0.16       5.71 r
+  u_npu_addr_gen/U15993/Z (NAND2HD1X)                     0.12       5.83 f
+  u_npu_addr_gen/U15997/Z (NAND2HD2X)                     0.17       6.00 r
+  u_npu_addr_gen/U15998/Z (INVHDPX)                       0.10       6.10 f
+  u_npu_addr_gen/U16000/Z (NAND2HD1X)                     0.09       6.19 r
+  u_npu_addr_gen/U16001/Z (AOI211HDLX)                    0.09       6.28 f
+  u_npu_addr_gen/U16007/Z (OAI22HD2X)                     0.35       6.62 r
+  u_npu_addr_gen/meta_rgroup[3][2] (npu_addr_gen)         0.00       6.62 r
+  u_input_buffer/meta_rgroup[3][2] (input_buffer)         0.00       6.62 r
+  u_input_buffer/U1183/Z (NAND2HD2X)                      0.10       6.73 f
+  u_input_buffer/U1188/Z (INVHD1X)                        0.23       6.95 r
+  u_input_buffer/U186/Z (NAND2HDMX)                       0.09       7.04 f
+  u_input_buffer/U1226/Z (NAND3HDMX)                      0.10       7.14 r
+  u_input_buffer/U1227/Z (NAND2HDUX)                      0.11       7.26 f
+  u_input_buffer/U1229/Z (NAND4HDMX)                      0.18       7.44 r
+  u_input_buffer/U567/Z (NOR2HD2X)                        0.08       7.51 f
+  u_input_buffer/U1264/Z (NOR2HDMX)                       0.12       7.63 r
+  u_input_buffer/U1266/Z (NAND2HDMX)                      0.07       7.70 f
+  u_input_buffer/U1267/Z (AND2CLKHD2X)                    0.12       7.82 f
+  u_input_buffer/U2576/CO (FAHHD2X)                       0.16       7.98 f
+  u_input_buffer/U14/Z (INVCLKHDMX)                       0.09       8.07 r
+  u_input_buffer/U60/Z (NAND2HD2X)                        0.06       8.13 f
+  u_input_buffer/U2577/Z (NAND2HDMX)                      0.10       8.23 r
+  u_input_buffer/U106/Z (XNOR2HD1X)                       0.17       8.40 f
+  u_input_buffer/U266/Z (NAND2HD1X)                       0.07       8.47 r
+  u_input_buffer/U9/Z (OAI21HDMX)                         0.16       8.63 f
+  u_input_buffer/meta_phase_base[3][2] (input_buffer)     0.00       8.63 f
+  u_npu_addr_gen/meta_phase_base[3][2] (npu_addr_gen)     0.00       8.63 f
+  u_npu_addr_gen/U1260/Z (MUX2HDMX)                       0.23       8.86 f
+  u_npu_addr_gen/c0_s0_phase_base_reg[3][2]/D (FFDQRHDMX)
+                                                          0.00       8.86 f
+  data arrival time                                                  8.86
+
+  clock clk (rise edge)                                  10.00      10.00
+  clock network delay (ideal)                             0.00      10.00
+  clock uncertainty                                      -1.00       9.00
+  u_npu_addr_gen/c0_s0_phase_base_reg[3][2]/CK (FFDQRHDMX)
+                                                          0.00       9.00 r
+  library setup time                                     -0.14       8.86
+  data required time                                                 8.86
+  --------------------------------------------------------------------------
+  data required time                                                 8.86
+  data arrival time                                                 -8.86
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+1

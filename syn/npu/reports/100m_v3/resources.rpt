@@ -1,0 +1,14 @@
+Warning: Design 'npu_top' has '3' unresolved references. For more detailed information, use the "link" command. (UID-341)
+ 
+****************************************
+Report : resources
+Design : npu_top
+Version: O-2018.06-SP1
+Date   : Sat Nov 21 19:52:35 2026
+****************************************
+
+
+No resource sharing information to report.
+
+No implementations to report
+1

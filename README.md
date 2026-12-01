@@ -6,7 +6,7 @@
 
 ## 项目简介：
 
-    Boot code 放置于 Boot Rom，基于 RV32I 五级流水 CPU，上电运行 boot code，通过 nand Flash 控制器，将 Firmware 读取至 SRAM，CPU 跳转是 SRAM开始运行固件，进而对 INT8 NPU 配置权重与特征图地址，启动卷积计算，并返回结果。
+    Boot code 放置于 Boot Rom，基于 RV32I 五级流水 CPU，上电运行 boot code，通过 nand Flash 控制器，将 Firmware 读取至 SRAM，CPU 跳转至 SRAM开始运行固件，进而对 INT8 NPU 配置权重与特征图地址，启动卷积计算，并返回结果。
 
 
 

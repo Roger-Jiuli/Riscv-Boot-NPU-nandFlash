@@ -1,0 +1,2473 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay min
+        -input_pins
+        -nets
+        -max_paths 20
+Design : npu_top
+Version: O-2018.06-SP1
+Date   : Sun Nov 22 19:25:25 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: TYPICAL   Library: smic13_tt
+Wire Load Model Mode: segmented
+
+  Startpoint: u_npu_controller/run_stride_w_reg[5]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_compute_sequencer/stride_w_q_reg[5]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  pe_62              reference_area_20000  smic13_tt
+  pe_61              reference_area_20000  smic13_tt
+  pe_60              reference_area_20000  smic13_tt
+  pe_59              reference_area_20000  smic13_tt
+  pe_58              reference_area_20000  smic13_tt
+  pe_57              reference_area_20000  smic13_tt
+  pe_56              reference_area_20000  smic13_tt
+  pe_55              reference_area_20000  smic13_tt
+  pe_54              reference_area_20000  smic13_tt
+  pe_53              reference_area_20000  smic13_tt
+  pe_52              reference_area_20000  smic13_tt
+  pe_51              reference_area_20000  smic13_tt
+  pe_50              reference_area_20000  smic13_tt
+  pe_49              reference_area_20000  smic13_tt
+  pe_48              reference_area_20000  smic13_tt
+  pe_47              reference_area_20000  smic13_tt
+  pe_46              reference_area_20000  smic13_tt
+  pe_45              reference_area_20000  smic13_tt
+  pe_44              reference_area_20000  smic13_tt
+  pe_43              reference_area_20000  smic13_tt
+  pe_42              reference_area_20000  smic13_tt
+  pe_41              reference_area_20000  smic13_tt
+  pe_40              reference_area_20000  smic13_tt
+  pe_39              reference_area_20000  smic13_tt
+  pe_38              reference_area_20000  smic13_tt
+  pe_37              reference_area_20000  smic13_tt
+  pe_36              reference_area_20000  smic13_tt
+  pe_35              reference_area_20000  smic13_tt
+  pe_34              reference_area_20000  smic13_tt
+  pe_33              reference_area_20000  smic13_tt
+  pe_32              reference_area_20000  smic13_tt
+  pe_31              reference_area_20000  smic13_tt
+  pe_30              reference_area_20000  smic13_tt
+  pe_29              reference_area_20000  smic13_tt
+  pe_28              reference_area_20000  smic13_tt
+  pe_27              reference_area_20000  smic13_tt
+  pe_26              reference_area_20000  smic13_tt
+  pe_25              reference_area_20000  smic13_tt
+  pe_24              reference_area_20000  smic13_tt
+  pe_23              reference_area_20000  smic13_tt
+  pe_22              reference_area_20000  smic13_tt
+  pe_21              reference_area_20000  smic13_tt
+  pe_20              reference_area_20000  smic13_tt
+  pe_19              reference_area_20000  smic13_tt
+  pe_18              reference_area_20000  smic13_tt
+  pe_17              reference_area_20000  smic13_tt
+  pe_16              reference_area_20000  smic13_tt
+  pe_15              reference_area_20000  smic13_tt
+  pe_14              reference_area_20000  smic13_tt
+  pe_13              reference_area_20000  smic13_tt
+  pe_12              reference_area_20000  smic13_tt
+  pe_11              reference_area_20000  smic13_tt
+  pe_10              reference_area_20000  smic13_tt
+  pe_9               reference_area_20000  smic13_tt
+  pe_8               reference_area_20000  smic13_tt
+  pe_7               reference_area_20000  smic13_tt
+  pe_6               reference_area_20000  smic13_tt
+  pe_5               reference_area_20000  smic13_tt
+  pe_4               reference_area_20000  smic13_tt
+  pe_3               reference_area_20000  smic13_tt
+  pe_2               reference_area_20000  smic13_tt
+  pe_1               reference_area_20000  smic13_tt
+  pe_0               reference_area_20000  smic13_tt
+  pe_63              reference_area_20000  smic13_tt
+  output_buffer      reference_area_20000  smic13_tt
+  requant_unit       reference_area_1000000
+                                           smic13_tt
+  pe_array           reference_area_1000000
+                                           smic13_tt
+  data_distributor   reference_area_20000  smic13_tt
+  compute_c1         reference_area_20000  smic13_tt
+  compute_sequencer  reference_area_100000 smic13_tt
+  bias_buffer        reference_area_20000  smic13_tt
+  weight_buffer      reference_area_20000  smic13_tt
+  input_buffer       reference_area_1000000
+                                           smic13_tt
+  npu_mem_engine     reference_area_100000 smic13_tt
+  npu_addr_gen       reference_area_1000000
+                                           smic13_tt
+  npu_controller     reference_area_100000 smic13_tt
+  npu_top            reference_area_2500000
+                                           smic13_tt
+  npu_regfile        reference_area_100000 smic13_tt
+
+  Point                                       Fanout      Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_npu_controller/run_stride_w_reg[5]/CK (FFDRHQHD3X)
+                                                          0.00 #     0.00 r
+  u_npu_controller/run_stride_w_reg[5]/Q (FFDRHQHD3X)     0.17       0.17 r
+  u_npu_controller/run_stride_w[5] (net)        4         0.00       0.17 r
+  u_npu_controller/run_stride_w[5] (npu_controller)       0.00       0.17 r
+  run_stride_w[5] (net)                                   0.00       0.17 r
+  u_compute_sequencer/stride_w[5] (compute_sequencer)     0.00       0.17 r
+  u_compute_sequencer/stride_w[5] (net)                   0.00       0.17 r
+  u_compute_sequencer/U1379/A (MUX2HDMX)                  0.00       0.17 r
+  u_compute_sequencer/U1379/Z (MUX2HDMX)                  0.13       0.30 r
+  u_compute_sequencer/n345 (net)                1         0.00       0.30 r
+  u_compute_sequencer/stride_w_q_reg[5]/D (FFDQRHDMX)     0.00       0.30 r
+  data arrival time                                                  0.30
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_compute_sequencer/stride_w_q_reg[5]/CK (FFDQRHDMX)
+                                                          0.00       0.00 r
+  library hold time                                      -0.05      -0.05
+  data required time                                                -0.05
+  --------------------------------------------------------------------------
+  data required time                                                -0.05
+  data arrival time                                                 -0.30
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.34
+
+
+  Startpoint: u_npu_controller/run_stride_w_reg[7]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_compute_sequencer/stride_w_q_reg[7]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  pe_62              reference_area_20000  smic13_tt
+  pe_61              reference_area_20000  smic13_tt
+  pe_60              reference_area_20000  smic13_tt
+  pe_59              reference_area_20000  smic13_tt
+  pe_58              reference_area_20000  smic13_tt
+  pe_57              reference_area_20000  smic13_tt
+  pe_56              reference_area_20000  smic13_tt
+  pe_55              reference_area_20000  smic13_tt
+  pe_54              reference_area_20000  smic13_tt
+  pe_53              reference_area_20000  smic13_tt
+  pe_52              reference_area_20000  smic13_tt
+  pe_51              reference_area_20000  smic13_tt
+  pe_50              reference_area_20000  smic13_tt
+  pe_49              reference_area_20000  smic13_tt
+  pe_48              reference_area_20000  smic13_tt
+  pe_47              reference_area_20000  smic13_tt
+  pe_46              reference_area_20000  smic13_tt
+  pe_45              reference_area_20000  smic13_tt
+  pe_44              reference_area_20000  smic13_tt
+  pe_43              reference_area_20000  smic13_tt
+  pe_42              reference_area_20000  smic13_tt
+  pe_41              reference_area_20000  smic13_tt
+  pe_40              reference_area_20000  smic13_tt
+  pe_39              reference_area_20000  smic13_tt
+  pe_38              reference_area_20000  smic13_tt
+  pe_37              reference_area_20000  smic13_tt
+  pe_36              reference_area_20000  smic13_tt
+  pe_35              reference_area_20000  smic13_tt
+  pe_34              reference_area_20000  smic13_tt
+  pe_33              reference_area_20000  smic13_tt
+  pe_32              reference_area_20000  smic13_tt
+  pe_31              reference_area_20000  smic13_tt
+  pe_30              reference_area_20000  smic13_tt
+  pe_29              reference_area_20000  smic13_tt
+  pe_28              reference_area_20000  smic13_tt
+  pe_27              reference_area_20000  smic13_tt
+  pe_26              reference_area_20000  smic13_tt
+  pe_25              reference_area_20000  smic13_tt
+  pe_24              reference_area_20000  smic13_tt
+  pe_23              reference_area_20000  smic13_tt
+  pe_22              reference_area_20000  smic13_tt
+  pe_21              reference_area_20000  smic13_tt
+  pe_20              reference_area_20000  smic13_tt
+  pe_19              reference_area_20000  smic13_tt
+  pe_18              reference_area_20000  smic13_tt
+  pe_17              reference_area_20000  smic13_tt
+  pe_16              reference_area_20000  smic13_tt
+  pe_15              reference_area_20000  smic13_tt
+  pe_14              reference_area_20000  smic13_tt
+  pe_13              reference_area_20000  smic13_tt
+  pe_12              reference_area_20000  smic13_tt
+  pe_11              reference_area_20000  smic13_tt
+  pe_10              reference_area_20000  smic13_tt
+  pe_9               reference_area_20000  smic13_tt
+  pe_8               reference_area_20000  smic13_tt
+  pe_7               reference_area_20000  smic13_tt
+  pe_6               reference_area_20000  smic13_tt
+  pe_5               reference_area_20000  smic13_tt
+  pe_4               reference_area_20000  smic13_tt
+  pe_3               reference_area_20000  smic13_tt
+  pe_2               reference_area_20000  smic13_tt
+  pe_1               reference_area_20000  smic13_tt
+  pe_0               reference_area_20000  smic13_tt
+  pe_63              reference_area_20000  smic13_tt
+  output_buffer      reference_area_20000  smic13_tt
+  requant_unit       reference_area_1000000
+                                           smic13_tt
+  pe_array           reference_area_1000000
+                                           smic13_tt
+  data_distributor   reference_area_20000  smic13_tt
+  compute_c1         reference_area_20000  smic13_tt
+  compute_sequencer  reference_area_100000 smic13_tt
+  bias_buffer        reference_area_20000  smic13_tt
+  weight_buffer      reference_area_20000  smic13_tt
+  input_buffer       reference_area_1000000
+                                           smic13_tt
+  npu_mem_engine     reference_area_100000 smic13_tt
+  npu_addr_gen       reference_area_1000000
+                                           smic13_tt
+  npu_controller     reference_area_100000 smic13_tt
+  npu_top            reference_area_2500000
+                                           smic13_tt
+  npu_regfile        reference_area_100000 smic13_tt
+
+  Point                                       Fanout      Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_npu_controller/run_stride_w_reg[7]/CK (FFDRHQHD3X)
+                                                          0.00 #     0.00 r
+  u_npu_controller/run_stride_w_reg[7]/Q (FFDRHQHD3X)     0.17       0.17 r
+  u_npu_controller/run_stride_w[7] (net)        3         0.00       0.17 r
+  u_npu_controller/run_stride_w[7] (npu_controller)       0.00       0.17 r
+  run_stride_w[7] (net)                                   0.00       0.17 r
+  u_compute_sequencer/stride_w[7] (compute_sequencer)     0.00       0.17 r
+  u_compute_sequencer/stride_w[7] (net)                   0.00       0.17 r
+  u_compute_sequencer/U1390/A (MUX2HDMX)                  0.00       0.17 r
+  u_compute_sequencer/U1390/Z (MUX2HDMX)                  0.13       0.30 r
+  u_compute_sequencer/n347 (net)                1         0.00       0.30 r
+  u_compute_sequencer/stride_w_q_reg[7]/D (FFDQRHDMX)     0.00       0.30 r
+  data arrival time                                                  0.30
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_compute_sequencer/stride_w_q_reg[7]/CK (FFDQRHDMX)
+                                                          0.00       0.00 r
+  library hold time                                      -0.05      -0.05
+  data required time                                                -0.05
+  --------------------------------------------------------------------------
+  data required time                                                -0.05
+  data arrival time                                                 -0.30
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.34
+
+
+  Startpoint: u_npu_controller/run_stride_h_reg[5]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_compute_sequencer/stride_h_q_reg[5]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  pe_62              reference_area_20000  smic13_tt
+  pe_61              reference_area_20000  smic13_tt
+  pe_60              reference_area_20000  smic13_tt
+  pe_59              reference_area_20000  smic13_tt
+  pe_58              reference_area_20000  smic13_tt
+  pe_57              reference_area_20000  smic13_tt
+  pe_56              reference_area_20000  smic13_tt
+  pe_55              reference_area_20000  smic13_tt
+  pe_54              reference_area_20000  smic13_tt
+  pe_53              reference_area_20000  smic13_tt
+  pe_52              reference_area_20000  smic13_tt
+  pe_51              reference_area_20000  smic13_tt
+  pe_50              reference_area_20000  smic13_tt
+  pe_49              reference_area_20000  smic13_tt
+  pe_48              reference_area_20000  smic13_tt
+  pe_47              reference_area_20000  smic13_tt
+  pe_46              reference_area_20000  smic13_tt
+  pe_45              reference_area_20000  smic13_tt
+  pe_44              reference_area_20000  smic13_tt
+  pe_43              reference_area_20000  smic13_tt
+  pe_42              reference_area_20000  smic13_tt
+  pe_41              reference_area_20000  smic13_tt
+  pe_40              reference_area_20000  smic13_tt
+  pe_39              reference_area_20000  smic13_tt
+  pe_38              reference_area_20000  smic13_tt
+  pe_37              reference_area_20000  smic13_tt
+  pe_36              reference_area_20000  smic13_tt
+  pe_35              reference_area_20000  smic13_tt
+  pe_34              reference_area_20000  smic13_tt
+  pe_33              reference_area_20000  smic13_tt
+  pe_32              reference_area_20000  smic13_tt
+  pe_31              reference_area_20000  smic13_tt
+  pe_30              reference_area_20000  smic13_tt
+  pe_29              reference_area_20000  smic13_tt
+  pe_28              reference_area_20000  smic13_tt
+  pe_27              reference_area_20000  smic13_tt
+  pe_26              reference_area_20000  smic13_tt
+  pe_25              reference_area_20000  smic13_tt
+  pe_24              reference_area_20000  smic13_tt
+  pe_23              reference_area_20000  smic13_tt
+  pe_22              reference_area_20000  smic13_tt
+  pe_21              reference_area_20000  smic13_tt
+  pe_20              reference_area_20000  smic13_tt
+  pe_19              reference_area_20000  smic13_tt
+  pe_18              reference_area_20000  smic13_tt
+  pe_17              reference_area_20000  smic13_tt
+  pe_16              reference_area_20000  smic13_tt
+  pe_15              reference_area_20000  smic13_tt
+  pe_14              reference_area_20000  smic13_tt
+  pe_13              reference_area_20000  smic13_tt
+  pe_12              reference_area_20000  smic13_tt
+  pe_11              reference_area_20000  smic13_tt
+  pe_10              reference_area_20000  smic13_tt
+  pe_9               reference_area_20000  smic13_tt
+  pe_8               reference_area_20000  smic13_tt
+  pe_7               reference_area_20000  smic13_tt
+  pe_6               reference_area_20000  smic13_tt
+  pe_5               reference_area_20000  smic13_tt
+  pe_4               reference_area_20000  smic13_tt
+  pe_3               reference_area_20000  smic13_tt
+  pe_2               reference_area_20000  smic13_tt
+  pe_1               reference_area_20000  smic13_tt
+  pe_0               reference_area_20000  smic13_tt
+  pe_63              reference_area_20000  smic13_tt
+  output_buffer      reference_area_20000  smic13_tt
+  requant_unit       reference_area_1000000
+                                           smic13_tt
+  pe_array           reference_area_1000000
+                                           smic13_tt
+  data_distributor   reference_area_20000  smic13_tt
+  compute_c1         reference_area_20000  smic13_tt
+  compute_sequencer  reference_area_100000 smic13_tt
+  bias_buffer        reference_area_20000  smic13_tt
+  weight_buffer      reference_area_20000  smic13_tt
+  input_buffer       reference_area_1000000
+                                           smic13_tt
+  npu_mem_engine     reference_area_100000 smic13_tt
+  npu_addr_gen       reference_area_1000000
+                                           smic13_tt
+  npu_controller     reference_area_100000 smic13_tt
+  npu_top            reference_area_2500000
+                                           smic13_tt
+  npu_regfile        reference_area_100000 smic13_tt
+
+  Point                                       Fanout      Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_npu_controller/run_stride_h_reg[5]/CK (FFDRHQHD3X)
+                                                          0.00 #     0.00 r
+  u_npu_controller/run_stride_h_reg[5]/Q (FFDRHQHD3X)     0.18       0.18 r
+  u_npu_controller/run_stride_h[5] (net)        4         0.00       0.18 r
+  u_npu_controller/run_stride_h[5] (npu_controller)       0.00       0.18 r
+  run_stride_h[5] (net)                                   0.00       0.18 r
+  u_compute_sequencer/stride_h[5] (compute_sequencer)     0.00       0.18 r
+  u_compute_sequencer/stride_h[5] (net)                   0.00       0.18 r
+  u_compute_sequencer/U1419/A (MUX2HDMX)                  0.00       0.18 r
+  u_compute_sequencer/U1419/Z (MUX2HDMX)                  0.13       0.30 r
+  u_compute_sequencer/n337 (net)                1         0.00       0.30 r
+  u_compute_sequencer/stride_h_q_reg[5]/D (FFDQRHDMX)     0.00       0.30 r
+  data arrival time                                                  0.30
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_compute_sequencer/stride_h_q_reg[5]/CK (FFDQRHDMX)
+                                                          0.00       0.00 r
+  library hold time                                      -0.05      -0.05
+  data required time                                                -0.05
+  --------------------------------------------------------------------------
+  data required time                                                -0.05
+  data arrival time                                                 -0.30
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.35
+
+
+  Startpoint: u_npu_controller/run_p_tile_w_reg[9]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_npu_controller/run_p_tile_w_reg[9]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  pe_62              reference_area_20000  smic13_tt
+  pe_61              reference_area_20000  smic13_tt
+  pe_60              reference_area_20000  smic13_tt
+  pe_59              reference_area_20000  smic13_tt
+  pe_58              reference_area_20000  smic13_tt
+  pe_57              reference_area_20000  smic13_tt
+  pe_56              reference_area_20000  smic13_tt
+  pe_55              reference_area_20000  smic13_tt
+  pe_54              reference_area_20000  smic13_tt
+  pe_53              reference_area_20000  smic13_tt
+  pe_52              reference_area_20000  smic13_tt
+  pe_51              reference_area_20000  smic13_tt
+  pe_50              reference_area_20000  smic13_tt
+  pe_49              reference_area_20000  smic13_tt
+  pe_48              reference_area_20000  smic13_tt
+  pe_47              reference_area_20000  smic13_tt
+  pe_46              reference_area_20000  smic13_tt
+  pe_45              reference_area_20000  smic13_tt
+  pe_44              reference_area_20000  smic13_tt
+  pe_43              reference_area_20000  smic13_tt
+  pe_42              reference_area_20000  smic13_tt
+  pe_41              reference_area_20000  smic13_tt
+  pe_40              reference_area_20000  smic13_tt
+  pe_39              reference_area_20000  smic13_tt
+  pe_38              reference_area_20000  smic13_tt
+  pe_37              reference_area_20000  smic13_tt
+  pe_36              reference_area_20000  smic13_tt
+  pe_35              reference_area_20000  smic13_tt
+  pe_34              reference_area_20000  smic13_tt
+  pe_33              reference_area_20000  smic13_tt
+  pe_32              reference_area_20000  smic13_tt
+  pe_31              reference_area_20000  smic13_tt
+  pe_30              reference_area_20000  smic13_tt
+  pe_29              reference_area_20000  smic13_tt
+  pe_28              reference_area_20000  smic13_tt
+  pe_27              reference_area_20000  smic13_tt
+  pe_26              reference_area_20000  smic13_tt
+  pe_25              reference_area_20000  smic13_tt
+  pe_24              reference_area_20000  smic13_tt
+  pe_23              reference_area_20000  smic13_tt
+  pe_22              reference_area_20000  smic13_tt
+  pe_21              reference_area_20000  smic13_tt
+  pe_20              reference_area_20000  smic13_tt
+  pe_19              reference_area_20000  smic13_tt
+  pe_18              reference_area_20000  smic13_tt
+  pe_17              reference_area_20000  smic13_tt
+  pe_16              reference_area_20000  smic13_tt
+  pe_15              reference_area_20000  smic13_tt
+  pe_14              reference_area_20000  smic13_tt
+  pe_13              reference_area_20000  smic13_tt
+  pe_12              reference_area_20000  smic13_tt
+  pe_11              reference_area_20000  smic13_tt
+  pe_10              reference_area_20000  smic13_tt
+  pe_9               reference_area_20000  smic13_tt
+  pe_8               reference_area_20000  smic13_tt
+  pe_7               reference_area_20000  smic13_tt
+  pe_6               reference_area_20000  smic13_tt
+  pe_5               reference_area_20000  smic13_tt
+  pe_4               reference_area_20000  smic13_tt
+  pe_3               reference_area_20000  smic13_tt
+  pe_2               reference_area_20000  smic13_tt
+  pe_1               reference_area_20000  smic13_tt
+  pe_0               reference_area_20000  smic13_tt
+  pe_63              reference_area_20000  smic13_tt
+  output_buffer      reference_area_20000  smic13_tt
+  requant_unit       reference_area_1000000
+                                           smic13_tt
+  pe_array           reference_area_1000000
+                                           smic13_tt
+  data_distributor   reference_area_20000  smic13_tt
+  compute_c1         reference_area_20000  smic13_tt
+  compute_sequencer  reference_area_100000 smic13_tt
+  bias_buffer        reference_area_20000  smic13_tt
+  weight_buffer      reference_area_20000  smic13_tt
+  input_buffer       reference_area_1000000
+                                           smic13_tt
+  npu_mem_engine     reference_area_100000 smic13_tt
+  npu_addr_gen       reference_area_1000000
+                                           smic13_tt
+  npu_controller     reference_area_100000 smic13_tt
+  npu_top            reference_area_2500000
+                                           smic13_tt
+  npu_regfile        reference_area_100000 smic13_tt
+
+  Point                                       Fanout      Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_npu_controller/run_p_tile_w_reg[9]/CK (FFDRHQHD3X)
+                                                          0.00 #     0.00 r
+  u_npu_controller/run_p_tile_w_reg[9]/Q (FFDRHQHD3X)     0.15       0.15 r
+  u_npu_controller/n40 (net)                    4         0.00       0.15 r
+  u_npu_controller/U2998/A (MUX2HDMX)                     0.00       0.15 r
+  u_npu_controller/U2998/Z (MUX2HDMX)                     0.14       0.28 r
+  u_npu_controller/n682 (net)                   1         0.00       0.28 r
+  u_npu_controller/run_p_tile_w_reg[9]/D (FFDRHQHD3X)     0.00       0.28 r
+  data arrival time                                                  0.28
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_npu_controller/run_p_tile_w_reg[9]/CK (FFDRHQHD3X)
+                                                          0.00       0.00 r
+  library hold time                                      -0.07      -0.07
+  data required time                                                -0.07
+  --------------------------------------------------------------------------
+  data required time                                                -0.07
+  data arrival time                                                 -0.28
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.35
+
+
+  Startpoint: u_npu_controller/run_p_tile_w_reg[6]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_npu_controller/run_p_tile_w_reg[6]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  pe_62              reference_area_20000  smic13_tt
+  pe_61              reference_area_20000  smic13_tt
+  pe_60              reference_area_20000  smic13_tt
+  pe_59              reference_area_20000  smic13_tt
+  pe_58              reference_area_20000  smic13_tt
+  pe_57              reference_area_20000  smic13_tt
+  pe_56              reference_area_20000  smic13_tt
+  pe_55              reference_area_20000  smic13_tt
+  pe_54              reference_area_20000  smic13_tt
+  pe_53              reference_area_20000  smic13_tt
+  pe_52              reference_area_20000  smic13_tt
+  pe_51              reference_area_20000  smic13_tt
+  pe_50              reference_area_20000  smic13_tt
+  pe_49              reference_area_20000  smic13_tt
+  pe_48              reference_area_20000  smic13_tt
+  pe_47              reference_area_20000  smic13_tt
+  pe_46              reference_area_20000  smic13_tt
+  pe_45              reference_area_20000  smic13_tt
+  pe_44              reference_area_20000  smic13_tt
+  pe_43              reference_area_20000  smic13_tt
+  pe_42              reference_area_20000  smic13_tt
+  pe_41              reference_area_20000  smic13_tt
+  pe_40              reference_area_20000  smic13_tt
+  pe_39              reference_area_20000  smic13_tt
+  pe_38              reference_area_20000  smic13_tt
+  pe_37              reference_area_20000  smic13_tt
+  pe_36              reference_area_20000  smic13_tt
+  pe_35              reference_area_20000  smic13_tt
+  pe_34              reference_area_20000  smic13_tt
+  pe_33              reference_area_20000  smic13_tt
+  pe_32              reference_area_20000  smic13_tt
+  pe_31              reference_area_20000  smic13_tt
+  pe_30              reference_area_20000  smic13_tt
+  pe_29              reference_area_20000  smic13_tt
+  pe_28              reference_area_20000  smic13_tt
+  pe_27              reference_area_20000  smic13_tt
+  pe_26              reference_area_20000  smic13_tt
+  pe_25              reference_area_20000  smic13_tt
+  pe_24              reference_area_20000  smic13_tt
+  pe_23              reference_area_20000  smic13_tt
+  pe_22              reference_area_20000  smic13_tt
+  pe_21              reference_area_20000  smic13_tt
+  pe_20              reference_area_20000  smic13_tt
+  pe_19              reference_area_20000  smic13_tt
+  pe_18              reference_area_20000  smic13_tt
+  pe_17              reference_area_20000  smic13_tt
+  pe_16              reference_area_20000  smic13_tt
+  pe_15              reference_area_20000  smic13_tt
+  pe_14              reference_area_20000  smic13_tt
+  pe_13              reference_area_20000  smic13_tt
+  pe_12              reference_area_20000  smic13_tt
+  pe_11              reference_area_20000  smic13_tt
+  pe_10              reference_area_20000  smic13_tt
+  pe_9               reference_area_20000  smic13_tt
+  pe_8               reference_area_20000  smic13_tt
+  pe_7               reference_area_20000  smic13_tt
+  pe_6               reference_area_20000  smic13_tt
+  pe_5               reference_area_20000  smic13_tt
+  pe_4               reference_area_20000  smic13_tt
+  pe_3               reference_area_20000  smic13_tt
+  pe_2               reference_area_20000  smic13_tt
+  pe_1               reference_area_20000  smic13_tt
+  pe_0               reference_area_20000  smic13_tt
+  pe_63              reference_area_20000  smic13_tt
+  output_buffer      reference_area_20000  smic13_tt
+  requant_unit       reference_area_1000000
+                                           smic13_tt
+  pe_array           reference_area_1000000
+                                           smic13_tt
+  data_distributor   reference_area_20000  smic13_tt
+  compute_c1         reference_area_20000  smic13_tt
+  compute_sequencer  reference_area_100000 smic13_tt
+  bias_buffer        reference_area_20000  smic13_tt
+  weight_buffer      reference_area_20000  smic13_tt
+  input_buffer       reference_area_1000000
+                                           smic13_tt
+  npu_mem_engine     reference_area_100000 smic13_tt
+  npu_addr_gen       reference_area_1000000
+                                           smic13_tt
+  npu_controller     reference_area_100000 smic13_tt
+  npu_top            reference_area_2500000
+                                           smic13_tt
+  npu_regfile        reference_area_100000 smic13_tt
+
+  Point                                       Fanout      Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_npu_controller/run_p_tile_w_reg[6]/CK (FFDRHQHD3X)
+                                                          0.00 #     0.00 r
+  u_npu_controller/run_p_tile_w_reg[6]/Q (FFDRHQHD3X)     0.15       0.15 r
+  u_npu_controller/n43 (net)                    4         0.00       0.15 r
+  u_npu_controller/U2997/A (MUX2HDMX)                     0.00       0.15 r
+  u_npu_controller/U2997/Z (MUX2HDMX)                     0.14       0.28 r
+  u_npu_controller/n679 (net)                   1         0.00       0.28 r
+  u_npu_controller/run_p_tile_w_reg[6]/D (FFDRHQHD3X)     0.00       0.28 r
+  data arrival time                                                  0.28
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_npu_controller/run_p_tile_w_reg[6]/CK (FFDRHQHD3X)
+                                                          0.00       0.00 r
+  library hold time                                      -0.07      -0.07
+  data required time                                                -0.07
+  --------------------------------------------------------------------------
+  data required time                                                -0.07
+  data arrival time                                                 -0.28
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.35
+
+
+  Startpoint: u_npu_controller/run_p_tile_w_reg[11]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_npu_controller/run_p_tile_w_reg[11]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  pe_62              reference_area_20000  smic13_tt
+  pe_61              reference_area_20000  smic13_tt
+  pe_60              reference_area_20000  smic13_tt
+  pe_59              reference_area_20000  smic13_tt
+  pe_58              reference_area_20000  smic13_tt
+  pe_57              reference_area_20000  smic13_tt
+  pe_56              reference_area_20000  smic13_tt
+  pe_55              reference_area_20000  smic13_tt
+  pe_54              reference_area_20000  smic13_tt
+  pe_53              reference_area_20000  smic13_tt
+  pe_52              reference_area_20000  smic13_tt
+  pe_51              reference_area_20000  smic13_tt
+  pe_50              reference_area_20000  smic13_tt
+  pe_49              reference_area_20000  smic13_tt
+  pe_48              reference_area_20000  smic13_tt
+  pe_47              reference_area_20000  smic13_tt
+  pe_46              reference_area_20000  smic13_tt
+  pe_45              reference_area_20000  smic13_tt
+  pe_44              reference_area_20000  smic13_tt
+  pe_43              reference_area_20000  smic13_tt
+  pe_42              reference_area_20000  smic13_tt
+  pe_41              reference_area_20000  smic13_tt
+  pe_40              reference_area_20000  smic13_tt
+  pe_39              reference_area_20000  smic13_tt
+  pe_38              reference_area_20000  smic13_tt
+  pe_37              reference_area_20000  smic13_tt
+  pe_36              reference_area_20000  smic13_tt
+  pe_35              reference_area_20000  smic13_tt
+  pe_34              reference_area_20000  smic13_tt
+  pe_33              reference_area_20000  smic13_tt
+  pe_32              reference_area_20000  smic13_tt
+  pe_31              reference_area_20000  smic13_tt
+  pe_30              reference_area_20000  smic13_tt
+  pe_29              reference_area_20000  smic13_tt
+  pe_28              reference_area_20000  smic13_tt
+  pe_27              reference_area_20000  smic13_tt
+  pe_26              reference_area_20000  smic13_tt
+  pe_25              reference_area_20000  smic13_tt
+  pe_24              reference_area_20000  smic13_tt
+  pe_23              reference_area_20000  smic13_tt
+  pe_22              reference_area_20000  smic13_tt
+  pe_21              reference_area_20000  smic13_tt
+  pe_20              reference_area_20000  smic13_tt
+  pe_19              reference_area_20000  smic13_tt
+  pe_18              reference_area_20000  smic13_tt
+  pe_17              reference_area_20000  smic13_tt
+  pe_16              reference_area_20000  smic13_tt
+  pe_15              reference_area_20000  smic13_tt
+  pe_14              reference_area_20000  smic13_tt
+  pe_13              reference_area_20000  smic13_tt
+  pe_12              reference_area_20000  smic13_tt
+  pe_11              reference_area_20000  smic13_tt
+  pe_10              reference_area_20000  smic13_tt
+  pe_9               reference_area_20000  smic13_tt
+  pe_8               reference_area_20000  smic13_tt
+  pe_7               reference_area_20000  smic13_tt
+  pe_6               reference_area_20000  smic13_tt
+  pe_5               reference_area_20000  smic13_tt
+  pe_4               reference_area_20000  smic13_tt
+  pe_3               reference_area_20000  smic13_tt
+  pe_2               reference_area_20000  smic13_tt
+  pe_1               reference_area_20000  smic13_tt
+  pe_0               reference_area_20000  smic13_tt
+  pe_63              reference_area_20000  smic13_tt
+  output_buffer      reference_area_20000  smic13_tt
+  requant_unit       reference_area_1000000
+                                           smic13_tt
+  pe_array           reference_area_1000000
+                                           smic13_tt
+  data_distributor   reference_area_20000  smic13_tt
+  compute_c1         reference_area_20000  smic13_tt
+  compute_sequencer  reference_area_100000 smic13_tt
+  bias_buffer        reference_area_20000  smic13_tt
+  weight_buffer      reference_area_20000  smic13_tt
+  input_buffer       reference_area_1000000
+                                           smic13_tt
+  npu_mem_engine     reference_area_100000 smic13_tt
+  npu_addr_gen       reference_area_1000000
+                                           smic13_tt
+  npu_controller     reference_area_100000 smic13_tt
+  npu_top            reference_area_2500000
+                                           smic13_tt
+  npu_regfile        reference_area_100000 smic13_tt
+
+  Point                                       Fanout      Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_npu_controller/run_p_tile_w_reg[11]/CK (FFDRHQHD3X)
+                                                          0.00 #     0.00 r
+  u_npu_controller/run_p_tile_w_reg[11]/Q (FFDRHQHD3X)
+                                                          0.15       0.15 r
+  u_npu_controller/n38 (net)                    4         0.00       0.15 r
+  u_npu_controller/U3000/A (MUX2HDMX)                     0.00       0.15 r
+  u_npu_controller/U3000/Z (MUX2HDMX)                     0.14       0.29 r
+  u_npu_controller/n684 (net)                   1         0.00       0.29 r
+  u_npu_controller/run_p_tile_w_reg[11]/D (FFDRHQHD3X)
+                                                          0.00       0.29 r
+  data arrival time                                                  0.29
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_npu_controller/run_p_tile_w_reg[11]/CK (FFDRHQHD3X)
+                                                          0.00       0.00 r
+  library hold time                                      -0.07      -0.07
+  data required time                                                -0.07
+  --------------------------------------------------------------------------
+  data required time                                                -0.07
+  data arrival time                                                 -0.29
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.35
+
+
+  Startpoint: u_compute_sequencer/p_batch_idx_q_reg[1]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_npu_addr_gen/c0_s0_p_batch_idx_reg[1]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  pe_62              reference_area_20000  smic13_tt
+  pe_61              reference_area_20000  smic13_tt
+  pe_60              reference_area_20000  smic13_tt
+  pe_59              reference_area_20000  smic13_tt
+  pe_58              reference_area_20000  smic13_tt
+  pe_57              reference_area_20000  smic13_tt
+  pe_56              reference_area_20000  smic13_tt
+  pe_55              reference_area_20000  smic13_tt
+  pe_54              reference_area_20000  smic13_tt
+  pe_53              reference_area_20000  smic13_tt
+  pe_52              reference_area_20000  smic13_tt
+  pe_51              reference_area_20000  smic13_tt
+  pe_50              reference_area_20000  smic13_tt
+  pe_49              reference_area_20000  smic13_tt
+  pe_48              reference_area_20000  smic13_tt
+  pe_47              reference_area_20000  smic13_tt
+  pe_46              reference_area_20000  smic13_tt
+  pe_45              reference_area_20000  smic13_tt
+  pe_44              reference_area_20000  smic13_tt
+  pe_43              reference_area_20000  smic13_tt
+  pe_42              reference_area_20000  smic13_tt
+  pe_41              reference_area_20000  smic13_tt
+  pe_40              reference_area_20000  smic13_tt
+  pe_39              reference_area_20000  smic13_tt
+  pe_38              reference_area_20000  smic13_tt
+  pe_37              reference_area_20000  smic13_tt
+  pe_36              reference_area_20000  smic13_tt
+  pe_35              reference_area_20000  smic13_tt
+  pe_34              reference_area_20000  smic13_tt
+  pe_33              reference_area_20000  smic13_tt
+  pe_32              reference_area_20000  smic13_tt
+  pe_31              reference_area_20000  smic13_tt
+  pe_30              reference_area_20000  smic13_tt
+  pe_29              reference_area_20000  smic13_tt
+  pe_28              reference_area_20000  smic13_tt
+  pe_27              reference_area_20000  smic13_tt
+  pe_26              reference_area_20000  smic13_tt
+  pe_25              reference_area_20000  smic13_tt
+  pe_24              reference_area_20000  smic13_tt
+  pe_23              reference_area_20000  smic13_tt
+  pe_22              reference_area_20000  smic13_tt
+  pe_21              reference_area_20000  smic13_tt
+  pe_20              reference_area_20000  smic13_tt
+  pe_19              reference_area_20000  smic13_tt
+  pe_18              reference_area_20000  smic13_tt
+  pe_17              reference_area_20000  smic13_tt
+  pe_16              reference_area_20000  smic13_tt
+  pe_15              reference_area_20000  smic13_tt
+  pe_14              reference_area_20000  smic13_tt
+  pe_13              reference_area_20000  smic13_tt
+  pe_12              reference_area_20000  smic13_tt
+  pe_11              reference_area_20000  smic13_tt
+  pe_10              reference_area_20000  smic13_tt
+  pe_9               reference_area_20000  smic13_tt
+  pe_8               reference_area_20000  smic13_tt
+  pe_7               reference_area_20000  smic13_tt
+  pe_6               reference_area_20000  smic13_tt
+  pe_5               reference_area_20000  smic13_tt
+  pe_4               reference_area_20000  smic13_tt
+  pe_3               reference_area_20000  smic13_tt
+  pe_2               reference_area_20000  smic13_tt
+  pe_1               reference_area_20000  smic13_tt
+  pe_0               reference_area_20000  smic13_tt
+  pe_63              reference_area_20000  smic13_tt
+  output_buffer      reference_area_20000  smic13_tt
+  requant_unit       reference_area_1000000
+                                           smic13_tt
+  pe_array           reference_area_1000000
+                                           smic13_tt
+  data_distributor   reference_area_20000  smic13_tt
+  compute_c1         reference_area_20000  smic13_tt
+  compute_sequencer  reference_area_100000 smic13_tt
+  bias_buffer        reference_area_20000  smic13_tt
+  weight_buffer      reference_area_20000  smic13_tt
+  input_buffer       reference_area_1000000
+                                           smic13_tt
+  npu_mem_engine     reference_area_100000 smic13_tt
+  npu_addr_gen       reference_area_1000000
+                                           smic13_tt
+  npu_controller     reference_area_100000 smic13_tt
+  npu_top            reference_area_2500000
+                                           smic13_tt
+  npu_regfile        reference_area_100000 smic13_tt
+
+  Point                                       Fanout      Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_compute_sequencer/p_batch_idx_q_reg[1]/CK (FFDRHQHD3X)
+                                                          0.00 #     0.00 r
+  u_compute_sequencer/p_batch_idx_q_reg[1]/Q (FFDRHQHD3X)
+                                                          0.18       0.18 r
+  u_compute_sequencer/req_p_batch_idx[1] (net)
+                                                6         0.00       0.18 r
+  u_compute_sequencer/req_p_batch_idx[1] (compute_sequencer)
+                                                          0.00       0.18 r
+  seq_req_p_batch_idx[1] (net)                            0.00       0.18 r
+  u_npu_addr_gen/req_p_batch_idx[1] (npu_addr_gen)        0.00       0.18 r
+  u_npu_addr_gen/req_p_batch_idx[1] (net)                 0.00       0.18 r
+  u_npu_addr_gen/U25233/B (MUX2HDMX)                      0.00       0.18 r
+  u_npu_addr_gen/U25233/Z (MUX2HDMX)                      0.13       0.31 r
+  u_npu_addr_gen/n3005 (net)                    1         0.00       0.31 r
+  u_npu_addr_gen/c0_s0_p_batch_idx_reg[1]/D (FFDQRHDMX)
+                                                          0.00       0.31 r
+  data arrival time                                                  0.31
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_npu_addr_gen/c0_s0_p_batch_idx_reg[1]/CK (FFDQRHDMX)
+                                                          0.00       0.00 r
+  library hold time                                      -0.05      -0.05
+  data required time                                                -0.05
+  --------------------------------------------------------------------------
+  data required time                                                -0.05
+  data arrival time                                                 -0.31
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.35
+
+
+  Startpoint: u_npu_controller/run_stride_h_reg[7]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_compute_sequencer/stride_h_q_reg[7]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  pe_62              reference_area_20000  smic13_tt
+  pe_61              reference_area_20000  smic13_tt
+  pe_60              reference_area_20000  smic13_tt
+  pe_59              reference_area_20000  smic13_tt
+  pe_58              reference_area_20000  smic13_tt
+  pe_57              reference_area_20000  smic13_tt
+  pe_56              reference_area_20000  smic13_tt
+  pe_55              reference_area_20000  smic13_tt
+  pe_54              reference_area_20000  smic13_tt
+  pe_53              reference_area_20000  smic13_tt
+  pe_52              reference_area_20000  smic13_tt
+  pe_51              reference_area_20000  smic13_tt
+  pe_50              reference_area_20000  smic13_tt
+  pe_49              reference_area_20000  smic13_tt
+  pe_48              reference_area_20000  smic13_tt
+  pe_47              reference_area_20000  smic13_tt
+  pe_46              reference_area_20000  smic13_tt
+  pe_45              reference_area_20000  smic13_tt
+  pe_44              reference_area_20000  smic13_tt
+  pe_43              reference_area_20000  smic13_tt
+  pe_42              reference_area_20000  smic13_tt
+  pe_41              reference_area_20000  smic13_tt
+  pe_40              reference_area_20000  smic13_tt
+  pe_39              reference_area_20000  smic13_tt
+  pe_38              reference_area_20000  smic13_tt
+  pe_37              reference_area_20000  smic13_tt
+  pe_36              reference_area_20000  smic13_tt
+  pe_35              reference_area_20000  smic13_tt
+  pe_34              reference_area_20000  smic13_tt
+  pe_33              reference_area_20000  smic13_tt
+  pe_32              reference_area_20000  smic13_tt
+  pe_31              reference_area_20000  smic13_tt
+  pe_30              reference_area_20000  smic13_tt
+  pe_29              reference_area_20000  smic13_tt
+  pe_28              reference_area_20000  smic13_tt
+  pe_27              reference_area_20000  smic13_tt
+  pe_26              reference_area_20000  smic13_tt
+  pe_25              reference_area_20000  smic13_tt
+  pe_24              reference_area_20000  smic13_tt
+  pe_23              reference_area_20000  smic13_tt
+  pe_22              reference_area_20000  smic13_tt
+  pe_21              reference_area_20000  smic13_tt
+  pe_20              reference_area_20000  smic13_tt
+  pe_19              reference_area_20000  smic13_tt
+  pe_18              reference_area_20000  smic13_tt
+  pe_17              reference_area_20000  smic13_tt
+  pe_16              reference_area_20000  smic13_tt
+  pe_15              reference_area_20000  smic13_tt
+  pe_14              reference_area_20000  smic13_tt
+  pe_13              reference_area_20000  smic13_tt
+  pe_12              reference_area_20000  smic13_tt
+  pe_11              reference_area_20000  smic13_tt
+  pe_10              reference_area_20000  smic13_tt
+  pe_9               reference_area_20000  smic13_tt
+  pe_8               reference_area_20000  smic13_tt
+  pe_7               reference_area_20000  smic13_tt
+  pe_6               reference_area_20000  smic13_tt
+  pe_5               reference_area_20000  smic13_tt
+  pe_4               reference_area_20000  smic13_tt
+  pe_3               reference_area_20000  smic13_tt
+  pe_2               reference_area_20000  smic13_tt
+  pe_1               reference_area_20000  smic13_tt
+  pe_0               reference_area_20000  smic13_tt
+  pe_63              reference_area_20000  smic13_tt
+  output_buffer      reference_area_20000  smic13_tt
+  requant_unit       reference_area_1000000
+                                           smic13_tt
+  pe_array           reference_area_1000000
+                                           smic13_tt
+  data_distributor   reference_area_20000  smic13_tt
+  compute_c1         reference_area_20000  smic13_tt
+  compute_sequencer  reference_area_100000 smic13_tt
+  bias_buffer        reference_area_20000  smic13_tt
+  weight_buffer      reference_area_20000  smic13_tt
+  input_buffer       reference_area_1000000
+                                           smic13_tt
+  npu_mem_engine     reference_area_100000 smic13_tt
+  npu_addr_gen       reference_area_1000000
+                                           smic13_tt
+  npu_controller     reference_area_100000 smic13_tt
+  npu_top            reference_area_2500000
+                                           smic13_tt
+  npu_regfile        reference_area_100000 smic13_tt
+
+  Point                                       Fanout      Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_npu_controller/run_stride_h_reg[7]/CK (FFDRHQHD3X)
+                                                          0.00 #     0.00 r
+  u_npu_controller/run_stride_h_reg[7]/Q (FFDRHQHD3X)     0.18       0.18 r
+  u_npu_controller/run_stride_h[7] (net)        5         0.00       0.18 r
+  u_npu_controller/run_stride_h[7] (npu_controller)       0.00       0.18 r
+  run_stride_h[7] (net)                                   0.00       0.18 r
+  u_compute_sequencer/stride_h[7] (compute_sequencer)     0.00       0.18 r
+  u_compute_sequencer/stride_h[7] (net)                   0.00       0.18 r
+  u_compute_sequencer/U1417/A (MUX2HDMX)                  0.00       0.18 r
+  u_compute_sequencer/U1417/Z (MUX2HDMX)                  0.13       0.31 r
+  u_compute_sequencer/n339 (net)                1         0.00       0.31 r
+  u_compute_sequencer/stride_h_q_reg[7]/D (FFDQRHDMX)     0.00       0.31 r
+  data arrival time                                                  0.31
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_compute_sequencer/stride_h_q_reg[7]/CK (FFDQRHDMX)
+                                                          0.00       0.00 r
+  library hold time                                      -0.05      -0.05
+  data required time                                                -0.05
+  --------------------------------------------------------------------------
+  data required time                                                -0.05
+  data arrival time                                                 -0.31
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.36
+
+
+  Startpoint: u_npu_controller/run_p_tile_w_reg[2]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_npu_controller/run_p_tile_w_reg[2]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  pe_62              reference_area_20000  smic13_tt
+  pe_61              reference_area_20000  smic13_tt
+  pe_60              reference_area_20000  smic13_tt
+  pe_59              reference_area_20000  smic13_tt
+  pe_58              reference_area_20000  smic13_tt
+  pe_57              reference_area_20000  smic13_tt
+  pe_56              reference_area_20000  smic13_tt
+  pe_55              reference_area_20000  smic13_tt
+  pe_54              reference_area_20000  smic13_tt
+  pe_53              reference_area_20000  smic13_tt
+  pe_52              reference_area_20000  smic13_tt
+  pe_51              reference_area_20000  smic13_tt
+  pe_50              reference_area_20000  smic13_tt
+  pe_49              reference_area_20000  smic13_tt
+  pe_48              reference_area_20000  smic13_tt
+  pe_47              reference_area_20000  smic13_tt
+  pe_46              reference_area_20000  smic13_tt
+  pe_45              reference_area_20000  smic13_tt
+  pe_44              reference_area_20000  smic13_tt
+  pe_43              reference_area_20000  smic13_tt
+  pe_42              reference_area_20000  smic13_tt
+  pe_41              reference_area_20000  smic13_tt
+  pe_40              reference_area_20000  smic13_tt
+  pe_39              reference_area_20000  smic13_tt
+  pe_38              reference_area_20000  smic13_tt
+  pe_37              reference_area_20000  smic13_tt
+  pe_36              reference_area_20000  smic13_tt
+  pe_35              reference_area_20000  smic13_tt
+  pe_34              reference_area_20000  smic13_tt
+  pe_33              reference_area_20000  smic13_tt
+  pe_32              reference_area_20000  smic13_tt
+  pe_31              reference_area_20000  smic13_tt
+  pe_30              reference_area_20000  smic13_tt
+  pe_29              reference_area_20000  smic13_tt
+  pe_28              reference_area_20000  smic13_tt
+  pe_27              reference_area_20000  smic13_tt
+  pe_26              reference_area_20000  smic13_tt
+  pe_25              reference_area_20000  smic13_tt
+  pe_24              reference_area_20000  smic13_tt
+  pe_23              reference_area_20000  smic13_tt
+  pe_22              reference_area_20000  smic13_tt
+  pe_21              reference_area_20000  smic13_tt
+  pe_20              reference_area_20000  smic13_tt
+  pe_19              reference_area_20000  smic13_tt
+  pe_18              reference_area_20000  smic13_tt
+  pe_17              reference_area_20000  smic13_tt
+  pe_16              reference_area_20000  smic13_tt
+  pe_15              reference_area_20000  smic13_tt
+  pe_14              reference_area_20000  smic13_tt
+  pe_13              reference_area_20000  smic13_tt
+  pe_12              reference_area_20000  smic13_tt
+  pe_11              reference_area_20000  smic13_tt
+  pe_10              reference_area_20000  smic13_tt
+  pe_9               reference_area_20000  smic13_tt
+  pe_8               reference_area_20000  smic13_tt
+  pe_7               reference_area_20000  smic13_tt
+  pe_6               reference_area_20000  smic13_tt
+  pe_5               reference_area_20000  smic13_tt
+  pe_4               reference_area_20000  smic13_tt
+  pe_3               reference_area_20000  smic13_tt
+  pe_2               reference_area_20000  smic13_tt
+  pe_1               reference_area_20000  smic13_tt
+  pe_0               reference_area_20000  smic13_tt
+  pe_63              reference_area_20000  smic13_tt
+  output_buffer      reference_area_20000  smic13_tt
+  requant_unit       reference_area_1000000
+                                           smic13_tt
+  pe_array           reference_area_1000000
+                                           smic13_tt
+  data_distributor   reference_area_20000  smic13_tt
+  compute_c1         reference_area_20000  smic13_tt
+  compute_sequencer  reference_area_100000 smic13_tt
+  bias_buffer        reference_area_20000  smic13_tt
+  weight_buffer      reference_area_20000  smic13_tt
+  input_buffer       reference_area_1000000
+                                           smic13_tt
+  npu_mem_engine     reference_area_100000 smic13_tt
+  npu_addr_gen       reference_area_1000000
+                                           smic13_tt
+  npu_controller     reference_area_100000 smic13_tt
+  npu_top            reference_area_2500000
+                                           smic13_tt
+  npu_regfile        reference_area_100000 smic13_tt
+
+  Point                                       Fanout      Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_npu_controller/run_p_tile_w_reg[2]/CK (FFDRHQHD3X)
+                                                          0.00 #     0.00 r
+  u_npu_controller/run_p_tile_w_reg[2]/Q (FFDRHQHD3X)     0.15       0.15 r
+  u_npu_controller/n47 (net)                    4         0.00       0.15 r
+  u_npu_controller/U2991/A (MUX2HDMX)                     0.00       0.15 r
+  u_npu_controller/U2991/Z (MUX2HDMX)                     0.14       0.29 r
+  u_npu_controller/n675 (net)                   1         0.00       0.29 r
+  u_npu_controller/run_p_tile_w_reg[2]/D (FFDRHQHD3X)     0.00       0.29 r
+  data arrival time                                                  0.29
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_npu_controller/run_p_tile_w_reg[2]/CK (FFDRHQHD3X)
+                                                          0.00       0.00 r
+  library hold time                                      -0.07      -0.07
+  data required time                                                -0.07
+  --------------------------------------------------------------------------
+  data required time                                                -0.07
+  data arrival time                                                 -0.29
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.36
+
+
+  Startpoint: u_compute_sequencer/p_batch_idx_q_reg[0]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_npu_addr_gen/c0_s0_p_batch_idx_reg[0]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  pe_62              reference_area_20000  smic13_tt
+  pe_61              reference_area_20000  smic13_tt
+  pe_60              reference_area_20000  smic13_tt
+  pe_59              reference_area_20000  smic13_tt
+  pe_58              reference_area_20000  smic13_tt
+  pe_57              reference_area_20000  smic13_tt
+  pe_56              reference_area_20000  smic13_tt
+  pe_55              reference_area_20000  smic13_tt
+  pe_54              reference_area_20000  smic13_tt
+  pe_53              reference_area_20000  smic13_tt
+  pe_52              reference_area_20000  smic13_tt
+  pe_51              reference_area_20000  smic13_tt
+  pe_50              reference_area_20000  smic13_tt
+  pe_49              reference_area_20000  smic13_tt
+  pe_48              reference_area_20000  smic13_tt
+  pe_47              reference_area_20000  smic13_tt
+  pe_46              reference_area_20000  smic13_tt
+  pe_45              reference_area_20000  smic13_tt
+  pe_44              reference_area_20000  smic13_tt
+  pe_43              reference_area_20000  smic13_tt
+  pe_42              reference_area_20000  smic13_tt
+  pe_41              reference_area_20000  smic13_tt
+  pe_40              reference_area_20000  smic13_tt
+  pe_39              reference_area_20000  smic13_tt
+  pe_38              reference_area_20000  smic13_tt
+  pe_37              reference_area_20000  smic13_tt
+  pe_36              reference_area_20000  smic13_tt
+  pe_35              reference_area_20000  smic13_tt
+  pe_34              reference_area_20000  smic13_tt
+  pe_33              reference_area_20000  smic13_tt
+  pe_32              reference_area_20000  smic13_tt
+  pe_31              reference_area_20000  smic13_tt
+  pe_30              reference_area_20000  smic13_tt
+  pe_29              reference_area_20000  smic13_tt
+  pe_28              reference_area_20000  smic13_tt
+  pe_27              reference_area_20000  smic13_tt
+  pe_26              reference_area_20000  smic13_tt
+  pe_25              reference_area_20000  smic13_tt
+  pe_24              reference_area_20000  smic13_tt
+  pe_23              reference_area_20000  smic13_tt
+  pe_22              reference_area_20000  smic13_tt
+  pe_21              reference_area_20000  smic13_tt
+  pe_20              reference_area_20000  smic13_tt
+  pe_19              reference_area_20000  smic13_tt
+  pe_18              reference_area_20000  smic13_tt
+  pe_17              reference_area_20000  smic13_tt
+  pe_16              reference_area_20000  smic13_tt
+  pe_15              reference_area_20000  smic13_tt
+  pe_14              reference_area_20000  smic13_tt
+  pe_13              reference_area_20000  smic13_tt
+  pe_12              reference_area_20000  smic13_tt
+  pe_11              reference_area_20000  smic13_tt
+  pe_10              reference_area_20000  smic13_tt
+  pe_9               reference_area_20000  smic13_tt
+  pe_8               reference_area_20000  smic13_tt
+  pe_7               reference_area_20000  smic13_tt
+  pe_6               reference_area_20000  smic13_tt
+  pe_5               reference_area_20000  smic13_tt
+  pe_4               reference_area_20000  smic13_tt
+  pe_3               reference_area_20000  smic13_tt
+  pe_2               reference_area_20000  smic13_tt
+  pe_1               reference_area_20000  smic13_tt
+  pe_0               reference_area_20000  smic13_tt
+  pe_63              reference_area_20000  smic13_tt
+  output_buffer      reference_area_20000  smic13_tt
+  requant_unit       reference_area_1000000
+                                           smic13_tt
+  pe_array           reference_area_1000000
+                                           smic13_tt
+  data_distributor   reference_area_20000  smic13_tt
+  compute_c1         reference_area_20000  smic13_tt
+  compute_sequencer  reference_area_100000 smic13_tt
+  bias_buffer        reference_area_20000  smic13_tt
+  weight_buffer      reference_area_20000  smic13_tt
+  input_buffer       reference_area_1000000
+                                           smic13_tt
+  npu_mem_engine     reference_area_100000 smic13_tt
+  npu_addr_gen       reference_area_1000000
+                                           smic13_tt
+  npu_controller     reference_area_100000 smic13_tt
+  npu_top            reference_area_2500000
+                                           smic13_tt
+  npu_regfile        reference_area_100000 smic13_tt
+
+  Point                                       Fanout      Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_compute_sequencer/p_batch_idx_q_reg[0]/CK (FFDRHQHD3X)
+                                                          0.00 #     0.00 r
+  u_compute_sequencer/p_batch_idx_q_reg[0]/Q (FFDRHQHD3X)
+                                                          0.18       0.18 r
+  u_compute_sequencer/req_p_batch_idx[0] (net)
+                                                6         0.00       0.18 r
+  u_compute_sequencer/req_p_batch_idx[0] (compute_sequencer)
+                                                          0.00       0.18 r
+  seq_req_p_batch_idx[0] (net)                            0.00       0.18 r
+  u_npu_addr_gen/req_p_batch_idx[0] (npu_addr_gen)        0.00       0.18 r
+  u_npu_addr_gen/req_p_batch_idx[0] (net)                 0.00       0.18 r
+  u_npu_addr_gen/U25234/B (MUX2HDMX)                      0.00       0.18 r
+  u_npu_addr_gen/U25234/Z (MUX2HDMX)                      0.13       0.31 r
+  u_npu_addr_gen/n3004 (net)                    1         0.00       0.31 r
+  u_npu_addr_gen/c0_s0_p_batch_idx_reg[0]/D (FFDQRHDMX)
+                                                          0.00       0.31 r
+  data arrival time                                                  0.31
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_npu_addr_gen/c0_s0_p_batch_idx_reg[0]/CK (FFDQRHDMX)
+                                                          0.00       0.00 r
+  library hold time                                      -0.05      -0.05
+  data required time                                                -0.05
+  --------------------------------------------------------------------------
+  data required time                                                -0.05
+  data arrival time                                                 -0.31
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.36
+
+
+  Startpoint: u_npu_controller/run_stride_h_reg[3]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_compute_sequencer/stride_h_q_reg[3]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  pe_62              reference_area_20000  smic13_tt
+  pe_61              reference_area_20000  smic13_tt
+  pe_60              reference_area_20000  smic13_tt
+  pe_59              reference_area_20000  smic13_tt
+  pe_58              reference_area_20000  smic13_tt
+  pe_57              reference_area_20000  smic13_tt
+  pe_56              reference_area_20000  smic13_tt
+  pe_55              reference_area_20000  smic13_tt
+  pe_54              reference_area_20000  smic13_tt
+  pe_53              reference_area_20000  smic13_tt
+  pe_52              reference_area_20000  smic13_tt
+  pe_51              reference_area_20000  smic13_tt
+  pe_50              reference_area_20000  smic13_tt
+  pe_49              reference_area_20000  smic13_tt
+  pe_48              reference_area_20000  smic13_tt
+  pe_47              reference_area_20000  smic13_tt
+  pe_46              reference_area_20000  smic13_tt
+  pe_45              reference_area_20000  smic13_tt
+  pe_44              reference_area_20000  smic13_tt
+  pe_43              reference_area_20000  smic13_tt
+  pe_42              reference_area_20000  smic13_tt
+  pe_41              reference_area_20000  smic13_tt
+  pe_40              reference_area_20000  smic13_tt
+  pe_39              reference_area_20000  smic13_tt
+  pe_38              reference_area_20000  smic13_tt
+  pe_37              reference_area_20000  smic13_tt
+  pe_36              reference_area_20000  smic13_tt
+  pe_35              reference_area_20000  smic13_tt
+  pe_34              reference_area_20000  smic13_tt
+  pe_33              reference_area_20000  smic13_tt
+  pe_32              reference_area_20000  smic13_tt
+  pe_31              reference_area_20000  smic13_tt
+  pe_30              reference_area_20000  smic13_tt
+  pe_29              reference_area_20000  smic13_tt
+  pe_28              reference_area_20000  smic13_tt
+  pe_27              reference_area_20000  smic13_tt
+  pe_26              reference_area_20000  smic13_tt
+  pe_25              reference_area_20000  smic13_tt
+  pe_24              reference_area_20000  smic13_tt
+  pe_23              reference_area_20000  smic13_tt
+  pe_22              reference_area_20000  smic13_tt
+  pe_21              reference_area_20000  smic13_tt
+  pe_20              reference_area_20000  smic13_tt
+  pe_19              reference_area_20000  smic13_tt
+  pe_18              reference_area_20000  smic13_tt
+  pe_17              reference_area_20000  smic13_tt
+  pe_16              reference_area_20000  smic13_tt
+  pe_15              reference_area_20000  smic13_tt
+  pe_14              reference_area_20000  smic13_tt
+  pe_13              reference_area_20000  smic13_tt
+  pe_12              reference_area_20000  smic13_tt
+  pe_11              reference_area_20000  smic13_tt
+  pe_10              reference_area_20000  smic13_tt
+  pe_9               reference_area_20000  smic13_tt
+  pe_8               reference_area_20000  smic13_tt
+  pe_7               reference_area_20000  smic13_tt
+  pe_6               reference_area_20000  smic13_tt
+  pe_5               reference_area_20000  smic13_tt
+  pe_4               reference_area_20000  smic13_tt
+  pe_3               reference_area_20000  smic13_tt
+  pe_2               reference_area_20000  smic13_tt
+  pe_1               reference_area_20000  smic13_tt
+  pe_0               reference_area_20000  smic13_tt
+  pe_63              reference_area_20000  smic13_tt
+  output_buffer      reference_area_20000  smic13_tt
+  requant_unit       reference_area_1000000
+                                           smic13_tt
+  pe_array           reference_area_1000000
+                                           smic13_tt
+  data_distributor   reference_area_20000  smic13_tt
+  compute_c1         reference_area_20000  smic13_tt
+  compute_sequencer  reference_area_100000 smic13_tt
+  bias_buffer        reference_area_20000  smic13_tt
+  weight_buffer      reference_area_20000  smic13_tt
+  input_buffer       reference_area_1000000
+                                           smic13_tt
+  npu_mem_engine     reference_area_100000 smic13_tt
+  npu_addr_gen       reference_area_1000000
+                                           smic13_tt
+  npu_controller     reference_area_100000 smic13_tt
+  npu_top            reference_area_2500000
+                                           smic13_tt
+  npu_regfile        reference_area_100000 smic13_tt
+
+  Point                                       Fanout      Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_npu_controller/run_stride_h_reg[3]/CK (FFDRHQHD3X)
+                                                          0.00 #     0.00 r
+  u_npu_controller/run_stride_h_reg[3]/Q (FFDRHQHD3X)     0.18       0.18 r
+  u_npu_controller/run_stride_h[3] (net)        5         0.00       0.18 r
+  u_npu_controller/run_stride_h[3] (npu_controller)       0.00       0.18 r
+  run_stride_h[3] (net)                                   0.00       0.18 r
+  u_compute_sequencer/stride_h[3] (compute_sequencer)     0.00       0.18 r
+  u_compute_sequencer/stride_h[3] (net)                   0.00       0.18 r
+  u_compute_sequencer/U1420/A (MUX2HDMX)                  0.00       0.18 r
+  u_compute_sequencer/U1420/Z (MUX2HDMX)                  0.13       0.31 r
+  u_compute_sequencer/n416 (net)                1         0.00       0.31 r
+  u_compute_sequencer/stride_h_q_reg[3]/D (FFDQRHDMX)     0.00       0.31 r
+  data arrival time                                                  0.31
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_compute_sequencer/stride_h_q_reg[3]/CK (FFDQRHDMX)
+                                                          0.00       0.00 r
+  library hold time                                      -0.05      -0.05
+  data required time                                                -0.05
+  --------------------------------------------------------------------------
+  data required time                                                -0.05
+  data arrival time                                                 -0.31
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.36
+
+
+  Startpoint: u_npu_controller/run_p_tile_w_reg[4]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_npu_controller/run_p_tile_w_reg[4]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  pe_62              reference_area_20000  smic13_tt
+  pe_61              reference_area_20000  smic13_tt
+  pe_60              reference_area_20000  smic13_tt
+  pe_59              reference_area_20000  smic13_tt
+  pe_58              reference_area_20000  smic13_tt
+  pe_57              reference_area_20000  smic13_tt
+  pe_56              reference_area_20000  smic13_tt
+  pe_55              reference_area_20000  smic13_tt
+  pe_54              reference_area_20000  smic13_tt
+  pe_53              reference_area_20000  smic13_tt
+  pe_52              reference_area_20000  smic13_tt
+  pe_51              reference_area_20000  smic13_tt
+  pe_50              reference_area_20000  smic13_tt
+  pe_49              reference_area_20000  smic13_tt
+  pe_48              reference_area_20000  smic13_tt
+  pe_47              reference_area_20000  smic13_tt
+  pe_46              reference_area_20000  smic13_tt
+  pe_45              reference_area_20000  smic13_tt
+  pe_44              reference_area_20000  smic13_tt
+  pe_43              reference_area_20000  smic13_tt
+  pe_42              reference_area_20000  smic13_tt
+  pe_41              reference_area_20000  smic13_tt
+  pe_40              reference_area_20000  smic13_tt
+  pe_39              reference_area_20000  smic13_tt
+  pe_38              reference_area_20000  smic13_tt
+  pe_37              reference_area_20000  smic13_tt
+  pe_36              reference_area_20000  smic13_tt
+  pe_35              reference_area_20000  smic13_tt
+  pe_34              reference_area_20000  smic13_tt
+  pe_33              reference_area_20000  smic13_tt
+  pe_32              reference_area_20000  smic13_tt
+  pe_31              reference_area_20000  smic13_tt
+  pe_30              reference_area_20000  smic13_tt
+  pe_29              reference_area_20000  smic13_tt
+  pe_28              reference_area_20000  smic13_tt
+  pe_27              reference_area_20000  smic13_tt
+  pe_26              reference_area_20000  smic13_tt
+  pe_25              reference_area_20000  smic13_tt
+  pe_24              reference_area_20000  smic13_tt
+  pe_23              reference_area_20000  smic13_tt
+  pe_22              reference_area_20000  smic13_tt
+  pe_21              reference_area_20000  smic13_tt
+  pe_20              reference_area_20000  smic13_tt
+  pe_19              reference_area_20000  smic13_tt
+  pe_18              reference_area_20000  smic13_tt
+  pe_17              reference_area_20000  smic13_tt
+  pe_16              reference_area_20000  smic13_tt
+  pe_15              reference_area_20000  smic13_tt
+  pe_14              reference_area_20000  smic13_tt
+  pe_13              reference_area_20000  smic13_tt
+  pe_12              reference_area_20000  smic13_tt
+  pe_11              reference_area_20000  smic13_tt
+  pe_10              reference_area_20000  smic13_tt
+  pe_9               reference_area_20000  smic13_tt
+  pe_8               reference_area_20000  smic13_tt
+  pe_7               reference_area_20000  smic13_tt
+  pe_6               reference_area_20000  smic13_tt
+  pe_5               reference_area_20000  smic13_tt
+  pe_4               reference_area_20000  smic13_tt
+  pe_3               reference_area_20000  smic13_tt
+  pe_2               reference_area_20000  smic13_tt
+  pe_1               reference_area_20000  smic13_tt
+  pe_0               reference_area_20000  smic13_tt
+  pe_63              reference_area_20000  smic13_tt
+  output_buffer      reference_area_20000  smic13_tt
+  requant_unit       reference_area_1000000
+                                           smic13_tt
+  pe_array           reference_area_1000000
+                                           smic13_tt
+  data_distributor   reference_area_20000  smic13_tt
+  compute_c1         reference_area_20000  smic13_tt
+  compute_sequencer  reference_area_100000 smic13_tt
+  bias_buffer        reference_area_20000  smic13_tt
+  weight_buffer      reference_area_20000  smic13_tt
+  input_buffer       reference_area_1000000
+                                           smic13_tt
+  npu_mem_engine     reference_area_100000 smic13_tt
+  npu_addr_gen       reference_area_1000000
+                                           smic13_tt
+  npu_controller     reference_area_100000 smic13_tt
+  npu_top            reference_area_2500000
+                                           smic13_tt
+  npu_regfile        reference_area_100000 smic13_tt
+
+  Point                                       Fanout      Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_npu_controller/run_p_tile_w_reg[4]/CK (FFDRHQHD3X)
+                                                          0.00 #     0.00 r
+  u_npu_controller/run_p_tile_w_reg[4]/Q (FFDRHQHD3X)     0.15       0.15 r
+  u_npu_controller/n45 (net)                    4         0.00       0.15 r
+  u_npu_controller/U2993/A (MUX2HDMX)                     0.00       0.16 r
+  u_npu_controller/U2993/Z (MUX2HDMX)                     0.14       0.29 r
+  u_npu_controller/n677 (net)                   1         0.00       0.29 r
+  u_npu_controller/run_p_tile_w_reg[4]/D (FFDRHQHD3X)     0.00       0.29 r
+  data arrival time                                                  0.29
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_npu_controller/run_p_tile_w_reg[4]/CK (FFDRHQHD3X)
+                                                          0.00       0.00 r
+  library hold time                                      -0.07      -0.07
+  data required time                                                -0.07
+  --------------------------------------------------------------------------
+  data required time                                                -0.07
+  data arrival time                                                 -0.29
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.36
+
+
+  Startpoint: u_npu_controller/run_p_tile_w_reg[7]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_npu_controller/run_p_tile_w_reg[7]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  pe_62              reference_area_20000  smic13_tt
+  pe_61              reference_area_20000  smic13_tt
+  pe_60              reference_area_20000  smic13_tt
+  pe_59              reference_area_20000  smic13_tt
+  pe_58              reference_area_20000  smic13_tt
+  pe_57              reference_area_20000  smic13_tt
+  pe_56              reference_area_20000  smic13_tt
+  pe_55              reference_area_20000  smic13_tt
+  pe_54              reference_area_20000  smic13_tt
+  pe_53              reference_area_20000  smic13_tt
+  pe_52              reference_area_20000  smic13_tt
+  pe_51              reference_area_20000  smic13_tt
+  pe_50              reference_area_20000  smic13_tt
+  pe_49              reference_area_20000  smic13_tt
+  pe_48              reference_area_20000  smic13_tt
+  pe_47              reference_area_20000  smic13_tt
+  pe_46              reference_area_20000  smic13_tt
+  pe_45              reference_area_20000  smic13_tt
+  pe_44              reference_area_20000  smic13_tt
+  pe_43              reference_area_20000  smic13_tt
+  pe_42              reference_area_20000  smic13_tt
+  pe_41              reference_area_20000  smic13_tt
+  pe_40              reference_area_20000  smic13_tt
+  pe_39              reference_area_20000  smic13_tt
+  pe_38              reference_area_20000  smic13_tt
+  pe_37              reference_area_20000  smic13_tt
+  pe_36              reference_area_20000  smic13_tt
+  pe_35              reference_area_20000  smic13_tt
+  pe_34              reference_area_20000  smic13_tt
+  pe_33              reference_area_20000  smic13_tt
+  pe_32              reference_area_20000  smic13_tt
+  pe_31              reference_area_20000  smic13_tt
+  pe_30              reference_area_20000  smic13_tt
+  pe_29              reference_area_20000  smic13_tt
+  pe_28              reference_area_20000  smic13_tt
+  pe_27              reference_area_20000  smic13_tt
+  pe_26              reference_area_20000  smic13_tt
+  pe_25              reference_area_20000  smic13_tt
+  pe_24              reference_area_20000  smic13_tt
+  pe_23              reference_area_20000  smic13_tt
+  pe_22              reference_area_20000  smic13_tt
+  pe_21              reference_area_20000  smic13_tt
+  pe_20              reference_area_20000  smic13_tt
+  pe_19              reference_area_20000  smic13_tt
+  pe_18              reference_area_20000  smic13_tt
+  pe_17              reference_area_20000  smic13_tt
+  pe_16              reference_area_20000  smic13_tt
+  pe_15              reference_area_20000  smic13_tt
+  pe_14              reference_area_20000  smic13_tt
+  pe_13              reference_area_20000  smic13_tt
+  pe_12              reference_area_20000  smic13_tt
+  pe_11              reference_area_20000  smic13_tt
+  pe_10              reference_area_20000  smic13_tt
+  pe_9               reference_area_20000  smic13_tt
+  pe_8               reference_area_20000  smic13_tt
+  pe_7               reference_area_20000  smic13_tt
+  pe_6               reference_area_20000  smic13_tt
+  pe_5               reference_area_20000  smic13_tt
+  pe_4               reference_area_20000  smic13_tt
+  pe_3               reference_area_20000  smic13_tt
+  pe_2               reference_area_20000  smic13_tt
+  pe_1               reference_area_20000  smic13_tt
+  pe_0               reference_area_20000  smic13_tt
+  pe_63              reference_area_20000  smic13_tt
+  output_buffer      reference_area_20000  smic13_tt
+  requant_unit       reference_area_1000000
+                                           smic13_tt
+  pe_array           reference_area_1000000
+                                           smic13_tt
+  data_distributor   reference_area_20000  smic13_tt
+  compute_c1         reference_area_20000  smic13_tt
+  compute_sequencer  reference_area_100000 smic13_tt
+  bias_buffer        reference_area_20000  smic13_tt
+  weight_buffer      reference_area_20000  smic13_tt
+  input_buffer       reference_area_1000000
+                                           smic13_tt
+  npu_mem_engine     reference_area_100000 smic13_tt
+  npu_addr_gen       reference_area_1000000
+                                           smic13_tt
+  npu_controller     reference_area_100000 smic13_tt
+  npu_top            reference_area_2500000
+                                           smic13_tt
+  npu_regfile        reference_area_100000 smic13_tt
+
+  Point                                       Fanout      Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_npu_controller/run_p_tile_w_reg[7]/CK (FFDRHQHD3X)
+                                                          0.00 #     0.00 r
+  u_npu_controller/run_p_tile_w_reg[7]/Q (FFDRHQHD3X)     0.16       0.16 r
+  u_npu_controller/n42 (net)                    4         0.00       0.16 r
+  u_npu_controller/U2996/A (MUX2HDMX)                     0.00       0.16 r
+  u_npu_controller/U2996/Z (MUX2HDMX)                     0.14       0.29 r
+  u_npu_controller/n680 (net)                   1         0.00       0.29 r
+  u_npu_controller/run_p_tile_w_reg[7]/D (FFDRHQHD3X)     0.00       0.29 r
+  data arrival time                                                  0.29
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_npu_controller/run_p_tile_w_reg[7]/CK (FFDRHQHD3X)
+                                                          0.00       0.00 r
+  library hold time                                      -0.07      -0.07
+  data required time                                                -0.07
+  --------------------------------------------------------------------------
+  data required time                                                -0.07
+  data arrival time                                                 -0.29
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.36
+
+
+  Startpoint: u_npu_controller/current_p_tile_ow_reg[13]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_npu_controller/obuf_ow_q_reg[0][13]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  pe_62              reference_area_20000  smic13_tt
+  pe_61              reference_area_20000  smic13_tt
+  pe_60              reference_area_20000  smic13_tt
+  pe_59              reference_area_20000  smic13_tt
+  pe_58              reference_area_20000  smic13_tt
+  pe_57              reference_area_20000  smic13_tt
+  pe_56              reference_area_20000  smic13_tt
+  pe_55              reference_area_20000  smic13_tt
+  pe_54              reference_area_20000  smic13_tt
+  pe_53              reference_area_20000  smic13_tt
+  pe_52              reference_area_20000  smic13_tt
+  pe_51              reference_area_20000  smic13_tt
+  pe_50              reference_area_20000  smic13_tt
+  pe_49              reference_area_20000  smic13_tt
+  pe_48              reference_area_20000  smic13_tt
+  pe_47              reference_area_20000  smic13_tt
+  pe_46              reference_area_20000  smic13_tt
+  pe_45              reference_area_20000  smic13_tt
+  pe_44              reference_area_20000  smic13_tt
+  pe_43              reference_area_20000  smic13_tt
+  pe_42              reference_area_20000  smic13_tt
+  pe_41              reference_area_20000  smic13_tt
+  pe_40              reference_area_20000  smic13_tt
+  pe_39              reference_area_20000  smic13_tt
+  pe_38              reference_area_20000  smic13_tt
+  pe_37              reference_area_20000  smic13_tt
+  pe_36              reference_area_20000  smic13_tt
+  pe_35              reference_area_20000  smic13_tt
+  pe_34              reference_area_20000  smic13_tt
+  pe_33              reference_area_20000  smic13_tt
+  pe_32              reference_area_20000  smic13_tt
+  pe_31              reference_area_20000  smic13_tt
+  pe_30              reference_area_20000  smic13_tt
+  pe_29              reference_area_20000  smic13_tt
+  pe_28              reference_area_20000  smic13_tt
+  pe_27              reference_area_20000  smic13_tt
+  pe_26              reference_area_20000  smic13_tt
+  pe_25              reference_area_20000  smic13_tt
+  pe_24              reference_area_20000  smic13_tt
+  pe_23              reference_area_20000  smic13_tt
+  pe_22              reference_area_20000  smic13_tt
+  pe_21              reference_area_20000  smic13_tt
+  pe_20              reference_area_20000  smic13_tt
+  pe_19              reference_area_20000  smic13_tt
+  pe_18              reference_area_20000  smic13_tt
+  pe_17              reference_area_20000  smic13_tt
+  pe_16              reference_area_20000  smic13_tt
+  pe_15              reference_area_20000  smic13_tt
+  pe_14              reference_area_20000  smic13_tt
+  pe_13              reference_area_20000  smic13_tt
+  pe_12              reference_area_20000  smic13_tt
+  pe_11              reference_area_20000  smic13_tt
+  pe_10              reference_area_20000  smic13_tt
+  pe_9               reference_area_20000  smic13_tt
+  pe_8               reference_area_20000  smic13_tt
+  pe_7               reference_area_20000  smic13_tt
+  pe_6               reference_area_20000  smic13_tt
+  pe_5               reference_area_20000  smic13_tt
+  pe_4               reference_area_20000  smic13_tt
+  pe_3               reference_area_20000  smic13_tt
+  pe_2               reference_area_20000  smic13_tt
+  pe_1               reference_area_20000  smic13_tt
+  pe_0               reference_area_20000  smic13_tt
+  pe_63              reference_area_20000  smic13_tt
+  output_buffer      reference_area_20000  smic13_tt
+  requant_unit       reference_area_1000000
+                                           smic13_tt
+  pe_array           reference_area_1000000
+                                           smic13_tt
+  data_distributor   reference_area_20000  smic13_tt
+  compute_c1         reference_area_20000  smic13_tt
+  compute_sequencer  reference_area_100000 smic13_tt
+  bias_buffer        reference_area_20000  smic13_tt
+  weight_buffer      reference_area_20000  smic13_tt
+  input_buffer       reference_area_1000000
+                                           smic13_tt
+  npu_mem_engine     reference_area_100000 smic13_tt
+  npu_addr_gen       reference_area_1000000
+                                           smic13_tt
+  npu_controller     reference_area_100000 smic13_tt
+  npu_top            reference_area_2500000
+                                           smic13_tt
+  npu_regfile        reference_area_100000 smic13_tt
+
+  Point                                       Fanout      Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_npu_controller/current_p_tile_ow_reg[13]/CK (FFDRHQHD3X)
+                                                          0.00 #     0.00 r
+  u_npu_controller/current_p_tile_ow_reg[13]/Q (FFDRHQHD3X)
+                                                          0.19       0.19 r
+  u_npu_controller/current_p_tile_ow[13] (net)
+                                                7         0.00       0.19 r
+  u_npu_controller/U3085/A (MUX2HDMX)                     0.00       0.19 r
+  u_npu_controller/U3085/Z (MUX2HDMX)                     0.13       0.32 r
+  u_npu_controller/n1066 (net)                  1         0.00       0.32 r
+  u_npu_controller/obuf_ow_q_reg[0][13]/D (FFDQRHDMX)     0.00       0.32 r
+  data arrival time                                                  0.32
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_npu_controller/obuf_ow_q_reg[0][13]/CK (FFDQRHDMX)
+                                                          0.00       0.00 r
+  library hold time                                      -0.05      -0.05
+  data required time                                                -0.05
+  --------------------------------------------------------------------------
+  data required time                                                -0.05
+  data arrival time                                                 -0.32
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.36
+
+
+  Startpoint: u_npu_controller/current_p_tile_ow_reg[13]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_npu_controller/obuf_ow_q_reg[1][13]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  pe_62              reference_area_20000  smic13_tt
+  pe_61              reference_area_20000  smic13_tt
+  pe_60              reference_area_20000  smic13_tt
+  pe_59              reference_area_20000  smic13_tt
+  pe_58              reference_area_20000  smic13_tt
+  pe_57              reference_area_20000  smic13_tt
+  pe_56              reference_area_20000  smic13_tt
+  pe_55              reference_area_20000  smic13_tt
+  pe_54              reference_area_20000  smic13_tt
+  pe_53              reference_area_20000  smic13_tt
+  pe_52              reference_area_20000  smic13_tt
+  pe_51              reference_area_20000  smic13_tt
+  pe_50              reference_area_20000  smic13_tt
+  pe_49              reference_area_20000  smic13_tt
+  pe_48              reference_area_20000  smic13_tt
+  pe_47              reference_area_20000  smic13_tt
+  pe_46              reference_area_20000  smic13_tt
+  pe_45              reference_area_20000  smic13_tt
+  pe_44              reference_area_20000  smic13_tt
+  pe_43              reference_area_20000  smic13_tt
+  pe_42              reference_area_20000  smic13_tt
+  pe_41              reference_area_20000  smic13_tt
+  pe_40              reference_area_20000  smic13_tt
+  pe_39              reference_area_20000  smic13_tt
+  pe_38              reference_area_20000  smic13_tt
+  pe_37              reference_area_20000  smic13_tt
+  pe_36              reference_area_20000  smic13_tt
+  pe_35              reference_area_20000  smic13_tt
+  pe_34              reference_area_20000  smic13_tt
+  pe_33              reference_area_20000  smic13_tt
+  pe_32              reference_area_20000  smic13_tt
+  pe_31              reference_area_20000  smic13_tt
+  pe_30              reference_area_20000  smic13_tt
+  pe_29              reference_area_20000  smic13_tt
+  pe_28              reference_area_20000  smic13_tt
+  pe_27              reference_area_20000  smic13_tt
+  pe_26              reference_area_20000  smic13_tt
+  pe_25              reference_area_20000  smic13_tt
+  pe_24              reference_area_20000  smic13_tt
+  pe_23              reference_area_20000  smic13_tt
+  pe_22              reference_area_20000  smic13_tt
+  pe_21              reference_area_20000  smic13_tt
+  pe_20              reference_area_20000  smic13_tt
+  pe_19              reference_area_20000  smic13_tt
+  pe_18              reference_area_20000  smic13_tt
+  pe_17              reference_area_20000  smic13_tt
+  pe_16              reference_area_20000  smic13_tt
+  pe_15              reference_area_20000  smic13_tt
+  pe_14              reference_area_20000  smic13_tt
+  pe_13              reference_area_20000  smic13_tt
+  pe_12              reference_area_20000  smic13_tt
+  pe_11              reference_area_20000  smic13_tt
+  pe_10              reference_area_20000  smic13_tt
+  pe_9               reference_area_20000  smic13_tt
+  pe_8               reference_area_20000  smic13_tt
+  pe_7               reference_area_20000  smic13_tt
+  pe_6               reference_area_20000  smic13_tt
+  pe_5               reference_area_20000  smic13_tt
+  pe_4               reference_area_20000  smic13_tt
+  pe_3               reference_area_20000  smic13_tt
+  pe_2               reference_area_20000  smic13_tt
+  pe_1               reference_area_20000  smic13_tt
+  pe_0               reference_area_20000  smic13_tt
+  pe_63              reference_area_20000  smic13_tt
+  output_buffer      reference_area_20000  smic13_tt
+  requant_unit       reference_area_1000000
+                                           smic13_tt
+  pe_array           reference_area_1000000
+                                           smic13_tt
+  data_distributor   reference_area_20000  smic13_tt
+  compute_c1         reference_area_20000  smic13_tt
+  compute_sequencer  reference_area_100000 smic13_tt
+  bias_buffer        reference_area_20000  smic13_tt
+  weight_buffer      reference_area_20000  smic13_tt
+  input_buffer       reference_area_1000000
+                                           smic13_tt
+  npu_mem_engine     reference_area_100000 smic13_tt
+  npu_addr_gen       reference_area_1000000
+                                           smic13_tt
+  npu_controller     reference_area_100000 smic13_tt
+  npu_top            reference_area_2500000
+                                           smic13_tt
+  npu_regfile        reference_area_100000 smic13_tt
+
+  Point                                       Fanout      Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_npu_controller/current_p_tile_ow_reg[13]/CK (FFDRHQHD3X)
+                                                          0.00 #     0.00 r
+  u_npu_controller/current_p_tile_ow_reg[13]/Q (FFDRHQHD3X)
+                                                          0.19       0.19 r
+  u_npu_controller/current_p_tile_ow[13] (net)
+                                                7         0.00       0.19 r
+  u_npu_controller/U3084/A (MUX2HDMX)                     0.00       0.19 r
+  u_npu_controller/U3084/Z (MUX2HDMX)                     0.13       0.32 r
+  u_npu_controller/n1050 (net)                  1         0.00       0.32 r
+  u_npu_controller/obuf_ow_q_reg[1][13]/D (FFDQRHDMX)     0.00       0.32 r
+  data arrival time                                                  0.32
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_npu_controller/obuf_ow_q_reg[1][13]/CK (FFDQRHDMX)
+                                                          0.00       0.00 r
+  library hold time                                      -0.05      -0.05
+  data required time                                                -0.05
+  --------------------------------------------------------------------------
+  data required time                                                -0.05
+  data arrival time                                                 -0.32
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.36
+
+
+  Startpoint: u_npu_controller/run_p_tile_w_reg[3]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_npu_controller/run_p_tile_w_reg[3]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  pe_62              reference_area_20000  smic13_tt
+  pe_61              reference_area_20000  smic13_tt
+  pe_60              reference_area_20000  smic13_tt
+  pe_59              reference_area_20000  smic13_tt
+  pe_58              reference_area_20000  smic13_tt
+  pe_57              reference_area_20000  smic13_tt
+  pe_56              reference_area_20000  smic13_tt
+  pe_55              reference_area_20000  smic13_tt
+  pe_54              reference_area_20000  smic13_tt
+  pe_53              reference_area_20000  smic13_tt
+  pe_52              reference_area_20000  smic13_tt
+  pe_51              reference_area_20000  smic13_tt
+  pe_50              reference_area_20000  smic13_tt
+  pe_49              reference_area_20000  smic13_tt
+  pe_48              reference_area_20000  smic13_tt
+  pe_47              reference_area_20000  smic13_tt
+  pe_46              reference_area_20000  smic13_tt
+  pe_45              reference_area_20000  smic13_tt
+  pe_44              reference_area_20000  smic13_tt
+  pe_43              reference_area_20000  smic13_tt
+  pe_42              reference_area_20000  smic13_tt
+  pe_41              reference_area_20000  smic13_tt
+  pe_40              reference_area_20000  smic13_tt
+  pe_39              reference_area_20000  smic13_tt
+  pe_38              reference_area_20000  smic13_tt
+  pe_37              reference_area_20000  smic13_tt
+  pe_36              reference_area_20000  smic13_tt
+  pe_35              reference_area_20000  smic13_tt
+  pe_34              reference_area_20000  smic13_tt
+  pe_33              reference_area_20000  smic13_tt
+  pe_32              reference_area_20000  smic13_tt
+  pe_31              reference_area_20000  smic13_tt
+  pe_30              reference_area_20000  smic13_tt
+  pe_29              reference_area_20000  smic13_tt
+  pe_28              reference_area_20000  smic13_tt
+  pe_27              reference_area_20000  smic13_tt
+  pe_26              reference_area_20000  smic13_tt
+  pe_25              reference_area_20000  smic13_tt
+  pe_24              reference_area_20000  smic13_tt
+  pe_23              reference_area_20000  smic13_tt
+  pe_22              reference_area_20000  smic13_tt
+  pe_21              reference_area_20000  smic13_tt
+  pe_20              reference_area_20000  smic13_tt
+  pe_19              reference_area_20000  smic13_tt
+  pe_18              reference_area_20000  smic13_tt
+  pe_17              reference_area_20000  smic13_tt
+  pe_16              reference_area_20000  smic13_tt
+  pe_15              reference_area_20000  smic13_tt
+  pe_14              reference_area_20000  smic13_tt
+  pe_13              reference_area_20000  smic13_tt
+  pe_12              reference_area_20000  smic13_tt
+  pe_11              reference_area_20000  smic13_tt
+  pe_10              reference_area_20000  smic13_tt
+  pe_9               reference_area_20000  smic13_tt
+  pe_8               reference_area_20000  smic13_tt
+  pe_7               reference_area_20000  smic13_tt
+  pe_6               reference_area_20000  smic13_tt
+  pe_5               reference_area_20000  smic13_tt
+  pe_4               reference_area_20000  smic13_tt
+  pe_3               reference_area_20000  smic13_tt
+  pe_2               reference_area_20000  smic13_tt
+  pe_1               reference_area_20000  smic13_tt
+  pe_0               reference_area_20000  smic13_tt
+  pe_63              reference_area_20000  smic13_tt
+  output_buffer      reference_area_20000  smic13_tt
+  requant_unit       reference_area_1000000
+                                           smic13_tt
+  pe_array           reference_area_1000000
+                                           smic13_tt
+  data_distributor   reference_area_20000  smic13_tt
+  compute_c1         reference_area_20000  smic13_tt
+  compute_sequencer  reference_area_100000 smic13_tt
+  bias_buffer        reference_area_20000  smic13_tt
+  weight_buffer      reference_area_20000  smic13_tt
+  input_buffer       reference_area_1000000
+                                           smic13_tt
+  npu_mem_engine     reference_area_100000 smic13_tt
+  npu_addr_gen       reference_area_1000000
+                                           smic13_tt
+  npu_controller     reference_area_100000 smic13_tt
+  npu_top            reference_area_2500000
+                                           smic13_tt
+  npu_regfile        reference_area_100000 smic13_tt
+
+  Point                                       Fanout      Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_npu_controller/run_p_tile_w_reg[3]/CK (FFDRHQHD3X)
+                                                          0.00 #     0.00 r
+  u_npu_controller/run_p_tile_w_reg[3]/Q (FFDRHQHD3X)     0.16       0.16 r
+  u_npu_controller/n46 (net)                    4         0.00       0.16 r
+  u_npu_controller/U2994/A (MUX2HDMX)                     0.00       0.16 r
+  u_npu_controller/U2994/Z (MUX2HDMX)                     0.14       0.30 r
+  u_npu_controller/n676 (net)                   1         0.00       0.30 r
+  u_npu_controller/run_p_tile_w_reg[3]/D (FFDRHQHD3X)     0.00       0.30 r
+  data arrival time                                                  0.30
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_npu_controller/run_p_tile_w_reg[3]/CK (FFDRHQHD3X)
+                                                          0.00       0.00 r
+  library hold time                                      -0.07      -0.07
+  data required time                                                -0.07
+  --------------------------------------------------------------------------
+  data required time                                                -0.07
+  data arrival time                                                 -0.30
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.36
+
+
+  Startpoint: u_npu_controller/run_stride_h_reg[2]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_compute_sequencer/stride_h_q_reg[2]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  pe_62              reference_area_20000  smic13_tt
+  pe_61              reference_area_20000  smic13_tt
+  pe_60              reference_area_20000  smic13_tt
+  pe_59              reference_area_20000  smic13_tt
+  pe_58              reference_area_20000  smic13_tt
+  pe_57              reference_area_20000  smic13_tt
+  pe_56              reference_area_20000  smic13_tt
+  pe_55              reference_area_20000  smic13_tt
+  pe_54              reference_area_20000  smic13_tt
+  pe_53              reference_area_20000  smic13_tt
+  pe_52              reference_area_20000  smic13_tt
+  pe_51              reference_area_20000  smic13_tt
+  pe_50              reference_area_20000  smic13_tt
+  pe_49              reference_area_20000  smic13_tt
+  pe_48              reference_area_20000  smic13_tt
+  pe_47              reference_area_20000  smic13_tt
+  pe_46              reference_area_20000  smic13_tt
+  pe_45              reference_area_20000  smic13_tt
+  pe_44              reference_area_20000  smic13_tt
+  pe_43              reference_area_20000  smic13_tt
+  pe_42              reference_area_20000  smic13_tt
+  pe_41              reference_area_20000  smic13_tt
+  pe_40              reference_area_20000  smic13_tt
+  pe_39              reference_area_20000  smic13_tt
+  pe_38              reference_area_20000  smic13_tt
+  pe_37              reference_area_20000  smic13_tt
+  pe_36              reference_area_20000  smic13_tt
+  pe_35              reference_area_20000  smic13_tt
+  pe_34              reference_area_20000  smic13_tt
+  pe_33              reference_area_20000  smic13_tt
+  pe_32              reference_area_20000  smic13_tt
+  pe_31              reference_area_20000  smic13_tt
+  pe_30              reference_area_20000  smic13_tt
+  pe_29              reference_area_20000  smic13_tt
+  pe_28              reference_area_20000  smic13_tt
+  pe_27              reference_area_20000  smic13_tt
+  pe_26              reference_area_20000  smic13_tt
+  pe_25              reference_area_20000  smic13_tt
+  pe_24              reference_area_20000  smic13_tt
+  pe_23              reference_area_20000  smic13_tt
+  pe_22              reference_area_20000  smic13_tt
+  pe_21              reference_area_20000  smic13_tt
+  pe_20              reference_area_20000  smic13_tt
+  pe_19              reference_area_20000  smic13_tt
+  pe_18              reference_area_20000  smic13_tt
+  pe_17              reference_area_20000  smic13_tt
+  pe_16              reference_area_20000  smic13_tt
+  pe_15              reference_area_20000  smic13_tt
+  pe_14              reference_area_20000  smic13_tt
+  pe_13              reference_area_20000  smic13_tt
+  pe_12              reference_area_20000  smic13_tt
+  pe_11              reference_area_20000  smic13_tt
+  pe_10              reference_area_20000  smic13_tt
+  pe_9               reference_area_20000  smic13_tt
+  pe_8               reference_area_20000  smic13_tt
+  pe_7               reference_area_20000  smic13_tt
+  pe_6               reference_area_20000  smic13_tt
+  pe_5               reference_area_20000  smic13_tt
+  pe_4               reference_area_20000  smic13_tt
+  pe_3               reference_area_20000  smic13_tt
+  pe_2               reference_area_20000  smic13_tt
+  pe_1               reference_area_20000  smic13_tt
+  pe_0               reference_area_20000  smic13_tt
+  pe_63              reference_area_20000  smic13_tt
+  output_buffer      reference_area_20000  smic13_tt
+  requant_unit       reference_area_1000000
+                                           smic13_tt
+  pe_array           reference_area_1000000
+                                           smic13_tt
+  data_distributor   reference_area_20000  smic13_tt
+  compute_c1         reference_area_20000  smic13_tt
+  compute_sequencer  reference_area_100000 smic13_tt
+  bias_buffer        reference_area_20000  smic13_tt
+  weight_buffer      reference_area_20000  smic13_tt
+  input_buffer       reference_area_1000000
+                                           smic13_tt
+  npu_mem_engine     reference_area_100000 smic13_tt
+  npu_addr_gen       reference_area_1000000
+                                           smic13_tt
+  npu_controller     reference_area_100000 smic13_tt
+  npu_top            reference_area_2500000
+                                           smic13_tt
+  npu_regfile        reference_area_100000 smic13_tt
+
+  Point                                       Fanout      Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_npu_controller/run_stride_h_reg[2]/CK (FFDRHQHD3X)
+                                                          0.00 #     0.00 r
+  u_npu_controller/run_stride_h_reg[2]/Q (FFDRHQHD3X)     0.19       0.19 r
+  u_npu_controller/run_stride_h[2] (net)        6         0.00       0.19 r
+  u_npu_controller/run_stride_h[2] (npu_controller)       0.00       0.19 r
+  run_stride_h[2] (net)                                   0.00       0.19 r
+  u_compute_sequencer/stride_h[2] (compute_sequencer)     0.00       0.19 r
+  u_compute_sequencer/stride_h[2] (net)                   0.00       0.19 r
+  u_compute_sequencer/U1416/A (MUX2HDMX)                  0.00       0.19 r
+  u_compute_sequencer/U1416/Z (MUX2HDMX)                  0.13       0.32 r
+  u_compute_sequencer/n415 (net)                1         0.00       0.32 r
+  u_compute_sequencer/stride_h_q_reg[2]/D (FFDQRHDMX)     0.00       0.32 r
+  data arrival time                                                  0.32
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_compute_sequencer/stride_h_q_reg[2]/CK (FFDQRHDMX)
+                                                          0.00       0.00 r
+  library hold time                                      -0.05      -0.05
+  data required time                                                -0.05
+  --------------------------------------------------------------------------
+  data required time                                                -0.05
+  data arrival time                                                 -0.32
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.37
+
+
+  Startpoint: u_npu_controller/current_p_tile_ow_reg[12]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_npu_controller/obuf_ow_q_reg[0][12]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  pe_62              reference_area_20000  smic13_tt
+  pe_61              reference_area_20000  smic13_tt
+  pe_60              reference_area_20000  smic13_tt
+  pe_59              reference_area_20000  smic13_tt
+  pe_58              reference_area_20000  smic13_tt
+  pe_57              reference_area_20000  smic13_tt
+  pe_56              reference_area_20000  smic13_tt
+  pe_55              reference_area_20000  smic13_tt
+  pe_54              reference_area_20000  smic13_tt
+  pe_53              reference_area_20000  smic13_tt
+  pe_52              reference_area_20000  smic13_tt
+  pe_51              reference_area_20000  smic13_tt
+  pe_50              reference_area_20000  smic13_tt
+  pe_49              reference_area_20000  smic13_tt
+  pe_48              reference_area_20000  smic13_tt
+  pe_47              reference_area_20000  smic13_tt
+  pe_46              reference_area_20000  smic13_tt
+  pe_45              reference_area_20000  smic13_tt
+  pe_44              reference_area_20000  smic13_tt
+  pe_43              reference_area_20000  smic13_tt
+  pe_42              reference_area_20000  smic13_tt
+  pe_41              reference_area_20000  smic13_tt
+  pe_40              reference_area_20000  smic13_tt
+  pe_39              reference_area_20000  smic13_tt
+  pe_38              reference_area_20000  smic13_tt
+  pe_37              reference_area_20000  smic13_tt
+  pe_36              reference_area_20000  smic13_tt
+  pe_35              reference_area_20000  smic13_tt
+  pe_34              reference_area_20000  smic13_tt
+  pe_33              reference_area_20000  smic13_tt
+  pe_32              reference_area_20000  smic13_tt
+  pe_31              reference_area_20000  smic13_tt
+  pe_30              reference_area_20000  smic13_tt
+  pe_29              reference_area_20000  smic13_tt
+  pe_28              reference_area_20000  smic13_tt
+  pe_27              reference_area_20000  smic13_tt
+  pe_26              reference_area_20000  smic13_tt
+  pe_25              reference_area_20000  smic13_tt
+  pe_24              reference_area_20000  smic13_tt
+  pe_23              reference_area_20000  smic13_tt
+  pe_22              reference_area_20000  smic13_tt
+  pe_21              reference_area_20000  smic13_tt
+  pe_20              reference_area_20000  smic13_tt
+  pe_19              reference_area_20000  smic13_tt
+  pe_18              reference_area_20000  smic13_tt
+  pe_17              reference_area_20000  smic13_tt
+  pe_16              reference_area_20000  smic13_tt
+  pe_15              reference_area_20000  smic13_tt
+  pe_14              reference_area_20000  smic13_tt
+  pe_13              reference_area_20000  smic13_tt
+  pe_12              reference_area_20000  smic13_tt
+  pe_11              reference_area_20000  smic13_tt
+  pe_10              reference_area_20000  smic13_tt
+  pe_9               reference_area_20000  smic13_tt
+  pe_8               reference_area_20000  smic13_tt
+  pe_7               reference_area_20000  smic13_tt
+  pe_6               reference_area_20000  smic13_tt
+  pe_5               reference_area_20000  smic13_tt
+  pe_4               reference_area_20000  smic13_tt
+  pe_3               reference_area_20000  smic13_tt
+  pe_2               reference_area_20000  smic13_tt
+  pe_1               reference_area_20000  smic13_tt
+  pe_0               reference_area_20000  smic13_tt
+  pe_63              reference_area_20000  smic13_tt
+  output_buffer      reference_area_20000  smic13_tt
+  requant_unit       reference_area_1000000
+                                           smic13_tt
+  pe_array           reference_area_1000000
+                                           smic13_tt
+  data_distributor   reference_area_20000  smic13_tt
+  compute_c1         reference_area_20000  smic13_tt
+  compute_sequencer  reference_area_100000 smic13_tt
+  bias_buffer        reference_area_20000  smic13_tt
+  weight_buffer      reference_area_20000  smic13_tt
+  input_buffer       reference_area_1000000
+                                           smic13_tt
+  npu_mem_engine     reference_area_100000 smic13_tt
+  npu_addr_gen       reference_area_1000000
+                                           smic13_tt
+  npu_controller     reference_area_100000 smic13_tt
+  npu_top            reference_area_2500000
+                                           smic13_tt
+  npu_regfile        reference_area_100000 smic13_tt
+
+  Point                                       Fanout      Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_npu_controller/current_p_tile_ow_reg[12]/CK (FFDRHQHD3X)
+                                                          0.00 #     0.00 r
+  u_npu_controller/current_p_tile_ow_reg[12]/Q (FFDRHQHD3X)
+                                                          0.19       0.19 r
+  u_npu_controller/current_p_tile_ow[12] (net)
+                                                8         0.00       0.19 r
+  u_npu_controller/U3083/A (MUX2HDMX)                     0.00       0.19 r
+  u_npu_controller/U3083/Z (MUX2HDMX)                     0.13       0.32 r
+  u_npu_controller/n1065 (net)                  1         0.00       0.32 r
+  u_npu_controller/obuf_ow_q_reg[0][12]/D (FFDQRHDMX)     0.00       0.32 r
+  data arrival time                                                  0.32
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_npu_controller/obuf_ow_q_reg[0][12]/CK (FFDQRHDMX)
+                                                          0.00       0.00 r
+  library hold time                                      -0.05      -0.05
+  data required time                                                -0.05
+  --------------------------------------------------------------------------
+  data required time                                                -0.05
+  data arrival time                                                 -0.32
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.37
+
+
+  Startpoint: u_npu_controller/current_p_tile_ow_reg[12]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_npu_controller/obuf_ow_q_reg[1][12]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  pe_62              reference_area_20000  smic13_tt
+  pe_61              reference_area_20000  smic13_tt
+  pe_60              reference_area_20000  smic13_tt
+  pe_59              reference_area_20000  smic13_tt
+  pe_58              reference_area_20000  smic13_tt
+  pe_57              reference_area_20000  smic13_tt
+  pe_56              reference_area_20000  smic13_tt
+  pe_55              reference_area_20000  smic13_tt
+  pe_54              reference_area_20000  smic13_tt
+  pe_53              reference_area_20000  smic13_tt
+  pe_52              reference_area_20000  smic13_tt
+  pe_51              reference_area_20000  smic13_tt
+  pe_50              reference_area_20000  smic13_tt
+  pe_49              reference_area_20000  smic13_tt
+  pe_48              reference_area_20000  smic13_tt
+  pe_47              reference_area_20000  smic13_tt
+  pe_46              reference_area_20000  smic13_tt
+  pe_45              reference_area_20000  smic13_tt
+  pe_44              reference_area_20000  smic13_tt
+  pe_43              reference_area_20000  smic13_tt
+  pe_42              reference_area_20000  smic13_tt
+  pe_41              reference_area_20000  smic13_tt
+  pe_40              reference_area_20000  smic13_tt
+  pe_39              reference_area_20000  smic13_tt
+  pe_38              reference_area_20000  smic13_tt
+  pe_37              reference_area_20000  smic13_tt
+  pe_36              reference_area_20000  smic13_tt
+  pe_35              reference_area_20000  smic13_tt
+  pe_34              reference_area_20000  smic13_tt
+  pe_33              reference_area_20000  smic13_tt
+  pe_32              reference_area_20000  smic13_tt
+  pe_31              reference_area_20000  smic13_tt
+  pe_30              reference_area_20000  smic13_tt
+  pe_29              reference_area_20000  smic13_tt
+  pe_28              reference_area_20000  smic13_tt
+  pe_27              reference_area_20000  smic13_tt
+  pe_26              reference_area_20000  smic13_tt
+  pe_25              reference_area_20000  smic13_tt
+  pe_24              reference_area_20000  smic13_tt
+  pe_23              reference_area_20000  smic13_tt
+  pe_22              reference_area_20000  smic13_tt
+  pe_21              reference_area_20000  smic13_tt
+  pe_20              reference_area_20000  smic13_tt
+  pe_19              reference_area_20000  smic13_tt
+  pe_18              reference_area_20000  smic13_tt
+  pe_17              reference_area_20000  smic13_tt
+  pe_16              reference_area_20000  smic13_tt
+  pe_15              reference_area_20000  smic13_tt
+  pe_14              reference_area_20000  smic13_tt
+  pe_13              reference_area_20000  smic13_tt
+  pe_12              reference_area_20000  smic13_tt
+  pe_11              reference_area_20000  smic13_tt
+  pe_10              reference_area_20000  smic13_tt
+  pe_9               reference_area_20000  smic13_tt
+  pe_8               reference_area_20000  smic13_tt
+  pe_7               reference_area_20000  smic13_tt
+  pe_6               reference_area_20000  smic13_tt
+  pe_5               reference_area_20000  smic13_tt
+  pe_4               reference_area_20000  smic13_tt
+  pe_3               reference_area_20000  smic13_tt
+  pe_2               reference_area_20000  smic13_tt
+  pe_1               reference_area_20000  smic13_tt
+  pe_0               reference_area_20000  smic13_tt
+  pe_63              reference_area_20000  smic13_tt
+  output_buffer      reference_area_20000  smic13_tt
+  requant_unit       reference_area_1000000
+                                           smic13_tt
+  pe_array           reference_area_1000000
+                                           smic13_tt
+  data_distributor   reference_area_20000  smic13_tt
+  compute_c1         reference_area_20000  smic13_tt
+  compute_sequencer  reference_area_100000 smic13_tt
+  bias_buffer        reference_area_20000  smic13_tt
+  weight_buffer      reference_area_20000  smic13_tt
+  input_buffer       reference_area_1000000
+                                           smic13_tt
+  npu_mem_engine     reference_area_100000 smic13_tt
+  npu_addr_gen       reference_area_1000000
+                                           smic13_tt
+  npu_controller     reference_area_100000 smic13_tt
+  npu_top            reference_area_2500000
+                                           smic13_tt
+  npu_regfile        reference_area_100000 smic13_tt
+
+  Point                                       Fanout      Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_npu_controller/current_p_tile_ow_reg[12]/CK (FFDRHQHD3X)
+                                                          0.00 #     0.00 r
+  u_npu_controller/current_p_tile_ow_reg[12]/Q (FFDRHQHD3X)
+                                                          0.19       0.19 r
+  u_npu_controller/current_p_tile_ow[12] (net)
+                                                8         0.00       0.19 r
+  u_npu_controller/U3082/A (MUX2HDMX)                     0.00       0.19 r
+  u_npu_controller/U3082/Z (MUX2HDMX)                     0.13       0.32 r
+  u_npu_controller/n1049 (net)                  1         0.00       0.32 r
+  u_npu_controller/obuf_ow_q_reg[1][12]/D (FFDQRHDMX)     0.00       0.32 r
+  data arrival time                                                  0.32
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_npu_controller/obuf_ow_q_reg[1][12]/CK (FFDQRHDMX)
+                                                          0.00       0.00 r
+  library hold time                                      -0.05      -0.05
+  data required time                                                -0.05
+  --------------------------------------------------------------------------
+  data required time                                                -0.05
+  data arrival time                                                 -0.32
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.37
+
+
+  Startpoint: u_npu_controller/run_stride_h_reg[1]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_compute_sequencer/stride_h_q_reg[1]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  pe_62              reference_area_20000  smic13_tt
+  pe_61              reference_area_20000  smic13_tt
+  pe_60              reference_area_20000  smic13_tt
+  pe_59              reference_area_20000  smic13_tt
+  pe_58              reference_area_20000  smic13_tt
+  pe_57              reference_area_20000  smic13_tt
+  pe_56              reference_area_20000  smic13_tt
+  pe_55              reference_area_20000  smic13_tt
+  pe_54              reference_area_20000  smic13_tt
+  pe_53              reference_area_20000  smic13_tt
+  pe_52              reference_area_20000  smic13_tt
+  pe_51              reference_area_20000  smic13_tt
+  pe_50              reference_area_20000  smic13_tt
+  pe_49              reference_area_20000  smic13_tt
+  pe_48              reference_area_20000  smic13_tt
+  pe_47              reference_area_20000  smic13_tt
+  pe_46              reference_area_20000  smic13_tt
+  pe_45              reference_area_20000  smic13_tt
+  pe_44              reference_area_20000  smic13_tt
+  pe_43              reference_area_20000  smic13_tt
+  pe_42              reference_area_20000  smic13_tt
+  pe_41              reference_area_20000  smic13_tt
+  pe_40              reference_area_20000  smic13_tt
+  pe_39              reference_area_20000  smic13_tt
+  pe_38              reference_area_20000  smic13_tt
+  pe_37              reference_area_20000  smic13_tt
+  pe_36              reference_area_20000  smic13_tt
+  pe_35              reference_area_20000  smic13_tt
+  pe_34              reference_area_20000  smic13_tt
+  pe_33              reference_area_20000  smic13_tt
+  pe_32              reference_area_20000  smic13_tt
+  pe_31              reference_area_20000  smic13_tt
+  pe_30              reference_area_20000  smic13_tt
+  pe_29              reference_area_20000  smic13_tt
+  pe_28              reference_area_20000  smic13_tt
+  pe_27              reference_area_20000  smic13_tt
+  pe_26              reference_area_20000  smic13_tt
+  pe_25              reference_area_20000  smic13_tt
+  pe_24              reference_area_20000  smic13_tt
+  pe_23              reference_area_20000  smic13_tt
+  pe_22              reference_area_20000  smic13_tt
+  pe_21              reference_area_20000  smic13_tt
+  pe_20              reference_area_20000  smic13_tt
+  pe_19              reference_area_20000  smic13_tt
+  pe_18              reference_area_20000  smic13_tt
+  pe_17              reference_area_20000  smic13_tt
+  pe_16              reference_area_20000  smic13_tt
+  pe_15              reference_area_20000  smic13_tt
+  pe_14              reference_area_20000  smic13_tt
+  pe_13              reference_area_20000  smic13_tt
+  pe_12              reference_area_20000  smic13_tt
+  pe_11              reference_area_20000  smic13_tt
+  pe_10              reference_area_20000  smic13_tt
+  pe_9               reference_area_20000  smic13_tt
+  pe_8               reference_area_20000  smic13_tt
+  pe_7               reference_area_20000  smic13_tt
+  pe_6               reference_area_20000  smic13_tt
+  pe_5               reference_area_20000  smic13_tt
+  pe_4               reference_area_20000  smic13_tt
+  pe_3               reference_area_20000  smic13_tt
+  pe_2               reference_area_20000  smic13_tt
+  pe_1               reference_area_20000  smic13_tt
+  pe_0               reference_area_20000  smic13_tt
+  pe_63              reference_area_20000  smic13_tt
+  output_buffer      reference_area_20000  smic13_tt
+  requant_unit       reference_area_1000000
+                                           smic13_tt
+  pe_array           reference_area_1000000
+                                           smic13_tt
+  data_distributor   reference_area_20000  smic13_tt
+  compute_c1         reference_area_20000  smic13_tt
+  compute_sequencer  reference_area_100000 smic13_tt
+  bias_buffer        reference_area_20000  smic13_tt
+  weight_buffer      reference_area_20000  smic13_tt
+  input_buffer       reference_area_1000000
+                                           smic13_tt
+  npu_mem_engine     reference_area_100000 smic13_tt
+  npu_addr_gen       reference_area_1000000
+                                           smic13_tt
+  npu_controller     reference_area_100000 smic13_tt
+  npu_top            reference_area_2500000
+                                           smic13_tt
+  npu_regfile        reference_area_100000 smic13_tt
+
+  Point                                       Fanout      Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_npu_controller/run_stride_h_reg[1]/CK (FFDRHQHD3X)
+                                                          0.00 #     0.00 r
+  u_npu_controller/run_stride_h_reg[1]/Q (FFDRHQHD3X)     0.20       0.20 r
+  u_npu_controller/run_stride_h[1] (net)        6         0.00       0.20 r
+  u_npu_controller/run_stride_h[1] (npu_controller)       0.00       0.20 r
+  run_stride_h[1] (net)                                   0.00       0.20 r
+  u_compute_sequencer/stride_h[1] (compute_sequencer)     0.00       0.20 r
+  u_compute_sequencer/stride_h[1] (net)                   0.00       0.20 r
+  u_compute_sequencer/U1415/A (MUX2HDMX)                  0.00       0.20 r
+  u_compute_sequencer/U1415/Z (MUX2HDMX)                  0.13       0.33 r
+  u_compute_sequencer/n414 (net)                1         0.00       0.33 r
+  u_compute_sequencer/stride_h_q_reg[1]/D (FFDQRHDMX)     0.00       0.33 r
+  data arrival time                                                  0.33
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_compute_sequencer/stride_h_q_reg[1]/CK (FFDQRHDMX)
+                                                          0.00       0.00 r
+  library hold time                                      -0.05      -0.05
+  data required time                                                -0.05
+  --------------------------------------------------------------------------
+  data required time                                                -0.05
+  data arrival time                                                 -0.33
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.37
+
+
+1

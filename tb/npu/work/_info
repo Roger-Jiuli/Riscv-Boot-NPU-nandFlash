@@ -1,0 +1,621 @@
+m255
+K4
+z2
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z0 dE:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/tb/npu
+vbias_buffer
+Z1 DXx6 sv_std 3 std 0 22 AD7iAPLo6nTIKk<N0eo=D3
+Z2 !s110 1795669554
+!i10b 1
+!s100 aHoX@7K<blCM1hM^CT7dz2
+I4^zeHL;]@RT@Sdc:>=9DD3
+Z3 VDg1SIo80bB@j0V0VzS_@n1
+!s105 bias_buffer_sv_unit
+S1
+R0
+Z4 w1795380830
+8../../rtl/npu/memory/bias_buffer.sv
+F../../rtl/npu/memory/bias_buffer.sv
+L0 24
+Z5 OV;L;10.5b;63
+r1
+!s85 0
+31
+Z6 !s108 1795669554.000000
+Z7 !s107 ../../rtl/npu/npu_defs.svh|../../rtl/npu/control/../npu_defs.svh|../../rtl/npu/npu_top.sv|../../rtl/npu/memory/npu_mem_1rw_abstract.sv|../../rtl/npu/memory/npu_mem_engine.sv|../../rtl/npu/postprocess/requant_unit.sv|../../rtl/npu/compute/pe_array.sv|../../rtl/npu/compute/pe.sv|../../rtl/npu/compute/data_distributor.sv|../../rtl/npu/compute/compute_c1.sv|../../rtl/npu/compute/compute_sequencer.sv|../../rtl/npu/memory/output_buffer.sv|../../rtl/npu/memory/bias_buffer.sv|../../rtl/npu/memory/weight_buffer.sv|../../rtl/npu/memory/input_buffer.sv|../../rtl/npu/control/npu_addr_gen.sv|../../rtl/npu/control/npu_controller.sv|../../rtl/npu/control/npu_regfile.sv|
+Z8 !s90 -reportprogress|300|-sv|+incdir+.|+incdir+./tests|+incdir+../../rtl/npu|+incdir+../../rtl/npu/control|+incdir+../../rtl/npu/compute|+incdir+../../rtl/npu/memory|+incdir+../../rtl/npu/postprocess|../../rtl/npu/control/npu_regfile.sv|../../rtl/npu/control/npu_controller.sv|../../rtl/npu/control/npu_addr_gen.sv|../../rtl/npu/memory/input_buffer.sv|../../rtl/npu/memory/weight_buffer.sv|../../rtl/npu/memory/bias_buffer.sv|../../rtl/npu/memory/output_buffer.sv|../../rtl/npu/compute/compute_sequencer.sv|../../rtl/npu/compute/compute_c1.sv|../../rtl/npu/compute/data_distributor.sv|../../rtl/npu/compute/pe.sv|../../rtl/npu/compute/pe_array.sv|../../rtl/npu/postprocess/requant_unit.sv|../../rtl/npu/memory/npu_mem_engine.sv|../../rtl/npu/memory/npu_mem_1rw_abstract.sv|../../rtl/npu/npu_top.sv|
+!i113 1
+o-sv
+Z9 !s92 -sv +incdir+. +incdir+./tests +incdir+../../rtl/npu +incdir+../../rtl/npu/control +incdir+../../rtl/npu/compute +incdir+../../rtl/npu/memory +incdir+../../rtl/npu/postprocess
+Z10 tCvgOpt 0
+vcompute_c1
+R1
+R2
+!i10b 1
+!s100 G]Sef2O5>OZV?oi8S0Jg23
+Id5[A@?hVP9OPR]3W]7[WQ3
+R3
+!s105 compute_c1_sv_unit
+S1
+R0
+R4
+8../../rtl/npu/compute/compute_c1.sv
+F../../rtl/npu/compute/compute_c1.sv
+L0 21
+R5
+r1
+!s85 0
+31
+R6
+R7
+R8
+!i113 1
+o-sv
+R9
+R10
+vcompute_sequencer
+R1
+R2
+!i10b 1
+!s100 lbY@5BSHKPoP9TN4ef[en1
+INHczfU]]k]PoT^4M?3QAB2
+R3
+!s105 compute_sequencer_sv_unit
+S1
+R0
+R4
+8../../rtl/npu/compute/compute_sequencer.sv
+F../../rtl/npu/compute/compute_sequencer.sv
+L0 27
+R5
+r1
+!s85 0
+31
+R6
+R7
+R8
+!i113 1
+o-sv
+R9
+R10
+vdata_distributor
+R1
+R2
+!i10b 1
+!s100 ?GY^=e4ZT:BeWBJ7T^?LX2
+IDgE7nY2B5COQ>fQ;Oh`E63
+R3
+!s105 data_distributor_sv_unit
+S1
+R0
+R4
+8../../rtl/npu/compute/data_distributor.sv
+F../../rtl/npu/compute/data_distributor.sv
+L0 19
+R5
+r1
+!s85 0
+31
+R6
+R7
+R8
+!i113 1
+o-sv
+R9
+R10
+vinput_buffer
+R1
+R2
+!i10b 1
+!s100 mlXBHJ;k;[80]_]AI1zkb1
+I]S=:P;G5XTj[aVEBl3FcE2
+R3
+!s105 input_buffer_sv_unit
+S1
+R0
+Z11 w1795582688
+8../../rtl/npu/memory/input_buffer.sv
+F../../rtl/npu/memory/input_buffer.sv
+Z12 L0 26
+R5
+r1
+!s85 0
+31
+R6
+R7
+R8
+!i113 1
+o-sv
+R9
+R10
+vnpu_addr_gen
+R1
+R2
+!i10b 1
+!s100 92<X37L^Xb9SF3e><ZCmU1
+IEZa:EQ^F?UTh3WWBOzYKQ0
+R3
+!s105 npu_addr_gen_sv_unit
+S1
+R0
+w1795582798
+8../../rtl/npu/control/npu_addr_gen.sv
+F../../rtl/npu/control/npu_addr_gen.sv
+L0 3
+R5
+r1
+!s85 0
+31
+R6
+R7
+R8
+!i113 1
+o-sv
+R9
+R10
+vnpu_controller
+R1
+R2
+!i10b 1
+!s100 WaYfC4@1I[Y<m:SQ]ISHL0
+Ij[VkK4]z5lSAk14MDPo3d1
+R3
+!s105 npu_controller_sv_unit
+S1
+R0
+R4
+8../../rtl/npu/control/npu_controller.sv
+F../../rtl/npu/control/npu_controller.sv
+L0 3
+R5
+r1
+!s85 0
+31
+R6
+R7
+R8
+!i113 1
+o-sv
+R9
+R10
+vnpu_mem_1rw_abstract
+R1
+R2
+!i10b 1
+!s100 3g@lf`SN<?Vg^PM2HH9Ui0
+I[Hd]LP2M_3o2ii`kn;?B`1
+R3
+!s105 npu_mem_1rw_abstract_sv_unit
+S1
+R0
+R4
+8../../rtl/npu/memory/npu_mem_1rw_abstract.sv
+F../../rtl/npu/memory/npu_mem_1rw_abstract.sv
+L0 7
+R5
+r1
+!s85 0
+31
+R6
+R7
+R8
+!i113 1
+o-sv
+R9
+R10
+vnpu_mem_engine
+R1
+R2
+!i10b 1
+!s100 <Jej;U=UV<6GaB03VCV063
+I_nR_LB:ClIW=@P6F4dlcF1
+R3
+!s105 npu_mem_engine_sv_unit
+S1
+R0
+R11
+8../../rtl/npu/memory/npu_mem_engine.sv
+F../../rtl/npu/memory/npu_mem_engine.sv
+L0 3
+R5
+r1
+!s85 0
+31
+R6
+R7
+R8
+!i113 1
+o-sv
+R9
+R10
+vnpu_regfile
+R1
+R2
+!i10b 1
+!s100 [cRz?2IgeARUhA>J7afC<0
+I9e@P?nKNQlUe8<CDUOVbF3
+R3
+!s105 npu_regfile_sv_unit
+S1
+R0
+R4
+8../../rtl/npu/control/npu_regfile.sv
+F../../rtl/npu/control/npu_regfile.sv
+L0 3
+R5
+r1
+!s85 0
+31
+R6
+R7
+R8
+!i113 1
+o-sv
+R9
+R10
+vnpu_top
+R1
+R2
+!i10b 1
+!s100 m<lGX_gWW`4X[hRIS6D>H2
+IlWT1XQn3J>?Ke`[ZgWl1?2
+R3
+!s105 npu_top_sv_unit
+S1
+R0
+w1795582712
+8../../rtl/npu/npu_top.sv
+F../../rtl/npu/npu_top.sv
+L0 3
+R5
+r1
+!s85 0
+31
+R6
+R7
+R8
+!i113 1
+o-sv
+R9
+R10
+voutput_buffer
+R1
+R2
+!i10b 1
+!s100 CG6EemVmM@ffOb[LnhCa42
+IbJccP5PS:::XK>Ki5ETmg3
+R3
+!s105 output_buffer_sv_unit
+S1
+R0
+R4
+8../../rtl/npu/memory/output_buffer.sv
+F../../rtl/npu/memory/output_buffer.sv
+L0 37
+R5
+r1
+!s85 0
+31
+R6
+R7
+R8
+!i113 1
+o-sv
+R9
+R10
+vpe
+R1
+R2
+!i10b 1
+!s100 V^PVfSAKE9hX<zzBdk;d;2
+IY6RGZ>igXS:<3[eef]WD90
+R3
+!s105 pe_sv_unit
+S1
+R0
+Z13 w1795636438
+8../../rtl/npu/compute/pe.sv
+F../../rtl/npu/compute/pe.sv
+L0 23
+R5
+r1
+!s85 0
+31
+R6
+R7
+R8
+!i113 1
+o-sv
+R9
+R10
+vpe_array
+R1
+R2
+!i10b 1
+!s100 z6mjmT`lGG9Elm?C^RHI33
+I^UfS?I1M7649fU2aRLXfW1
+R3
+!s105 pe_array_sv_unit
+S1
+R0
+R4
+8../../rtl/npu/compute/pe_array.sv
+F../../rtl/npu/compute/pe_array.sv
+R12
+R5
+r1
+!s85 0
+31
+R6
+R7
+R8
+!i113 1
+o-sv
+R9
+R10
+vrequant_unit
+R1
+R2
+!i10b 1
+!s100 :9B>`gzBAD1Uzb37V09972
+IbN45mJ^>A]hKIcgPK5TBA1
+R3
+!s105 requant_unit_sv_unit
+S1
+R0
+R13
+8../../rtl/npu/postprocess/requant_unit.sv
+F../../rtl/npu/postprocess/requant_unit.sv
+L0 41
+R5
+r1
+!s85 0
+31
+R6
+R7
+R8
+!i113 1
+o-sv
+R9
+R10
+vtb_control_assertions
+R1
+R2
+!i10b 1
+!s100 [PdmJCm:3=0gY;MFdZXe^2
+IkE7><LY53<Y_^7aT`V74A0
+R3
+!s105 tb_control_assertions_sv_unit
+S1
+R0
+Z14 w1793934026
+8./assertions/tb_control_assertions.sv
+F./assertions/tb_control_assertions.sv
+L0 3
+R5
+r1
+!s85 0
+31
+R6
+Z15 !s107 tests/v8_test_tasks.svh|tests/v7_test_tasks.svh|tests/v6_test_tasks.svh|tests/v5_test_tasks.svh|tests/v4_test_tasks.svh|tests/v3_test_tasks.svh|tests/v2_test_tasks.svh|tests/v1_test_tasks.svh|common/tb_e2e_utils.svh|common/tb_data_utils.svh|common/tb_test_utils.svh|../../rtl/npu/npu_defs.svh|./top/tb_npu_top.sv|./assertions/tb_control_assertions.sv|./checkers/tb_mmio_monitor.sv|./checkers/tb_protocol_monitor.sv|./models/tb_dsram_model.sv|./drivers/tb_mmio_driver.sv|./drivers/tb_reset_driver.sv|./common/tb_npu_pkg.sv|
+Z16 !s90 -reportprogress|300|-sv|+define+TB_LARGE_E2E_MEM|+incdir+.|+incdir+../../rtl/npu|./common/tb_npu_pkg.sv|./drivers/tb_reset_driver.sv|./drivers/tb_mmio_driver.sv|./models/tb_dsram_model.sv|./checkers/tb_protocol_monitor.sv|./checkers/tb_mmio_monitor.sv|./assertions/tb_control_assertions.sv|./top/tb_npu_top.sv|
+!i113 1
+o-sv
+Z17 !s92 -sv +define+TB_LARGE_E2E_MEM +incdir+. +incdir+../../rtl/npu
+R10
+vtb_dsram_model
+R1
+R2
+!i10b 1
+!s100 KDI<L4aA;IcZblaM;Yza=2
+IP]4>>N398MMi70e::[h1Y3
+R3
+!s105 tb_dsram_model_sv_unit
+S1
+R0
+w1793937646
+8./models/tb_dsram_model.sv
+F./models/tb_dsram_model.sv
+L0 3
+R5
+r1
+!s85 0
+31
+R6
+R15
+R16
+!i113 1
+o-sv
+R17
+R10
+vtb_mmio_driver
+R1
+R2
+!i10b 1
+!s100 5RP^OjfFEZf6Lhm]5X]n[0
+IJGfkUNJc=<0Kjn=`d@J[`0
+R3
+!s105 tb_mmio_driver_sv_unit
+S1
+R0
+w1793933512
+8./drivers/tb_mmio_driver.sv
+F./drivers/tb_mmio_driver.sv
+L0 3
+R5
+r1
+!s85 0
+31
+R6
+R15
+R16
+!i113 1
+o-sv
+R17
+R10
+vtb_mmio_monitor
+R1
+R2
+!i10b 1
+!s100 fAHWd0eg03_AI^MlXW6N;1
+IU<hQG[i3jS^IRf8jXIl^j0
+R3
+!s105 tb_mmio_monitor_sv_unit
+S1
+R0
+R14
+8./checkers/tb_mmio_monitor.sv
+F./checkers/tb_mmio_monitor.sv
+L0 3
+R5
+r1
+!s85 0
+31
+R6
+R15
+R16
+!i113 1
+o-sv
+R17
+R10
+Xtb_npu_pkg
+R1
+R2
+!i10b 1
+!s100 MW^FIG8kK_I[]l12fF56S1
+IcU8KF]cX;796iTE3d]0::0
+VcU8KF]cX;796iTE3d]0::0
+S1
+R0
+w1793934496
+8./common/tb_npu_pkg.sv
+F./common/tb_npu_pkg.sv
+L0 4
+R5
+r1
+!s85 0
+31
+R6
+R15
+R16
+!i113 1
+o-sv
+R17
+R10
+vtb_npu_top
+R1
+DXx4 work 10 tb_npu_pkg 0 22 cU8KF]cX;796iTE3d]0::0
+!s110 1795669555
+!i10b 1
+!s100 L1I_ebnEP31iZCzedT=9O3
+IKIKAC>heRRb4:J>GNWZI40
+R3
+!s105 tb_npu_top_sv_unit
+S1
+R0
+w1795631670
+8./top/tb_npu_top.sv
+F./top/tb_npu_top.sv
+Fcommon/tb_test_utils.svh
+Fcommon/tb_data_utils.svh
+Fcommon/tb_e2e_utils.svh
+Ftests/v1_test_tasks.svh
+Ftests/v2_test_tasks.svh
+Ftests/v3_test_tasks.svh
+Ftests/v4_test_tasks.svh
+Ftests/v5_test_tasks.svh
+Ftests/v6_test_tasks.svh
+Ftests/v7_test_tasks.svh
+Ftests/v8_test_tasks.svh
+L0 4
+R5
+r1
+!s85 0
+31
+R6
+R15
+R16
+!i113 1
+o-sv
+R17
+R10
+vtb_protocol_monitor
+R1
+R2
+!i10b 1
+!s100 fWPL]l9WbGd==lXCB5UNz2
+Il>V9hffkT<RGN@C1BDo500
+R3
+!s105 tb_protocol_monitor_sv_unit
+S1
+R0
+w1793934908
+8./checkers/tb_protocol_monitor.sv
+F./checkers/tb_protocol_monitor.sv
+L0 3
+R5
+r1
+!s85 0
+31
+R6
+R15
+R16
+!i113 1
+o-sv
+R17
+R10
+vtb_reset_driver
+R1
+R2
+!i10b 1
+!s100 Vjge8KEjVWdKBFVhe85oo3
+Iczbn6iodZVJ6OO7ALQ6YE3
+R3
+!s105 tb_reset_driver_sv_unit
+S1
+R0
+w1794101838
+8./drivers/tb_reset_driver.sv
+F./drivers/tb_reset_driver.sv
+L0 3
+R5
+r1
+!s85 0
+31
+R6
+R15
+R16
+!i113 1
+o-sv
+R17
+R10
+vweight_buffer
+R1
+R2
+!i10b 1
+!s100 VcJ^DjjbiS4BP]AkoHI183
+I`0LnmEL6a?Q7A6<Vz<nzS2
+R3
+!s105 weight_buffer_sv_unit
+S1
+R0
+R4
+8../../rtl/npu/memory/weight_buffer.sv
+F../../rtl/npu/memory/weight_buffer.sv
+R12
+R5
+r1
+!s85 0
+31
+R6
+R7
+R8
+!i113 1
+o-sv
+R9
+R10

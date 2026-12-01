@@ -1,0 +1,187 @@
+Warning: Design 'npu_top' has '3' unresolved references. For more detailed information, use the "link" command. (UID-341)
+ 
+****************************************
+Report : area
+Design : npu_top
+Version: O-2018.06-SP1
+Date   : Sat Nov 21 19:52:31 2026
+****************************************
+
+Library(s) Used:
+
+    smic13_tt (File: /home/design/pdk/smic13/STD/Synopsys/smic13_tt.db)
+
+Number of ports:                        11424
+Number of nets:                        184080
+Number of cells:                       154191
+Number of combinational cells:         137113
+Number of sequential cells:             17001
+Number of macros/black boxes:               0
+Number of buf/inv:                      22830
+Number of references:                      22
+
+Combinational area:            1412393.197375
+Buf/Inv area:                   119395.290817
+Noncombinational area:          580512.021652
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (Wire load has zero net area)
+
+Total cell area:               1992905.219027
+Total area:                 undefined
+
+Information: This design contains black box (unknown) components. (RPT-8)
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area                Local cell area
+                                  ---------------------  --------------------------------- 
+Hierarchical cell                 Absolute      Percent  Combi-        Noncombi-    Black-
+                                  Total         Total    national      national     boxes   Design
+--------------------------------  ------------  -------  ------------  -----------  ------  -----------------
+npu_top                           1992905.2190    100.0      186.0830       0.0000  0.0000  npu_top
+u_bias_buffer                       12679.6743      0.6     3384.3139    9295.3604  0.0000  bias_buffer
+u_compute_c1                         2273.8981      0.1      567.3280    1706.5701  0.0000  compute_c1
+u_compute_sequencer                 17968.5868      0.9    14154.5297    3814.0571  0.0000  compute_sequencer
+u_data_distributor                  12419.2250      0.6     7006.0098    5413.2152  0.0000  data_distributor
+u_input_buffer                     337368.3632     16.9   139041.6788  198326.6844  0.0000  input_buffer
+u_npu_addr_gen                     316348.2048     15.9   312535.6546    3812.5501  0.0000  npu_addr_gen
+u_npu_controller                    50865.1772      2.6    27785.7275   23079.4497  0.0000  npu_controller
+u_npu_mem_engine                   116321.0917      5.8    96927.0240   19394.0677  0.0000  npu_mem_engine
+u_npu_regfile                       27442.5174      1.4     9953.2068   17489.3106  0.0000  npu_regfile
+u_output_buffer                      1260.3000      0.1     1151.3700     108.9300  0.0000  output_buffer
+u_pe_array                         741591.3074     37.2    13022.5676      72.6200  0.0000  pe_array
+u_pe_array/g_pe_row[0].g_pe_col[0].u_pe
+                                    11360.3410      0.6     6712.6608    4647.6802  0.0000  pe_63
+u_pe_array/g_pe_row[0].g_pe_col[1].u_pe
+                                    11401.1910      0.6     6753.5108    4647.6802  0.0000  pe_62
+u_pe_array/g_pe_row[0].g_pe_col[2].u_pe
+                                    11410.2700      0.6     6762.5898    4647.6802  0.0000  pe_61
+u_pe_array/g_pe_row[0].g_pe_col[3].u_pe
+                                    11420.8600      0.6     6773.1798    4647.6802  0.0000  pe_60
+u_pe_array/g_pe_row[0].g_pe_col[4].u_pe
+                                    11404.2180      0.6     6756.5378    4647.6802  0.0000  pe_59
+u_pe_array/g_pe_row[0].g_pe_col[5].u_pe
+                                    11402.7050      0.6     6755.0248    4647.6802  0.0000  pe_58
+u_pe_array/g_pe_row[0].g_pe_col[6].u_pe
+                                    11396.6530      0.6     6748.9728    4647.6802  0.0000  pe_57
+u_pe_array/g_pe_row[0].g_pe_col[7].u_pe
+                                    11395.1390      0.6     6747.4588    4647.6802  0.0000  pe_56
+u_pe_array/g_pe_row[1].g_pe_col[0].u_pe
+                                    11396.6520      0.6     6748.9718    4647.6802  0.0000  pe_55
+u_pe_array/g_pe_row[1].g_pe_col[1].u_pe
+                                    11387.5740      0.6     6739.8938    4647.6802  0.0000  pe_54
+u_pe_array/g_pe_row[1].g_pe_col[2].u_pe
+                                    11401.1910      0.6     6753.5108    4647.6802  0.0000  pe_53
+u_pe_array/g_pe_row[1].g_pe_col[3].u_pe
+                                    11363.3660      0.6     6715.6858    4647.6802  0.0000  pe_52
+u_pe_array/g_pe_row[1].g_pe_col[4].u_pe
+                                    11405.7300      0.6     6758.0498    4647.6802  0.0000  pe_51
+u_pe_array/g_pe_row[1].g_pe_col[5].u_pe
+                                    11398.1660      0.6     6750.4858    4647.6802  0.0000  pe_50
+u_pe_array/g_pe_row[1].g_pe_col[6].u_pe
+                                    11398.1660      0.6     6750.4858    4647.6802  0.0000  pe_49
+u_pe_array/g_pe_row[1].g_pe_col[7].u_pe
+                                    11366.3930      0.6     6718.7128    4647.6802  0.0000  pe_48
+u_pe_array/g_pe_row[2].g_pe_col[0].u_pe
+                                    11393.6270      0.6     6745.9468    4647.6802  0.0000  pe_47
+u_pe_array/g_pe_row[2].g_pe_col[1].u_pe
+                                    11387.5740      0.6     6739.8938    4647.6802  0.0000  pe_46
+u_pe_array/g_pe_row[2].g_pe_col[2].u_pe
+                                    11393.6270      0.6     6745.9468    4647.6802  0.0000  pe_45
+u_pe_array/g_pe_row[2].g_pe_col[3].u_pe
+                                    11372.4450      0.6     6724.7648    4647.6802  0.0000  pe_44
+u_pe_array/g_pe_row[2].g_pe_col[4].u_pe
+                                    11393.6270      0.6     6745.9468    4647.6802  0.0000  pe_43
+u_pe_array/g_pe_row[2].g_pe_col[5].u_pe
+                                    11395.1390      0.6     6747.4588    4647.6802  0.0000  pe_42
+u_pe_array/g_pe_row[2].g_pe_col[6].u_pe
+                                    11414.8080      0.6     6767.1278    4647.6802  0.0000  pe_41
+u_pe_array/g_pe_row[2].g_pe_col[7].u_pe
+                                    11355.8020      0.6     6708.1218    4647.6802  0.0000  pe_40
+u_pe_array/g_pe_row[3].g_pe_col[0].u_pe
+                                    11372.4450      0.6     6724.7648    4647.6802  0.0000  pe_39
+u_pe_array/g_pe_row[3].g_pe_col[1].u_pe
+                                    11393.6260      0.6     6745.9458    4647.6802  0.0000  pe_38
+u_pe_array/g_pe_row[3].g_pe_col[2].u_pe
+                                    11387.5730      0.6     6739.8928    4647.6802  0.0000  pe_37
+u_pe_array/g_pe_row[3].g_pe_col[3].u_pe
+                                    11369.4180      0.6     6721.7378    4647.6802  0.0000  pe_36
+u_pe_array/g_pe_row[3].g_pe_col[4].u_pe
+                                    11390.6000      0.6     6742.9198    4647.6802  0.0000  pe_35
+u_pe_array/g_pe_row[3].g_pe_col[5].u_pe
+                                    11420.8600      0.6     6773.1798    4647.6802  0.0000  pe_34
+u_pe_array/g_pe_row[3].g_pe_col[6].u_pe
+                                    11398.1660      0.6     6750.4858    4647.6802  0.0000  pe_33
+u_pe_array/g_pe_row[3].g_pe_col[7].u_pe
+                                    11354.2870      0.6     6706.6068    4647.6802  0.0000  pe_32
+u_pe_array/g_pe_row[4].g_pe_col[0].u_pe
+                                    11369.4180      0.6     6721.7378    4647.6802  0.0000  pe_31
+u_pe_array/g_pe_row[4].g_pe_col[1].u_pe
+                                    11386.0620      0.6     6738.3818    4647.6802  0.0000  pe_30
+u_pe_array/g_pe_row[4].g_pe_col[2].u_pe
+                                    11383.0340      0.6     6735.3538    4647.6802  0.0000  pe_29
+u_pe_array/g_pe_row[4].g_pe_col[3].u_pe
+                                    11372.4450      0.6     6724.7648    4647.6802  0.0000  pe_28
+u_pe_array/g_pe_row[4].g_pe_col[4].u_pe
+                                    11387.5730      0.6     6739.8928    4647.6802  0.0000  pe_27
+u_pe_array/g_pe_row[4].g_pe_col[5].u_pe
+                                    11399.6800      0.6     6751.9998    4647.6802  0.0000  pe_26
+u_pe_array/g_pe_row[4].g_pe_col[6].u_pe
+                                    11393.6260      0.6     6745.9458    4647.6802  0.0000  pe_25
+u_pe_array/g_pe_row[4].g_pe_col[7].u_pe
+                                    11357.3160      0.6     6709.6358    4647.6802  0.0000  pe_24
+u_pe_array/g_pe_row[5].g_pe_col[0].u_pe
+                                    11367.9060      0.6     6720.2258    4647.6802  0.0000  pe_23
+u_pe_array/g_pe_row[5].g_pe_col[1].u_pe
+                                    11383.0350      0.6     6735.3548    4647.6802  0.0000  pe_22
+u_pe_array/g_pe_row[5].g_pe_col[2].u_pe
+                                    11395.1400      0.6     6747.4598    4647.6802  0.0000  pe_21
+u_pe_array/g_pe_row[5].g_pe_col[3].u_pe
+                                    11366.3930      0.6     6718.7128    4647.6802  0.0000  pe_20
+u_pe_array/g_pe_row[5].g_pe_col[4].u_pe
+                                    11387.5750      0.6     6739.8948    4647.6802  0.0000  pe_19
+u_pe_array/g_pe_row[5].g_pe_col[5].u_pe
+                                    11393.6270      0.6     6745.9468    4647.6802  0.0000  pe_18
+u_pe_array/g_pe_row[5].g_pe_col[6].u_pe
+                                    11393.6270      0.6     6745.9468    4647.6802  0.0000  pe_17
+u_pe_array/g_pe_row[5].g_pe_col[7].u_pe
+                                    11361.8540      0.6     6714.1738    4647.6802  0.0000  pe_16
+u_pe_array/g_pe_row[6].g_pe_col[0].u_pe
+                                    11367.9060      0.6     6720.2258    4647.6802  0.0000  pe_15
+u_pe_array/g_pe_row[6].g_pe_col[1].u_pe
+                                    11373.9580      0.6     6726.2778    4647.6802  0.0000  pe_14
+u_pe_array/g_pe_row[6].g_pe_col[2].u_pe
+                                    11363.3660      0.6     6715.6858    4647.6802  0.0000  pe_13
+u_pe_array/g_pe_row[6].g_pe_col[3].u_pe
+                                    11370.9310      0.6     6723.2508    4647.6802  0.0000  pe_12
+u_pe_array/g_pe_row[6].g_pe_col[4].u_pe
+                                    11363.3660      0.6     6715.6858    4647.6802  0.0000  pe_11
+u_pe_array/g_pe_row[6].g_pe_col[5].u_pe
+                                    11364.8790      0.6     6717.1988    4647.6802  0.0000  pe_10
+u_pe_array/g_pe_row[6].g_pe_col[6].u_pe
+                                    11360.3390      0.6     6712.6588    4647.6802  0.0000  pe_9
+u_pe_array/g_pe_row[6].g_pe_col[7].u_pe
+                                    11360.3410      0.6     6712.6608    4647.6802  0.0000  pe_8
+u_pe_array/g_pe_row[7].g_pe_col[0].u_pe
+                                    11366.3910      0.6     6718.7108    4647.6802  0.0000  pe_7
+u_pe_array/g_pe_row[7].g_pe_col[1].u_pe
+                                    11372.4450      0.6     6724.7648    4647.6802  0.0000  pe_6
+u_pe_array/g_pe_row[7].g_pe_col[2].u_pe
+                                    11363.3660      0.6     6715.6858    4647.6802  0.0000  pe_5
+u_pe_array/g_pe_row[7].g_pe_col[3].u_pe
+                                    11376.9840      0.6     6729.3038    4647.6802  0.0000  pe_4
+u_pe_array/g_pe_row[7].g_pe_col[4].u_pe
+                                    11386.0620      0.6     6738.3818    4647.6802  0.0000  pe_3
+u_pe_array/g_pe_row[7].g_pe_col[5].u_pe
+                                    11373.9600      0.6     6726.2798    4647.6802  0.0000  pe_2
+u_pe_array/g_pe_row[7].g_pe_col[6].u_pe
+                                    11373.9590      0.6     6726.2788    4647.6802  0.0000  pe_1
+u_pe_array/g_pe_row[7].g_pe_col[7].u_pe
+                                    11357.3170      0.6     6709.6368    4647.6802  0.0000  pe_0
+u_requant_unit                     353239.7502     17.7   352767.7202     472.0300  0.0000  requant_unit
+u_weight_buffer                      2941.0399      0.1     2865.3949      75.6450  0.0000  weight_buffer
+--------------------------------  ------------  -------  ------------  -----------  ------  -----------------
+Total                                                    1412393.1974  580512.0217  0.0000
+
+1

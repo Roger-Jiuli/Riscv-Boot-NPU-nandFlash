@@ -1,0 +1,1154 @@
+diff --git a/npu/common/tb_data_utils.svh b/npu/common/tb_data_utils.svh
+index 952da78..3b95126 100644
+--- a/npu/common/tb_data_utils.svh
++++ b/npu/common/tb_data_utils.svh
+@@ -13,7 +13,10 @@
+             // V6.24-V6.28 only: each output P has a distinct input value.
+             // Cin=1, K=1 and unit weights make result(P) = x - 16,
+             // avoiding repeated PSUM values that could hide a wrong P mux.
+-            if ((seed >= 60024) && (seed <= 60028))
++            if (seed == 9040)
++                // V4.40: IC- and P-dependent data reveals token/data skew.
++                v = ((y*31+x*17+c*5) % 121) - 60;
++            else if ((seed >= 60024) && (seed <= 60028))
+                 v = x - 16;
+             else if ((seed >= 9000) && (seed < 9100))
+                 v = 1;
+@@ -36,7 +39,10 @@
+         integer v;
+         begin
+             // Unit weights for V6 P-select oracle: result(P) = x - 16.
+-            if ((seed >= 60024) && (seed <= 60028))
++            if (seed == 9040)
++                // Distinguish all eight C2 OC lanes as well as IC requests.
++                v = ((ic*11+kh*7+kw*13+oc*3) % 31) - 15;
++            else if ((seed >= 60024) && (seed <= 60028))
+                 v = 1;
+             else if ((seed >= 9000) && (seed < 9100))
+                 v = 1;
+diff --git a/npu/common/tb_e2e_utils.svh b/npu/common/tb_e2e_utils.svh
+index 9aabc23..4253c7a 100644
+--- a/npu/common/tb_e2e_utils.svh
++++ b/npu/common/tb_e2e_utils.svh
+@@ -8,6 +8,27 @@ integer e2e_last_tile_entries;
+ integer e2e_last_rw_overlap_count;
+ integer e2e_last_compute_store_overlap_count;
+ integer e2e_last_pp_store_overlap_count;
++// Activity overlaps are separate from the legacy FSM-busy overlap counters.
++integer e2e_last_pp_store_active_cycles;
++integer e2e_last_compute_store_active_cycles;
++integer e2e_last_load_compute_store_active_cycles;
++integer e2e_last_producer_wait_cycles;
++integer e2e_last_distinct_store_contexts;
++integer e2e_last_full_e2e_c2_tokens_checked;
++integer e2e_last_full_e2e_psums_checked;
++integer e2e_last_full_e2e_obuf_bytes_checked;
++integer e2e_last_full_e2e_store_beats_checked;
++// Actual E2E operand / arithmetic functional-coverage hits, reset per run.
++integer e2e_last_int8_pos_extreme_hits;
++integer e2e_last_int8_neg_extreme_hits;
++integer e2e_last_weight_pos_extreme_hits;
++integer e2e_last_weight_neg_extreme_hits;
++integer e2e_last_pos_half_round_hits;
++integer e2e_last_neg_half_round_hits;
++integer e2e_last_pos_saturation_hits;
++integer e2e_last_neg_saturation_hits;
++
++
+ integer e2e_last_full_obuf_wait_count;
+ integer e2e_last_input_load_entries;
+ integer e2e_last_weight_load_entries;
+@@ -92,6 +113,64 @@ task run_npu_observation_core(
+     integer stall_pct;
+     integer deterministic_stall_count;
+     integer c0_run, c1_run, c2_run, c3_run;
++    // A post-NBA/negedge pipeline history: each valid moves one edge/stage.
++    bit pipe_prev_c0, pipe_prev_c1, pipe_prev_c2, pipe_prev_clear;
++    bit pipe_prev_c0_last, pipe_prev_c1_last, pipe_prev_c2_last;
++    logic [2:0] pipe_prev_c0_ic;
++    logic [1:0] pipe_prev_c0_batch;
++    logic [7:0] pipe_prev_c0_pmask, pipe_prev_c0_ocmask;
++    logic [2:0] pipe_prev_c1_ic;
++    logic [1:0] pipe_prev_c1_batch;
++    logic [7:0] pipe_prev_c1_pmask, pipe_prev_c1_ocmask;
++    integer e2e_c2_req_ordinal, e2e_c3_req_ordinal;
++    logic signed [31:0] e2e_psum_shadow [0:3][0:7][0:7];
++    bit e2e_clear_prev;
++    logic signed [7:0] e2e_c3_input, e2e_c3_weight;
++    integer e2e_c3_global_p, e2e_c3_batch, e2e_c3_ic, e2e_c3_ky, e2e_c3_kx;
++    integer e2e_c3_tile_ord, e2e_c3_ocb, e2e_c3_cb, e2e_c3_tile_y, e2e_c3_tile_x;
++    integer e2e_c3_tile_h, e2e_c3_tile_w, e2e_c3_input_y, e2e_c3_input_x;
++    integer e2e_wbuf_row_ordinal;
++    integer e2e_wbuf_cb, e2e_wbuf_ocb;
++    integer e2e_store_w_ordinal;
++    bit e2e_store_beat_checked;
++    integer e2e_expected_cb, e2e_expected_ocb, e2e_expected_tile;
++    integer e2e_expected_p;
++    integer e2e_expected_iy, e2e_expected_ix, e2e_expected_ic;
++    integer e2e_expected_ky, e2e_expected_kx;
++    integer e2e_expected_pbatch, e2e_expected_ic_lane;
++    integer e2e_expected_tile_y, e2e_expected_tile_x;
++    integer e2e_expected_local_h, e2e_expected_local_w;
++    integer e2e_expected_oc, e2e_expected_sum, e2e_expected_bias;
++    integer e2e_expected_byte, e2e_expected_word, e2e_expected_strb;
++    integer e2e_expected_store_row, e2e_expected_store_col;
++    integer e2e_store_ocb, e2e_store_tile_w;
++    integer e2e_store_tile_y, e2e_store_tile_x;
++    integer e2e_ibuf_half_ordinal;
++    integer e2e_meta_row_ordinal, e2e_bbuf_ordinal;
++    integer e2e_meta_expected_rows, e2e_meta_expected_count;
++    integer e2e_meta_rows_checked;
++    integer e2e_meta_prev_row, e2e_meta_prev_col, e2e_meta_bank;
++    integer e2e_ibuf_bank_count [0:7];
++    integer e2e_ibuf_union_h, e2e_ibuf_union_w;
++    integer e2e_ibuf_union_y, e2e_ibuf_union_x;
++    integer e2e_ibuf_entry_ordinal, e2e_ibuf_half;
++    integer e2e_ibuf_expect_bank, e2e_ibuf_expect_addr;
++    integer e2e_ibuf_input_y, e2e_ibuf_input_x, e2e_ibuf_icb;
++    integer e2e_ibuf_tile_ord, e2e_ibuf_local_w, e2e_ibuf_local_h;
++    integer e2e_ibuf_tile_y, e2e_ibuf_tile_x, e2e_ibuf_expect_word;
++    integer e2e_c1_req_ordinal, e2e_c1_pbatch, e2e_c1_local_ic;
++    integer e2e_c1_ky, e2e_c1_kx, e2e_c1_cb, e2e_c1_tile_ord;
++    integer e2e_c1_ocb, e2e_c1_p, e2e_c1_global_ic;
++    integer e2e_c1_tile_y, e2e_c1_tile_x;
++    integer e2e_c1_tile_h, e2e_c1_tile_w;
++    integer e2e_c1_iy, e2e_c1_ix, e2e_c1_expected_word;
++    integer e2e_last_full_e2e_ibuf_halves_checked;
++    integer e2e_last_full_e2e_wbuf_bytes_checked;
++
++    integer e2e_store_last_ocb, e2e_store_last_tile_y, e2e_store_last_tile_x;
++    bit e2e_store_seen_previous;
++    logic [7:0] e2e_expected_weight_byte;
++
+     integer ibuf_entry_index;
+     integer seq_req_ordinal, seq_expected_batch, seq_expected_ic;
+     integer seq_expected_kh, seq_expected_kw, seq_expected_mask;
+@@ -162,6 +241,7 @@ begin
+     expected_tiles = p_tiles * oc_blocks;
+     expected_ibuf_writes = 0;
+     expected_input_r_beats = 0;
++    e2e_meta_expected_rows = 0;
+     for (tile_y_i=0; tile_y_i<oh_v; tile_y_i=tile_y_i+pt_h) begin
+         tile_h_i = oh_v - tile_y_i;
+         if (tile_h_i > pt_h) tile_h_i = pt_h;
+@@ -172,6 +252,7 @@ begin
+             union_w_i = (tile_w_i-1)*stride_v + kw_v;
+             expected_ibuf_writes = expected_ibuf_writes +
+                                    2*union_h_i*union_w_i*ic_blocks;
++            e2e_meta_expected_rows += union_h_i*ic_blocks;
+             valid_spatial_i = 0;
+             for (union_y_i=0; union_y_i<union_h_i; union_y_i=union_y_i+1)
+                 for (union_x_i=0; union_x_i<union_w_i; union_x_i=union_x_i+1) begin
+@@ -187,6 +268,7 @@ begin
+         end
+     end
+     expected_ibuf_writes = expected_ibuf_writes * oc_blocks;
++    e2e_meta_expected_rows *= oc_blocks;
+     expected_input_r_beats = expected_input_r_beats * oc_blocks;
+     residency_active_expected = 0;
+     if ((residency_v != 0) && ((((ic_blocks + 1) / 2) * 8 * kh_v * kw_v) <= 256))
+@@ -291,6 +373,25 @@ begin
+     e2e_last_rw_overlap_count = 0;
+     e2e_last_compute_store_overlap_count = 0;
+     e2e_last_pp_store_overlap_count = 0;
++    e2e_last_pp_store_active_cycles = 0;
++    e2e_last_compute_store_active_cycles = 0;
++    e2e_last_load_compute_store_active_cycles = 0;
++    e2e_last_producer_wait_cycles = 0;
++    e2e_last_distinct_store_contexts = 0;
++    e2e_last_full_e2e_c2_tokens_checked = 0;
++    e2e_last_full_e2e_psums_checked = 0;
++    e2e_last_full_e2e_obuf_bytes_checked = 0;
++    e2e_last_full_e2e_store_beats_checked = 0;
++    e2e_last_int8_pos_extreme_hits = 0;
++    e2e_last_int8_neg_extreme_hits = 0;
++    e2e_last_weight_pos_extreme_hits = 0;
++    e2e_last_weight_neg_extreme_hits = 0;
++    e2e_last_pos_half_round_hits = 0;
++    e2e_last_neg_half_round_hits = 0;
++    e2e_last_pos_saturation_hits = 0;
++    e2e_last_neg_saturation_hits = 0;
++
++
+     e2e_last_full_obuf_wait_count = 0;
+     e2e_last_input_load_entries = 0;
+     e2e_last_weight_load_entries = 0;
+@@ -359,6 +460,37 @@ begin
+     compute_done_hist1 = 1'b0;
+     compute_done_hist2 = 1'b0;
+     prev_c3_final_commit = 1'b0;
++    pipe_prev_c0 = 0; pipe_prev_c1 = 0; pipe_prev_c2 = 0;
++    pipe_prev_clear = 0;
++    pipe_prev_c0_last = 0; pipe_prev_c1_last = 0; pipe_prev_c2_last = 0;
++    pipe_prev_c0_ic = '0; pipe_prev_c0_batch = '0;
++    pipe_prev_c0_pmask = '0; pipe_prev_c0_ocmask = '0;
++    pipe_prev_c1_ic = '0; pipe_prev_c1_batch = '0;
++    pipe_prev_c1_pmask = '0; pipe_prev_c1_ocmask = '0;
++    e2e_c2_req_ordinal = 0;
++    e2e_c3_req_ordinal = 0;
++    e2e_clear_prev = 0;
++    for (integer b=0;b<4;b++)
++        for (integer pp=0;pp<8;pp++)
++            for (integer oo=0;oo<8;oo++)
++                e2e_psum_shadow[b][pp][oo] = 32'sd0;
++    e2e_wbuf_row_ordinal = 0;
++    e2e_store_w_ordinal = 0;
++    e2e_store_beat_checked = 0;
++    e2e_ibuf_half_ordinal = 0;
++    e2e_meta_row_ordinal = 0;
++    e2e_bbuf_ordinal = 0;
++    e2e_meta_rows_checked = 0;
++    e2e_c1_req_ordinal = 0;
++    e2e_last_full_e2e_ibuf_halves_checked = 0;
++    e2e_last_full_e2e_wbuf_bytes_checked = 0;
++    for (integer bs=0; bs<8; bs++) e2e_ibuf_bank_count[bs]=0;
++
++    e2e_store_seen_previous = 0;
++    e2e_store_last_ocb = -1;
++    e2e_store_last_tile_y = -1;
++    e2e_store_last_tile_x = -1;
++
+     deterministic_stall_active = 1'b0;
+     deterministic_stall_done = 1'b0;
+     deterministic_stall_count = 0;
+@@ -584,13 +716,13 @@ begin
+ 
+         // Direct stage observability for the C0-C3 pipeline.  A completion
+         // while C0 or C1 is still active is architecturally early.
+-        if (dut.ibuf_rd_en) begin
++        if (dut.c0_valid) begin
+             e2e_last_c0_valid_cycles = e2e_last_c0_valid_cycles + 1;
+             c0_run = c0_run + 1;
+             if (c0_run > e2e_last_c0_max_run) e2e_last_c0_max_run = c0_run;
+             check1(dut.compute_done,1'b0,{test_id,".compute_not_done_during_C0"});
+         end else c0_run = 0;
+-        if (dut.ibuf_rd_valid) begin
++        if (dut.c1_valid) begin
+             e2e_last_c1_valid_cycles = e2e_last_c1_valid_cycles + 1;
+             c1_run = c1_run + 1;
+             if (c1_run > e2e_last_c1_max_run) e2e_last_c1_max_run = c1_run;
+@@ -598,6 +730,9 @@ begin
+         end else c1_run = 0;
+         if (dut.c2_valid) begin
+             e2e_last_c2_valid_cycles = e2e_last_c2_valid_cycles + 1;
++            if ((test_id == "V4.36" || test_id == "V4.37") && dut.c2_last)
++                check1(dut.compute_done,1'b0,
++                       {test_id,".C2_last_does_not_finish_compute"});
+             c2_run = c2_run + 1;
+             if (c2_run > e2e_last_c2_max_run) e2e_last_c2_max_run = c2_run;
+         end else c2_run = 0;
+@@ -607,6 +742,344 @@ begin
+             if (c3_run > e2e_last_c3_max_run) e2e_last_c3_max_run = c3_run;
+         end else c3_run = 0;
+ 
++        // PIPELINE TOKEN CHECKER. These are stable post-NBA observations at
++        // successive negedges; no force, no dependency on final Store.
++        if ((test_id == "V4.36") || (test_id == "V4.37") ||
++            (test_id == "V4.40") || (observation_scope_v == 0)) begin
++            check1(dut.c1_valid,pipe_prev_c0,
++                   {test_id,".PIPE.C0_to_C1_valid"});
++            check1(dut.c2_valid,pipe_prev_c1,
++                   {test_id,".PIPE.C1_to_C2_valid"});
++            check1(dut.c3_commit_valid,(pipe_prev_c2 && !pipe_prev_clear),
++                   {test_id,".PIPE.C2_to_C3_valid"});
++            if (dut.c1_valid) begin
++                check32({29'd0,dut.c1_ic_idx},{29'd0,pipe_prev_c0_ic},
++                        {test_id,".PIPE.C1_IC_context"});
++                check32({30'd0,dut.c1_p_batch_idx},{30'd0,pipe_prev_c0_batch},
++                        {test_id,".PIPE.C1_batch_context"});
++                check32({24'd0,dut.c1_p_valid_mask},{24'd0,pipe_prev_c0_pmask},
++                        {test_id,".PIPE.C1_Pmask_context"});
++                check32({24'd0,dut.c1_oc_valid_mask},{24'd0,pipe_prev_c0_ocmask},
++                        {test_id,".PIPE.C1_OCmask_context"});
++                check1(dut.c1_last,pipe_prev_c0_last,{test_id,".PIPE.C1_last"});
++            end
++            if (dut.c2_valid) begin
++                check32({30'd0,dut.c2_p_batch_idx},{30'd0,pipe_prev_c1_batch},
++                        {test_id,".PIPE.C2_batch_context"});
++                check32({24'd0,dut.c2_p_valid_mask},{24'd0,pipe_prev_c1_pmask},
++                        {test_id,".PIPE.C2_Pmask_context"});
++                check32({24'd0,dut.c2_oc_valid_mask},{24'd0,pipe_prev_c1_ocmask},
++                        {test_id,".PIPE.C2_OCmask_context"});
++                check1(dut.c2_last,pipe_prev_c1_last,{test_id,".PIPE.C2_last"});
++            end
++            if (dut.c3_commit_valid)
++                check1(dut.c3_last_commit,pipe_prev_c2_last,
++                       {test_id,".PIPE.C3_last"});
++            pipe_prev_c0 = dut.c0_valid;
++            pipe_prev_c1 = dut.c1_valid;
++            pipe_prev_c2 = dut.c2_valid;
++            pipe_prev_clear = dut.psum_clear_start;
++            pipe_prev_c0_last = dut.c0_last;
++            pipe_prev_c1_last = dut.c1_last;
++            pipe_prev_c2_last = dut.c2_last;
++            if (dut.c0_valid) begin
++                pipe_prev_c0_ic = dut.c0_ic_idx;
++                pipe_prev_c0_batch = dut.c0_p_batch_idx;
++                pipe_prev_c0_pmask = dut.c0_p_valid_mask;
++                pipe_prev_c0_ocmask = dut.c0_oc_valid_mask;
++            end
++            if (dut.c1_valid) begin
++                pipe_prev_c1_ic = dut.c1_ic_idx;
++                pipe_prev_c1_batch = dut.c1_p_batch_idx;
++                pipe_prev_c1_pmask = dut.c1_p_valid_mask;
++                pipe_prev_c1_ocmask = dut.c1_oc_valid_mask;
++            end
++        end
++
++        // V4.40's stage token counts/max-runs are checked by the testcase.
++        // Each active C2 operand uses a distinct independent IC/P/OC value.
++        if (test_id == "V4.40" && dut.c0_valid) begin
++            check1(e2e_last_c0_valid_cycles <= 8,1'b1,
++                   {test_id,".PIPE.no_extra_C0_token"});
++            check32({29'd0,dut.c0_ic_idx},e2e_last_c0_valid_cycles-1,
++                    {test_id,".PIPE.C0_IC_sequence"});
++            check1(dut.c0_last,(e2e_last_c0_valid_cycles == 8),
++                   {test_id,".PIPE.C0_last_only_on_final"});
++            check32({24'd0,dut.c0_p_valid_mask},32'hFF,
++                    {test_id,".PIPE.C0_full_Pmask"});
++            check32({24'd0,dut.c0_oc_valid_mask},32'hFF,
++                    {test_id,".PIPE.C0_full_OCmask"});
++        end
++        if (test_id == "V4.40" && dut.c2_valid) begin
++            for (integer pchk=0; pchk<8; pchk++)
++                check32({24'd0,dut.c2_input[pchk]},
++                        {24'd0,tb_input_pattern(0,pchk,
++                            e2e_last_c2_valid_cycles-1,9040)},
++                        $sformatf("%s.PIPE.C2_input_ic%0d_p%0d",
++                            test_id,e2e_last_c2_valid_cycles-1,pchk));
++            for (integer ochk=0; ochk<8; ochk++)
++                check32({24'd0,dut.c2_weight[ochk]},
++                        {24'd0,tb_weight_pattern(e2e_last_c2_valid_cycles-1,
++                            0,0,ochk,9040)},
++                        $sformatf("%s.PIPE.C2_weight_ic%0d_oc%0d",
++                            test_id,e2e_last_c2_valid_cycles-1,ochk));
++        end
++
++        // C3 MAC commit: compare the *actual PE accumulator register* to
++        // an independent per-(P batch, PE row, OC) rolling INT32 model.
++        // The monitor samples at negedge, after the commit posedge/NBA.
++        // A sampled PSUM clear takes effect at the following posedge.
++        if (observation_scope_v == 0) begin
++            if (e2e_clear_prev) begin
++                for (integer bb=0;bb<4;bb++)
++                    for (integer pp=0;pp<8;pp++)
++                        for (integer oo=0;oo<8;oo++) begin
++                            e2e_psum_shadow[bb][pp][oo] = 32'sd0;
++                            check32(e2e_pe_psum_probe[bb][pp][oo],32'd0,
++                                $sformatf("%s.DATA.PSUM_CLEAR.b%0d.p%0d.oc%0d",
++                                          test_id,bb,pp,oo));
++                        end
++            end
++            if (dut.c3_commit_valid) begin
++                e2e_c3_cb = (e2e_last_compute_launches-1)%ic_blocks;
++                e2e_c3_tile_ord = (e2e_last_compute_launches-1)/ic_blocks;
++                e2e_c3_ocb = e2e_c3_tile_ord/p_tiles;
++                e2e_c3_tile_ord = e2e_c3_tile_ord%p_tiles;
++                e2e_c3_tile_y = (e2e_c3_tile_ord/tiles_w)*pt_h;
++                e2e_c3_tile_x = (e2e_c3_tile_ord%tiles_w)*pt_w;
++                e2e_c3_tile_h = oh_v-e2e_c3_tile_y;
++                if (e2e_c3_tile_h>pt_h) e2e_c3_tile_h=pt_h;
++                e2e_c3_tile_w = ow_v-e2e_c3_tile_x;
++                if (e2e_c3_tile_w>pt_w) e2e_c3_tile_w=pt_w;
++                e2e_c3_batch = e2e_c3_req_ordinal/(8*kh_v*kw_v);
++                e2e_c3_ic = e2e_c3_cb*8+
++                    (e2e_c3_req_ordinal/(kh_v*kw_v))%8;
++                e2e_c3_ky = (e2e_c3_req_ordinal/kw_v)%kh_v;
++                e2e_c3_kx = e2e_c3_req_ordinal%kw_v;
++                check1(e2e_c3_batch<4,1'b1,
++                       {test_id,".DATA.C3_batch_in_range"});
++                if (e2e_c3_batch<4) begin
++                    for (integer pp=0;pp<8;pp++) begin
++                        e2e_c3_global_p = e2e_c3_batch*8+pp;
++                        e2e_c3_input = 0;
++                        if (e2e_c3_global_p<e2e_c3_tile_h*e2e_c3_tile_w &&
++                            e2e_c3_ic<cin_v) begin
++                            e2e_c3_input_y =
++                                (e2e_c3_tile_y + e2e_c3_global_p/e2e_c3_tile_w)*
++                                stride_v-pad_v+e2e_c3_ky;
++                            e2e_c3_input_x =
++                                (e2e_c3_tile_x + e2e_c3_global_p%e2e_c3_tile_w)*
++                                stride_v-pad_v+e2e_c3_kx;
++                            if (e2e_c3_input_y>=0 && e2e_c3_input_y<ih_v &&
++                                e2e_c3_input_x>=0 && e2e_c3_input_x<iw_v)
++                                e2e_c3_input = tb_input_pattern(
++                                    e2e_c3_input_y,e2e_c3_input_x,e2e_c3_ic,seed_v);
++                        end
++                        for (integer oo=0;oo<8;oo++) begin
++                            // Inactive IC/P/OC lanes must leave the accumulator
++                            // unchanged; compare those lanes too.
++                            if (e2e_c3_global_p<e2e_c3_tile_h*e2e_c3_tile_w &&
++                                e2e_c3_ic<cin_v && e2e_c3_ocb*8+oo<cout_v) begin
++                                e2e_c3_weight = tb_weight_pattern(e2e_c3_ic,
++                                    e2e_c3_ky,e2e_c3_kx,e2e_c3_ocb*8+oo,seed_v);
++                                e2e_psum_shadow[e2e_c3_batch][pp][oo] +=
++                                    $signed(e2e_c3_input)*$signed(e2e_c3_weight);
++                            end
++                            check32(e2e_pe_psum_probe[e2e_c3_batch][pp][oo],
++                                    e2e_psum_shadow[e2e_c3_batch][pp][oo],
++                                $sformatf("%s.DATA.C3_PSUM.cb%0d.ic%0d.ky%0d.kx%0d.b%0d.p%0d.oc%0d",
++                                    test_id,e2e_c3_cb,e2e_c3_ic,
++                                    e2e_c3_ky,e2e_c3_kx,e2e_c3_batch,pp,oo));
++                        end
++                    end
++                end
++                e2e_c3_req_ordinal++;
++            end
++            e2e_clear_prev = dut.psum_clear_start;
++        end
++
++        // FULL E2E C1 SRAM-return scoreboard. Compute the expected
++        // 32-bit physical IBUF word and 8-bit WBUF bytes from original
++        // DSRAM patterns. Read-data comparison happens one stage before C2.
++        if (observation_scope_v == 0 && dut.c1_valid) begin
++            e2e_c1_cb = (e2e_last_compute_launches-1)%ic_blocks;
++            e2e_c1_tile_ord = (e2e_last_compute_launches-1)/ic_blocks;
++            e2e_c1_ocb = e2e_c1_tile_ord/p_tiles;
++            e2e_c1_tile_ord = e2e_c1_tile_ord%p_tiles;
++            e2e_c1_tile_y = (e2e_c1_tile_ord/tiles_w)*pt_h;
++            e2e_c1_tile_x = (e2e_c1_tile_ord%tiles_w)*pt_w;
++            e2e_c1_tile_h = oh_v-e2e_c1_tile_y;
++            if (e2e_c1_tile_h>pt_h) e2e_c1_tile_h=pt_h;
++            e2e_c1_tile_w = ow_v-e2e_c1_tile_x;
++            if (e2e_c1_tile_w>pt_w) e2e_c1_tile_w=pt_w;
++            e2e_c1_pbatch = e2e_c1_req_ordinal/(8*kh_v*kw_v);
++            e2e_c1_local_ic = (e2e_c1_req_ordinal/(kh_v*kw_v))%8;
++            e2e_c1_ky = (e2e_c1_req_ordinal/kw_v)%kh_v;
++            e2e_c1_kx = e2e_c1_req_ordinal%kw_v;
++            e2e_c1_global_ic = e2e_c1_cb*8+e2e_c1_local_ic;
++            for (integer pc=0; pc<8; pc++) begin
++                e2e_c1_p = e2e_c1_pbatch*8+pc;
++                if (e2e_c1_p<e2e_c1_tile_h*e2e_c1_tile_w &&
++                    e2e_c1_global_ic<cin_v) begin
++                    e2e_c1_iy = (e2e_c1_tile_y+e2e_c1_p/e2e_c1_tile_w)*stride_v-pad_v+e2e_c1_ky;
++                    e2e_c1_ix = (e2e_c1_tile_x+e2e_c1_p%e2e_c1_tile_w)*stride_v-pad_v+e2e_c1_kx;
++                    e2e_c1_expected_word = 0;
++                    for (integer bb=0; bb<4; bb++) begin
++                        e2e_expected_ic = e2e_c1_cb*8+(e2e_c1_local_ic/4)*4+bb;
++                        e2e_expected_byte = 0;
++                        if (e2e_expected_ic<cin_v &&
++                            e2e_c1_iy>=0 && e2e_c1_iy<ih_v &&
++                            e2e_c1_ix>=0 && e2e_c1_ix<iw_v)
++                            e2e_expected_byte = tb_input_pattern(
++                                e2e_c1_iy,e2e_c1_ix,e2e_expected_ic,seed_v);
++                        e2e_c1_expected_word |= (e2e_expected_byte&255)<<(bb*8);
++                    end
++                    e2e_ibuf_expect_bank =
++                        (((e2e_c1_p/e2e_c1_tile_w)*stride_v+e2e_c1_ky)/stride_v *
++                         e2e_c1_tile_w +
++                         ((e2e_c1_p%e2e_c1_tile_w)*stride_v+e2e_c1_kx)/stride_v) % 8;
++                    check32({29'd0,dut.c1_lane_to_bank[pc]},e2e_ibuf_expect_bank,
++                            $sformatf("%s.DATA.C1_bank.p%0d",test_id,e2e_c1_p));
++                    check32(dut.c1_ibuf_data[e2e_ibuf_expect_bank],
++                            e2e_c1_expected_word,
++                            $sformatf("%s.DATA.C1_IBUF.cb%0d.ic%0d.p%0d",
++                                test_id,e2e_c1_cb,e2e_c1_global_ic,e2e_c1_p));
++                end
++            end
++            for (integer ocx=0; ocx<8; ocx++) begin
++                e2e_expected_oc = e2e_c1_ocb*8+ocx;
++                if (e2e_c1_global_ic<cin_v && e2e_expected_oc<cout_v) begin
++                    e2e_expected_weight_byte = tb_weight_pattern(e2e_c1_global_ic,
++                        e2e_c1_ky,e2e_c1_kx,e2e_expected_oc,seed_v);
++                    check32({24'd0,dut.c1_wbuf_data[ocx]},
++                            {24'd0,e2e_expected_weight_byte},
++                            $sformatf("%s.DATA.C1_WBUF.cb%0d.ic%0d.oc%0d",
++                                test_id,e2e_c1_cb,e2e_c1_global_ic,e2e_expected_oc));
++                end
++            end
++            e2e_c1_req_ordinal++;
++        end
++
++        // FULL E2E: each C2 operand is checked against independently
++        // generated Input/Weight patterns, not against DUT SRAM write data.
++        // C2 token ordinal is per Compute launch (IC/KH/KW/P batch order).
++        if ((observation_scope_v == 0) && dut.c2_valid) begin
++            e2e_expected_cb = (e2e_last_compute_launches - 1) % ic_blocks;
++            e2e_expected_tile = (e2e_last_compute_launches - 1) / ic_blocks;
++            e2e_expected_ocb = e2e_expected_tile / p_tiles;
++            e2e_expected_tile = e2e_expected_tile % p_tiles;
++            e2e_expected_tile_y = (e2e_expected_tile / tiles_w) * pt_h;
++            e2e_expected_tile_x = (e2e_expected_tile % tiles_w) * pt_w;
++            e2e_expected_local_h = oh_v - e2e_expected_tile_y;
++            if (e2e_expected_local_h > pt_h) e2e_expected_local_h = pt_h;
++            e2e_expected_local_w = ow_v - e2e_expected_tile_x;
++            if (e2e_expected_local_w > pt_w) e2e_expected_local_w = pt_w;
++            e2e_expected_pbatch = e2e_c2_req_ordinal / (8*kh_v*kw_v);
++            e2e_expected_ic_lane = (e2e_c2_req_ordinal/(kh_v*kw_v)) % 8;
++            e2e_expected_ky = (e2e_c2_req_ordinal/kw_v) % kh_v;
++            e2e_expected_kx = e2e_c2_req_ordinal % kw_v;
++            e2e_expected_ic = e2e_expected_cb*8 + e2e_expected_ic_lane;
++            check32({30'd0,dut.c2_p_batch_idx},e2e_expected_pbatch,
++                    {test_id,".DATA.C2_batch"});
++            for (integer pc=0; pc<8; pc++) begin
++                e2e_expected_p = e2e_expected_pbatch*8 + pc;
++                if (e2e_expected_p < e2e_expected_local_h*e2e_expected_local_w &&
++                    e2e_expected_ic < cin_v) begin
++                    e2e_expected_iy = (e2e_expected_tile_y +
++                        e2e_expected_p/e2e_expected_local_w)*stride_v - pad_v + e2e_expected_ky;
++                    e2e_expected_ix = (e2e_expected_tile_x +
++                        e2e_expected_p%e2e_expected_local_w)*stride_v - pad_v + e2e_expected_kx;
++                    e2e_expected_byte = 0;
++                    if (e2e_expected_iy >= 0 && e2e_expected_iy < ih_v &&
++                        e2e_expected_ix >= 0 && e2e_expected_ix < iw_v)
++                        e2e_expected_byte = tb_input_pattern(e2e_expected_iy,
++                            e2e_expected_ix,e2e_expected_ic,seed_v);
++                    if (seed_v>=1700 && seed_v<1800) begin
++                        if (e2e_expected_byte[7:0] == 8'h7F)
++                            e2e_last_int8_pos_extreme_hits++;
++                        if (e2e_expected_byte[7:0] == 8'h80)
++                            e2e_last_int8_neg_extreme_hits++;
++                    end
++                    check32({24'd0,dut.c2_input[pc]},
++                            {24'd0,e2e_expected_byte[7:0]},
++                            $sformatf("%s.DATA.C2_INPUT.cb%0d.ic%0d.ky%0d.kx%0d.p%0d",
++                                test_id,e2e_expected_cb,e2e_expected_ic,
++                                e2e_expected_ky,e2e_expected_kx,e2e_expected_p));
++                end
++            end
++            for (integer ocx=0; ocx<8; ocx++) begin
++                e2e_expected_oc = e2e_expected_ocb*8 + ocx;
++                if ((e2e_expected_ic < cin_v) && (e2e_expected_oc < cout_v)) begin
++                    e2e_expected_weight_byte = tb_weight_pattern(e2e_expected_ic,
++                        e2e_expected_ky,e2e_expected_kx,e2e_expected_oc,seed_v);
++                    if (seed_v>=1700 && seed_v<1800) begin
++                        if (e2e_expected_weight_byte == 8'h7F)
++                            e2e_last_weight_pos_extreme_hits++;
++                        if (e2e_expected_weight_byte == 8'h80)
++                            e2e_last_weight_neg_extreme_hits++;
++                    end
++                    check32({24'd0,dut.c2_weight[ocx]},
++                            {24'd0,e2e_expected_weight_byte},
++                            $sformatf("%s.DATA.C2_WEIGHT.cb%0d.ic%0d.ky%0d.kx%0d.oc%0d",
++                                test_id,e2e_expected_cb,e2e_expected_ic,
++                                e2e_expected_ky,e2e_expected_kx,e2e_expected_oc));
++                end
++            end
++            e2e_c2_req_ordinal++;
++            e2e_last_full_e2e_c2_tokens_checked++;
++        end
++
++        // FULL E2E IBUF load scoreboard. Derive physical bank/row and
++        // data directly from the independent (tile,union,IC,half) ordinal.
++        // No DUT address/counter is used as the expected address.
++        if (observation_scope_v == 0 && dut.ibuf_we) begin
++            e2e_ibuf_tile_ord = (e2e_last_input_load_entries-1)/ic_blocks;
++            e2e_ibuf_icb = (e2e_last_input_load_entries-1)%ic_blocks;
++            e2e_ibuf_tile_ord = e2e_ibuf_tile_ord % p_tiles;
++            e2e_ibuf_tile_y = (e2e_ibuf_tile_ord/tiles_w)*pt_h;
++            e2e_ibuf_tile_x = (e2e_ibuf_tile_ord%tiles_w)*pt_w;
++            e2e_ibuf_local_h = oh_v-e2e_ibuf_tile_y;
++            if (e2e_ibuf_local_h>pt_h) e2e_ibuf_local_h=pt_h;
++            e2e_ibuf_local_w = ow_v-e2e_ibuf_tile_x;
++            if (e2e_ibuf_local_w>pt_w) e2e_ibuf_local_w=pt_w;
++            e2e_ibuf_union_h = (e2e_ibuf_local_h-1)*stride_v+kh_v;
++            e2e_ibuf_union_w = (e2e_ibuf_local_w-1)*stride_v+kw_v;
++            e2e_ibuf_entry_ordinal = e2e_ibuf_half_ordinal/2;
++            e2e_ibuf_half = e2e_ibuf_half_ordinal%2;
++            e2e_ibuf_union_y = e2e_ibuf_entry_ordinal/e2e_ibuf_union_w;
++            e2e_ibuf_union_x = e2e_ibuf_entry_ordinal%e2e_ibuf_union_w;
++            e2e_ibuf_expect_bank = ((e2e_ibuf_union_y/stride_v)*
++                e2e_ibuf_local_w + e2e_ibuf_union_x/stride_v)%8;
++            e2e_ibuf_expect_addr = e2e_ibuf_bank_count[e2e_ibuf_expect_bank]*2+
++                                    e2e_ibuf_half;
++            e2e_ibuf_input_y = e2e_ibuf_tile_y*stride_v-pad_v+e2e_ibuf_union_y;
++            e2e_ibuf_input_x = e2e_ibuf_tile_x*stride_v-pad_v+e2e_ibuf_union_x;
++            e2e_ibuf_expect_word = 0;
++            for (integer bb=0; bb<4; bb++) begin
++                e2e_expected_ic = e2e_ibuf_icb*8 + e2e_ibuf_half*4 + bb;
++                e2e_expected_byte = 0;
++                if (e2e_expected_ic < cin_v &&
++                    e2e_ibuf_input_y>=0 && e2e_ibuf_input_y<ih_v &&
++                    e2e_ibuf_input_x>=0 && e2e_ibuf_input_x<iw_v)
++                    e2e_expected_byte = tb_input_pattern(e2e_ibuf_input_y,
++                        e2e_ibuf_input_x,e2e_expected_ic,seed_v);
++                e2e_ibuf_expect_word |= (e2e_expected_byte&255) << (8*bb);
++            end
++            check32({29'd0,dut.load_ibuf_dst_bank},e2e_ibuf_expect_bank,
++                $sformatf("%s.DATA.IBUF_bank.entry%0d",test_id,e2e_ibuf_entry_ordinal));
++            check32({26'd0,dut.ibuf_waddr},e2e_ibuf_expect_addr,
++                $sformatf("%s.DATA.IBUF_addr.entry%0d.half%0d",test_id,
++                    e2e_ibuf_entry_ordinal,e2e_ibuf_half));
++            check32(dut.ibuf_wdata,e2e_ibuf_expect_word,
++                $sformatf("%s.DATA.IBUF_data.tile%0d.cb%0d.union(%0d,%0d).half%0d",
++                    test_id,e2e_ibuf_tile_ord,e2e_ibuf_icb,
++                    e2e_ibuf_union_y,e2e_ibuf_union_x,e2e_ibuf_half));
++            if (e2e_ibuf_half != 0)
++                e2e_ibuf_bank_count[e2e_ibuf_expect_bank]++;
++            e2e_ibuf_half_ordinal++;
++            e2e_last_full_e2e_ibuf_halves_checked++;
++        end
++
+         if (dut.ibuf_we) begin
+             e2e_last_ibuf_writes = e2e_last_ibuf_writes + 1;
+             ibuf_entry_index = (e2e_last_ibuf_writes-1) >> 1;
+@@ -649,6 +1122,62 @@ begin
+         end
+         if ((mem_rvalid && mem_rready) && (dut.u_npu_mem_engine.rd_cmd_q == 2'd2))
+             e2e_last_input_r_beats = e2e_last_input_r_beats + 1;
++        if ((observation_scope_v == 0) && mem_wvalid) begin
++            check1(store_ctx_active,1'b1,{test_id,".DATA.W_during_store"});
++            if (!e2e_store_beat_checked) begin
++                e2e_expected_store_row = e2e_store_w_ordinal/(e2e_store_tile_w*2);
++                e2e_expected_store_col = (e2e_store_w_ordinal/2)%e2e_store_tile_w;
++                e2e_expected_word = 0;
++                e2e_expected_strb = 0;
++                for (integer byteidx=0; byteidx<4; byteidx++) begin
++                    e2e_expected_oc = e2e_store_ocb*8 +
++                        (e2e_store_w_ordinal%2)*4+byteidx;
++                    e2e_expected_byte = 0;
++                    if (e2e_expected_oc < cout_v) begin
++                        e2e_expected_strb |= (1 << byteidx);
++                        e2e_expected_sum = 0;
++                        for (integer ics=0; ics<cin_v; ics++)
++                            for (integer kys=0; kys<kh_v; kys++)
++                                for (integer kxs=0; kxs<kw_v; kxs++) begin
++                                    e2e_expected_iy = (e2e_store_tile_y+e2e_expected_store_row)*stride_v-pad_v+kys;
++                                    e2e_expected_ix = (e2e_store_tile_x+e2e_expected_store_col)*stride_v-pad_v+kxs;
++                                    if (e2e_expected_iy>=0 && e2e_expected_iy<ih_v &&
++                                        e2e_expected_ix>=0 && e2e_expected_ix<iw_v)
++                                        e2e_expected_sum +=
++                                            tb_input_pattern(e2e_expected_iy,e2e_expected_ix,ics,seed_v)*
++                                            tb_weight_pattern(ics,kys,kxs,e2e_expected_oc,seed_v);
++                                end
++                        e2e_expected_bias = 0;
++                        if (seed_v>=1700 && seed_v<1800)
++                            e2e_expected_bias = (e2e_expected_oc&1) ?
++                                32'sh8000_0000 : 32'sh7FFF_FFFF;
++                        else if (seed_v>=1800 && seed_v<1900)
++                            e2e_expected_bias = 191;
++                        else if (seed_v>=1900 && seed_v<2000)
++                            e2e_expected_bias = -192;
++                        e2e_expected_byte = tb_requant_ref(e2e_expected_sum,
++                            e2e_expected_bias,requant_mul_v,requant_shift_v);
++                    end
++                    e2e_expected_word |= ((e2e_expected_byte & 255) << (byteidx*8));
++                end
++                check32({28'd0,mem_wstrb},e2e_expected_strb,
++                        $sformatf("%s.DATA.STORE_STRB.beat%0d",test_id,e2e_store_w_ordinal));
++                check32(mem_wdata,e2e_expected_word,
++                        $sformatf("%s.DATA.STORE_WDATA.tile%0d.row%0d.col%0d.half%0d",
++                            test_id,store_ordinal-1,e2e_expected_store_row,
++                            e2e_expected_store_col,e2e_store_w_ordinal%2));
++                check1(mem_wlast,
++                       ((e2e_store_w_ordinal%(e2e_store_tile_w*2)) ==
++                            e2e_store_tile_w*2-1),
++                       {test_id,".DATA.STORE_WLAST"});
++                e2e_store_beat_checked = 1;
++            end
++            if (mem_wready) begin
++                e2e_store_w_ordinal++;
++                e2e_last_full_e2e_store_beats_checked++;
++                e2e_store_beat_checked = 0;
++            end
++        end
+         if (mem_wvalid && mem_wready)
+             e2e_last_w_beats = e2e_last_w_beats + 1;
+         if (dut.wbuf_we) begin
+@@ -660,11 +1189,106 @@ begin
+             e2e_last_wbuf_write_set_mask[dut.wbuf_wbank] = 1'b1;
+             check32({24'd0,dut.wbuf_bank_we},32'h0000_00FF,
+                     {test_id,".wbuf_bank_enable_matches_oc_mask"});
++            if (observation_scope_v == 0) begin
++                if (residency_active_expected != 0) begin
++                    e2e_wbuf_ocb = (e2e_last_weight_load_entries-1) / ic_blocks;
++                    e2e_wbuf_cb = (e2e_last_weight_load_entries-1) % ic_blocks;
++                end else begin
++                    e2e_wbuf_ocb = (e2e_last_weight_load_entries-1) /
++                                     (p_tiles*ic_blocks);
++                    e2e_wbuf_cb = (e2e_last_weight_load_entries-1) % ic_blocks;
++                end
++                // Independent residency slot and physical Ping/Pong mapping.
++                check32({31'd0,dut.wbuf_wbank},e2e_wbuf_cb%2,
++                        {test_id,".DATA.WBUF_write_set"});
++                check32({24'd0,dut.wbuf_waddr},
++                        e2e_wbuf_row_ordinal +
++                            ((residency_active_expected != 0) ?
++                              (e2e_wbuf_cb/2)*8*kh_v*kw_v : 0),
++                        {test_id,".DATA.WBUF_physical_row"});
++                e2e_expected_ic_lane = e2e_wbuf_row_ordinal / (kh_v*kw_v);
++                e2e_expected_ky = (e2e_wbuf_row_ordinal / kw_v) % kh_v;
++                e2e_expected_kx = e2e_wbuf_row_ordinal % kw_v;
++                for (integer ocw=0; ocw<8; ocw++) begin
++                    e2e_expected_ic = e2e_wbuf_cb*8+e2e_expected_ic_lane;
++                    e2e_expected_oc = e2e_wbuf_ocb*8+ocw;
++                    e2e_expected_weight_byte = 0;
++                    if (e2e_expected_ic < cin_v && e2e_expected_oc < cout_v)
++                        e2e_expected_weight_byte = tb_weight_pattern(
++                            e2e_expected_ic,e2e_expected_ky,e2e_expected_kx,
++                            e2e_expected_oc,seed_v);
++                    check32({24'd0,dut.wbuf_wdata[ocw]},
++                            {24'd0,e2e_expected_weight_byte},
++                            $sformatf("%s.DATA.WBUF.cb%0d.row%0d.oc%0d",
++                                test_id,e2e_wbuf_cb,e2e_wbuf_row_ordinal,
++                                e2e_expected_oc));
++                end
++                e2e_last_full_e2e_wbuf_bytes_checked += 8;
++                e2e_wbuf_row_ordinal++;
++            end
+             e2e_last_wbuf_writes = e2e_last_wbuf_writes + 1;
+         end
+         if (dut.wbuf_rd_en)
+             e2e_last_wbuf_read_set_mask[dut.wbuf_rd_pp] = 1'b1;
+-        if (dut.bbuf_we) e2e_last_bbuf_writes = e2e_last_bbuf_writes + 1;
++        if (dut.bbuf_we) begin
++            e2e_last_bbuf_writes = e2e_last_bbuf_writes + 1;
++            if (observation_scope_v == 0) begin
++                check1(e2e_bbuf_ordinal < cout_v,1'b1,
++                       {test_id,".DATA.BBUF_no_extra_lane"});
++                check32({29'd0,dut.bbuf_waddr},e2e_bbuf_ordinal%8,
++                        {test_id,".DATA.BBUF_lane"});
++                e2e_expected_bias = 0;
++                if (seed_v>=1700 && seed_v<1800)
++                    e2e_expected_bias = (e2e_bbuf_ordinal&1) ?
++                        32'sh8000_0000 : 32'sh7FFF_FFFF;
++                else if (seed_v>=1800 && seed_v<1900)
++                    e2e_expected_bias = 191;
++                else if (seed_v>=1900 && seed_v<2000)
++                    e2e_expected_bias = -192;
++                check32(dut.bbuf_wdata,e2e_expected_bias,
++                        $sformatf("%s.DATA.BBUF_OC%0d",test_id,e2e_bbuf_ordinal));
++                e2e_bbuf_ordinal++;
++            end
++        end
++        // Row-base metadata is stored before the first word of each union row.
++        // Recompute prior bank occupancy from the tile/union coordinates,
++        // not from DUT load_ibuf_bank_count or its metadata output.
++        if (observation_scope_v == 0 && dut.ibuf_meta_we) begin
++            e2e_ibuf_tile_ord = (e2e_last_input_load_entries-1)/ic_blocks;
++            e2e_ibuf_tile_ord = e2e_ibuf_tile_ord%p_tiles;
++            e2e_ibuf_tile_y = (e2e_ibuf_tile_ord/tiles_w)*pt_h;
++            e2e_ibuf_tile_x = (e2e_ibuf_tile_ord%tiles_w)*pt_w;
++            e2e_ibuf_local_h = oh_v-e2e_ibuf_tile_y;
++            if (e2e_ibuf_local_h>pt_h) e2e_ibuf_local_h=pt_h;
++            e2e_ibuf_local_w = ow_v-e2e_ibuf_tile_x;
++            if (e2e_ibuf_local_w>pt_w) e2e_ibuf_local_w=pt_w;
++            e2e_ibuf_union_h = (e2e_ibuf_local_h-1)*stride_v+kh_v;
++            e2e_ibuf_union_w = (e2e_ibuf_local_w-1)*stride_v+kw_v;
++            check1(e2e_meta_row_ordinal < e2e_ibuf_union_h,1'b1,
++                   {test_id,".DATA.IBUF_meta_no_extra_row"});
++            check32({25'd0,dut.ibuf_meta_wih},e2e_meta_row_ordinal,
++                    {test_id,".DATA.IBUF_meta_row"});
++            for (integer bm=0; bm<8; bm++) begin
++                e2e_meta_expected_count = 0;
++                for (e2e_meta_prev_row=0;
++                     e2e_meta_prev_row<e2e_meta_row_ordinal;
++                     e2e_meta_prev_row++) begin
++                    for (e2e_meta_prev_col=0;
++                         e2e_meta_prev_col<e2e_ibuf_union_w;
++                         e2e_meta_prev_col++) begin
++                        e2e_meta_bank =
++                            ((e2e_meta_prev_row/stride_v)*e2e_ibuf_local_w+
++                             (e2e_meta_prev_col/stride_v))%8;
++                        if (e2e_meta_bank==bm) e2e_meta_expected_count++;
++                    end
++                end
++                check32({26'd0,dut.ibuf_meta_wbase[bm]},e2e_meta_expected_count,
++                        $sformatf("%s.DATA.IBUF_meta_bank%0d_row%0d",
++                                  test_id,bm,e2e_meta_row_ordinal));
++            end
++            e2e_meta_row_ordinal++;
++            e2e_meta_rows_checked++;
++        end
+         if (dut.obuf_we) begin
+             check1(pp_entry_ordinal < pp_active_p_count,1'b1,
+                    {test_id,".no_extra_postprocess_P"});
+@@ -674,6 +1298,72 @@ begin
+                     {test_id,".postprocess_lane_at_write"});
+             check32({27'd0,dut.obuf_waddr},pp_entry_ordinal,
+                     {test_id,".postprocess_obuf_addr_at_write"});
++            if (observation_scope_v == 0) begin
++                // The Postprocess position comes from the independent store
++                // tile ordinal; use TB convolution reference, not PE PSUM.
++                e2e_expected_tile = (e2e_last_postprocess_entries-1) % p_tiles;
++                e2e_expected_ocb = (e2e_last_postprocess_entries-1) / p_tiles;
++                e2e_expected_tile_y = (e2e_expected_tile/tiles_w)*pt_h;
++                e2e_expected_tile_x = (e2e_expected_tile%tiles_w)*pt_w;
++                e2e_expected_local_w = ow_v-e2e_expected_tile_x;
++                if (e2e_expected_local_w > pt_w) e2e_expected_local_w=pt_w;
++                e2e_expected_iy = e2e_expected_tile_y + pp_entry_ordinal/e2e_expected_local_w;
++                e2e_expected_ix = e2e_expected_tile_x + pp_entry_ordinal%e2e_expected_local_w;
++                for (integer ocp=0; ocp<8; ocp++) begin
++                    e2e_expected_oc = e2e_expected_ocb*8+ocp;
++                    e2e_expected_sum = 0;
++                    e2e_expected_bias = 0;
++                    e2e_expected_byte = 0;
++                    if (e2e_expected_oc < cout_v) begin
++                        for (integer icp=0; icp<cin_v; icp++)
++                            for (integer kyp=0; kyp<kh_v; kyp++)
++                                for (integer kxp=0; kxp<kw_v; kxp++) begin
++                                    e2e_expected_iy = (e2e_expected_tile_y +
++                                        pp_entry_ordinal/e2e_expected_local_w)*stride_v-pad_v+kyp;
++                                    e2e_expected_ix = (e2e_expected_tile_x +
++                                        pp_entry_ordinal%e2e_expected_local_w)*stride_v-pad_v+kxp;
++                                    if (e2e_expected_iy >= 0 && e2e_expected_iy < ih_v &&
++                                        e2e_expected_ix >= 0 && e2e_expected_ix < iw_v)
++                                        e2e_expected_sum +=
++                                            tb_input_pattern(e2e_expected_iy,e2e_expected_ix,
++                                                icp,seed_v)*
++                                            tb_weight_pattern(icp,kyp,kxp,e2e_expected_oc,seed_v);
++                                end
++                        if ((seed_v>=1700) && (seed_v<1800))
++                            e2e_expected_bias = (e2e_expected_oc & 1) ?
++                                32'sh8000_0000 : 32'sh7FFF_FFFF;
++                        else if ((seed_v>=1800) && (seed_v<1900))
++                            e2e_expected_bias = 191;
++                        else if ((seed_v>=1900) && (seed_v<2000))
++                            e2e_expected_bias = -192;
++                        check32(dut.post_psum[ocp],e2e_expected_sum,
++                            $sformatf("%s.DATA.PSUM.oc%0d.tile%0d.p%0d",
++                                test_id,e2e_expected_oc,e2e_expected_tile,pp_entry_ordinal));
++                        e2e_last_full_e2e_psums_checked++;
++                        // Cover an ACTUALLY PROCESSED PSUM + Bias combination,
++                        // not merely the pattern-generator configuration.
++                        if (seed_v>=1800 && seed_v<2000) begin
++                            if ((e2e_expected_sum+e2e_expected_bias)>0 &&
++                                (((e2e_expected_sum+e2e_expected_bias)&127)==64))
++                                e2e_last_pos_half_round_hits++;
++                            if ((e2e_expected_sum+e2e_expected_bias)<0 &&
++                                (((-(e2e_expected_sum+e2e_expected_bias))&127)==64))
++                                e2e_last_neg_half_round_hits++;
++                            if ((e2e_expected_sum+e2e_expected_bias)>=16320)
++                                e2e_last_pos_saturation_hits++;
++                            if ((e2e_expected_sum+e2e_expected_bias)<=-16448)
++                                e2e_last_neg_saturation_hits++;
++                        end
++                        e2e_expected_byte = tb_requant_ref(e2e_expected_sum,
++                            e2e_expected_bias,requant_mul_v,requant_shift_v);
++                    end
++                    check32({24'd0,dut.obuf_wdata[ocp*8 +: 8]},
++                            {24'd0,e2e_expected_byte[7:0]},
++                            $sformatf("%s.DATA.OBUF.oc%0d.tile%0d.p%0d",
++                                test_id,e2e_expected_oc,e2e_expected_tile,pp_entry_ordinal));
++                    e2e_last_full_e2e_obuf_bytes_checked++;
++                end
++            end
+             pp_entry_ordinal++;
+             e2e_last_obuf_writes = e2e_last_obuf_writes + 1;
+         end
+@@ -685,10 +1375,20 @@ begin
+         if (dut.bias_load_done && !prev_bias_load_done)
+             e2e_last_bias_load_dones = e2e_last_bias_load_dones + 1;
+ 
+-        if (dut.input_load_start && !prev_input_load_start)
++        if (dut.input_load_start && !prev_input_load_start) begin
+             e2e_last_input_load_entries = e2e_last_input_load_entries + 1;
++            if (observation_scope_v == 0) begin
++                e2e_ibuf_half_ordinal = 0;
++                e2e_meta_row_ordinal = 0;
++                for (integer bs=0; bs<8; bs++) e2e_ibuf_bank_count[bs]=0;
++            end
++        end
++
+         if (dut.weight_load_start && !prev_weight_load_start) begin
+             e2e_last_weight_load_entries = e2e_last_weight_load_entries + 1;
++            if (observation_scope_v == 0)
++                e2e_wbuf_row_ordinal = 0;
++
+             check1(e2e_last_input_load_entries >= e2e_last_weight_load_entries,1'b1,
+                    {test_id,".weight_prefill_after_input_start"});
+             check1(e2e_last_input_load_dones >= e2e_last_weight_load_entries,1'b1,
+@@ -728,6 +1428,19 @@ begin
+             // stream; the launch context must be checked without force.
+             check32(seq_req_ordinal,seq_expected_total_reqs,
+                     {test_id,".previous_cb_full_request_stream"});
++            if (observation_scope_v == 0) begin
++                if (e2e_last_compute_launches != 0) begin
++                    check32(e2e_c1_req_ordinal,seq_expected_total_reqs,
++                            {test_id,".DATA.previous_CB_C1_token_count"});
++                    check32(e2e_c2_req_ordinal,seq_expected_total_reqs,
++                            {test_id,".DATA.previous_CB_C2_token_count"});
++                    check32(e2e_c3_req_ordinal,seq_expected_total_reqs,
++                            {test_id,".DATA.previous_CB_C3_token_count"});
++                end
++                e2e_c1_req_ordinal = 0;
++                e2e_c2_req_ordinal = 0;
++                e2e_c3_req_ordinal = 0;
++            end
+             seq_req_ordinal = 0;
+             seq_active_p_count = dut.current_p_tile_h * dut.current_p_tile_w;
+             seq_expected_total_reqs = ((seq_active_p_count+7)/8)*8*kh_v*kw_v;
+@@ -870,6 +1583,26 @@ begin
+             store_mask_hold = dut.output_store_oc_valid_mask;
+             store_expected_aw_rows = expected_tile_h;
+             store_aw_rows_seen = 0;
++            if (observation_scope_v == 0) begin
++                e2e_store_w_ordinal = 0;
++                e2e_store_beat_checked = 0;
++            end
++            e2e_store_ocb = expected_ocb;
++            e2e_store_tile_y = expected_tile_oh;
++            e2e_store_tile_x = expected_tile_ow;
++            e2e_store_tile_w = expected_tile_w;
++            // Store snapshot fields are checked against the independent
++            // tile ordinal above. Count changes in the *observed* snapshot.
++            if (!e2e_store_seen_previous ||
++                e2e_store_last_ocb != (dut.output_store_oc_base / 8) ||
++                e2e_store_last_tile_y != dut.output_store_p_tile_oh ||
++                e2e_store_last_tile_x != dut.output_store_p_tile_ow)
++                e2e_last_distinct_store_contexts++;
++            e2e_store_seen_previous = 1;
++            e2e_store_last_ocb = dut.output_store_oc_base / 8;
++            e2e_store_last_tile_y = dut.output_store_p_tile_oh;
++            e2e_store_last_tile_x = dut.output_store_p_tile_ow;
++
+         end
+ 
+         // Check the real Store command stream against the independently
+@@ -930,6 +1663,25 @@ begin
+             e2e_last_load_compute_store_overlap_count =
+                 e2e_last_load_compute_store_overlap_count + 1;
+ 
++        // Busy overlap is a scheduling metric, NOT evidence of data activity.
++        // These stronger counters require actual valid operations.
++        if ((test_id == "V5.24") || (test_id == "V5.25") ||
++            (test_id == "V5.26") || (observation_scope_v == 0)) begin
++            if (dut.obuf_we && mem_wvalid)
++                e2e_last_pp_store_active_cycles++;
++            if (dut.c3_commit_valid && mem_wvalid)
++                e2e_last_compute_store_active_cycles++;
++            if ((dut.ibuf_we || dut.wbuf_we) && dut.c3_commit_valid && mem_wvalid)
++                e2e_last_load_compute_store_active_cycles++;
++        end
++        // A producer wait means the selected producer bank is busy.
++        // The other OBUF bank may already be free.
++        if (((test_id == "V5.27") || (test_id == "V5.28")) &&
++            dut.u_npu_controller.main_state_q ==
++                dut.u_npu_controller.MAIN_WAIT_OBUF &&
++            dut.u_npu_controller.obuf_busy_q[dut.u_npu_controller.producer_bank_q])
++            e2e_last_producer_wait_cycles++;
++
+         compute_done_hist2 = compute_done_hist1;
+         compute_done_hist1 = dut.compute_done;
+         prev_c3_final_commit = dut.c3_commit_valid && dut.c3_last_commit;
+@@ -998,7 +1750,39 @@ begin
+                {test_id,".PP_Store_overlap_observed"});
+     end
+ 
++    if (test_id == "V5.24" || test_id == "V5.25" || test_id == "V5.26")
++        $display("[ACTIVITY][%s] PP_Store=%0d C3_Store=%0d Load_C3_Store=%0d",
++                 test_id,e2e_last_pp_store_active_cycles,
++                 e2e_last_compute_store_active_cycles,
++                 e2e_last_load_compute_store_active_cycles);
++    if (test_id == "V5.27" || test_id == "V5.28")
++        $display("[ACTIVITY][%s] MAIN_WAIT_OBUF_cycles=%0d",test_id,
++                 e2e_last_producer_wait_cycles);
++
+     if (observation_scope_v == 0) begin
++    check32(e2e_c1_req_ordinal,seq_expected_total_reqs,
++            {test_id,".DATA.final_CB_C1_token_count"});
++    check32(e2e_c2_req_ordinal,seq_expected_total_reqs,
++            {test_id,".DATA.final_CB_C2_token_count"});
++    check32(e2e_c3_req_ordinal,seq_expected_total_reqs,
++            {test_id,".DATA.final_CB_C3_token_count"});
++    check32(e2e_last_full_e2e_c2_tokens_checked,
++            e2e_last_sequencer_accepted_reqs,
++            {test_id,".DATA.all_E2E_C2_tokens_checked"});
++    check32(e2e_bbuf_ordinal,cout_v,{test_id,".DATA.exact_BBUF_lanes"});
++    check32(e2e_meta_rows_checked,e2e_meta_expected_rows,
++            {test_id,".DATA.exact_IBUF_meta_rows"});
++    check32(e2e_last_full_e2e_ibuf_halves_checked,expected_ibuf_writes,
++            {test_id,".DATA.exact_IBUF_half_checks"});
++    check32(e2e_last_full_e2e_wbuf_bytes_checked,
++            e2e_last_weight_load_entries*8*kh_v*kw_v*8,
++            {test_id,".DATA.exact_WBUF_bytes_checked"});
++    check32(e2e_last_full_e2e_psums_checked,oh_v*ow_v*cout_v,
++            {test_id,".DATA.exact_valid_PSUM_checks"});
++    check32(e2e_last_full_e2e_obuf_bytes_checked,oh_v*ow_v*oc_blocks*8,
++            {test_id,".DATA.exact_OBUF_byte_checks"});
++    check32(e2e_last_full_e2e_store_beats_checked,2*oh_v*ow_v*oc_blocks,
++            {test_id,".DATA.exact_Store_beat_checks"});
+     check32(seq_req_ordinal,seq_expected_total_reqs,
+             {test_id,".last_cb_full_request_stream"});
+     check32(pp_entry_ordinal,pp_active_p_count,
+diff --git a/npu/tests/v3_test_tasks.svh b/npu/tests/v3_test_tasks.svh
+index 800749a..6402398 100644
+--- a/npu/tests/v3_test_tasks.svh
++++ b/npu/tests/v3_test_tasks.svh
+@@ -310,7 +310,8 @@ endtask
+                            {test_id,".producer_bank_switch_observed"});
+                 end
+                 if (idx == 37)
+-                    check1(e2e_last_store_starts > 1,1'b1,{test_id,".multiple_snapshot_contexts"});
++                    check1(e2e_last_distinct_store_contexts > 1,1'b1,
++                           {test_id,".multiple_distinct_snapshot_contexts"});
+                 if (idx == 38) begin
+                     check1(e2e_last_pp_store_overlap_count > 0,1'b1,
+                            {test_id,".producer_consumer_overlap_observed"});
+diff --git a/npu/tests/v4_test_tasks.svh b/npu/tests/v4_test_tasks.svh
+index 0ac0a4c..41b0709 100644
+--- a/npu/tests/v4_test_tasks.svh
++++ b/npu/tests/v4_test_tasks.svh
+@@ -87,23 +87,28 @@
+                 end else if (idx == 36 || idx == 37) begin
+                     run_npu_compute_probe(8,8,1,8,1,1,1,0,1,8,0,0,
+                                       9000+idx,9000+idx,0,test_id,1,0);
+-                    if (idx == 36)
+-                        check1(e2e_last_c0_valid_cycles > 0,1'b1,{test_id,".C0_requests_observed"});
+-                    else
+-                        check1(e2e_last_c1_valid_cycles > 0,1'b1,{test_id,".C1_reads_observed"});
++                    // Single launch: exact token counts plus the common
++                    // C0->C1->C2->C3 Last/context checks. Merely observing
++                    // one request cannot prove that early Last was harmless.
++                    check32(e2e_last_c0_valid_cycles,32'd8,{test_id,".C0_eight_tokens"});
++                    check32(e2e_last_c1_valid_cycles,32'd8,{test_id,".C1_eight_tokens"});
++                    check32(e2e_last_c2_valid_cycles,32'd8,{test_id,".C2_eight_tokens"});
++                    check32(e2e_last_c3_valid_cycles,32'd8,{test_id,".C3_eight_commits"});
+                 end else if (idx == 40) begin
+                     run_npu_compute_probe(8,8,1,8,1,1,1,0,1,8,0,0,
+                                       9040,9040,0,test_id,1,0);
+-                    check1(e2e_last_c0_max_run > 1,1'b1,{test_id,".C0_continuous"});
+-                    check1(e2e_last_c1_max_run > 1,1'b1,{test_id,".C1_continuous"});
+-                    check1(e2e_last_c2_max_run > 1,1'b1,{test_id,".C2_continuous"});
+-                    check1(e2e_last_c3_max_run > 1,1'b1,{test_id,".C3_continuous"});
+-                    check32(e2e_last_c0_valid_cycles,e2e_last_c1_valid_cycles,
+-                            {test_id,".C0_C1_valid_count_match"});
+-                    check32(e2e_last_c1_valid_cycles,e2e_last_c2_valid_cycles,
+-                            {test_id,".C1_C2_valid_count_match"});
+-                    check32(e2e_last_c2_valid_cycles,e2e_last_c3_valid_cycles,
+-                            {test_id,".C2_C3_valid_count_match"});
++                    // A single 8-token launch is required to be continuous.
++                    // The shared Monitor checks every C0->C1->C2->C3 edge,
++                    // context/last alignment and all C2 operand bytes
++                    // against the IC/P/OC-distinct seed-9040 pattern.
++                    check32(e2e_last_c0_valid_cycles,32'd8,{test_id,".C0_exact_8"});
++                    check32(e2e_last_c1_valid_cycles,32'd8,{test_id,".C1_exact_8"});
++                    check32(e2e_last_c2_valid_cycles,32'd8,{test_id,".C2_exact_8"});
++                    check32(e2e_last_c3_valid_cycles,32'd8,{test_id,".C3_exact_8"});
++                    check32(e2e_last_c0_max_run,32'd8,{test_id,".C0_full_run"});
++                    check32(e2e_last_c1_max_run,32'd8,{test_id,".C1_full_run"});
++                    check32(e2e_last_c2_max_run,32'd8,{test_id,".C2_full_run"});
++                    check32(e2e_last_c3_max_run,32'd8,{test_id,".C3_full_run"});
+                 end else begin
+                     run_npu_compute_probe(13,5,1,5,1,1,1,0,1,5,0,0,
+                                       9041,9041,0,test_id,1,0);
+@@ -330,20 +335,10 @@
+                     @(posedge clk); #1;
+                     expected_v = 6;
+                 end else begin
+-                    if (idx == 17) rep=1;
+-                    else if (idx == 18) rep=2;
+-                    else if (idx == 19) rep=3;
+-                    else if (idx == 20) rep=32;
+-                    else if (idx == 40) rep=8;
+-                    else rep=1;
+-
+-                    for (p=0; p<rep; p=p+1) begin
+-                        @(posedge clk); #1;
+-                        if (idx == 40) begin
+-                            check1(dut.c3_commit_valid, 1'b1,
+-                                   $sformatf("%s.commit_cycle%0d",test_id,p));
+-                        end
+-                    end
++                    // V4.17-20 and V4.40 use their earlier dedicated
++                    // branches; this isolated PE path commits one token.
++                    rep=1;
++                    @(posedge clk); #1;
+ 
+                     if (idx == 11) expected_v = 0; // computed per P below
+                     else if (idx == 12) expected_v = 0; // computed per OC below
+diff --git a/npu/tests/v5_test_tasks.svh b/npu/tests/v5_test_tasks.svh
+index 1b50a74..aaff013 100644
+--- a/npu/tests/v5_test_tasks.svh
++++ b/npu/tests/v5_test_tasks.svh
+@@ -170,27 +170,28 @@
+                     check32(e2e_last_tile_entries,32'd8,{test_id,".nested_ptile_octile_exact"});
+                 if (idx == 24)
+                     check1(e2e_last_pp_store_overlap_count > 0,1'b1,
+-                           {test_id,".postprocess_store_overlap_observed"});
++                           {test_id,".postprocess_store_FSM_overlap_observed"});
+                 if (idx == 25)
+                     check1(e2e_last_compute_store_overlap_count > 0,1'b1,
+-                           {test_id,".compute_store_overlap_observed"});
++                           {test_id,".compute_store_FSM_overlap_observed"});
+                 if (idx == 26)
+                     check1(e2e_last_load_compute_store_overlap_count > 0,1'b1,
+-                           {test_id,".load_compute_store_overlap_observed"});
++                           {test_id,".load_compute_store_FSM_overlap_observed"});
+                 if (idx == 27) begin
+                     check1(e2e_last_w_stall_cycles > 0,1'b1,
+                            {test_id,".store_was_actually_throttled"});
+                     check1(e2e_last_compute_store_overlap_count > 0,1'b1,
+                            {test_id,".compute_progressed_while_store_slow"});
+                     check1(e2e_last_full_obuf_wait_count > 0,1'b1,
+-                           {test_id,".slow_store_eventually_backpressures_producer"});
++                           {test_id,".slow_store_fills_both_banks"});
+                 end
+-                if (idx == 28)
++                if (idx == 28) begin
+                     check1(e2e_last_full_obuf_wait_count > 0,1'b1,
+-                           {test_id,".no_free_obuf_wait_observed"});
++                           {test_id,".no_free_obuf_observed"});
++                end
+                 if (idx == 29)
+-                    check1(e2e_last_store_starts > 1,1'b1,
+-                           {test_id,".multiple_store_contexts_checked"});
++                    check1(e2e_last_distinct_store_contexts > 1,1'b1,
++                           {test_id,".multiple_distinct_store_contexts"});
+ 
+                 finish_test(test_id);
+             end
+diff --git a/npu/tests/v8_test_tasks.svh b/npu/tests/v8_test_tasks.svh
+index 4bf946a..7398696 100644
+--- a/npu/tests/v8_test_tasks.svh
++++ b/npu/tests/v8_test_tasks.svh
+@@ -134,6 +134,14 @@
+                                 {test_id,".extreme_negative_bias_present"});
+                         check32({26'd0,dut.run_requant_shift},32'd63,
+                                 {test_id,".extreme_shift_snapshot"});
++                        check1(e2e_last_int8_pos_extreme_hits > 0,1'b1,
++                               {test_id,".positive_INT8_operand_actually_used"});
++                        check1(e2e_last_int8_neg_extreme_hits > 0,1'b1,
++                               {test_id,".negative_INT8_operand_actually_used"});
++                        check1(e2e_last_weight_pos_extreme_hits > 0,1'b1,
++                               {test_id,".positive_weight_extreme_actually_used"});
++                        check1(e2e_last_weight_neg_extreme_hits > 0,1'b1,
++                               {test_id,".negative_weight_extreme_actually_used"});
+                     end
+                     if (idx == 18) begin
+                         check32({26'd0,dut.run_requant_shift},32'd7,
+@@ -145,11 +153,19 @@
+                                     {test_id,".positive_half_weight"});
+                             check32(u_dsram_model.mem[32'h18000>>2],32'd191,
+                                     {test_id,".positive_half_bias"});
++                            check1(e2e_last_pos_half_round_hits > 0,1'b1,
++                                   {test_id,".positive_exact_half_actually_processed"});
++                            check1(e2e_last_pos_saturation_hits > 0,1'b1,
++                                   {test_id,".positive_saturation_actually_processed"});
+                         end else begin
+                             check32({24'd0,tb_weight_pattern(0,0,0,0,seed)},32'd128,
+                                     {test_id,".negative_half_weight_signed_byte"});
+                             check32(u_dsram_model.mem[32'h18000>>2],-32'sd192,
+                                     {test_id,".negative_half_bias"});
++                            check1(e2e_last_neg_half_round_hits > 0,1'b1,
++                                   {test_id,".negative_exact_half_actually_processed"});
++                            check1(e2e_last_neg_saturation_hits > 0,1'b1,
++                                   {test_id,".negative_saturation_actually_processed"});
+                         end
+                     end
+                 end
+diff --git a/npu/top/tb_npu_top.sv b/npu/top/tb_npu_top.sv
+index 58ebc3f..2a37ead 100644
+--- a/npu/top/tb_npu_top.sv
++++ b/npu/top/tb_npu_top.sv
+@@ -134,6 +134,20 @@ module tb_npu_top;
+         .mem_wlast(mem_wlast)
+     );
+ 
++    // Read-only C3 scoreboard probes; generate indices are elaboration-time
++    // constants, so no forced RTL state and no variable generate hierarchy.
++    wire signed [31:0] e2e_pe_psum_probe [0:3][0:7][0:7];
++    generate
++        for (genvar b=0;b<4;b++) begin : g_e2e_probe_batch
++            for (genvar pp=0;pp<8;pp++) begin : g_e2e_probe_p
++                for (genvar oo=0;oo<8;oo++) begin : g_e2e_probe_oc
++                    assign e2e_pe_psum_probe[b][pp][oo] =
++                        dut.u_pe_array.g_mac_row[pp].g_mac_col[oo].u_pe.psum[b];
++                end
++            end
++        end
++    endgenerate
++
+     tb_control_assertions u_control_assertions (
+         .clk(clk), .rst_n(rst_n),
+         .npu_busy(dut.npu_busy),

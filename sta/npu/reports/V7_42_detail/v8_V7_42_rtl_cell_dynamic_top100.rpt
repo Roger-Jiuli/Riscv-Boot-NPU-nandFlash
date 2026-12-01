@@ -1,0 +1,49 @@
+****************************************
+Report : Averaged Power
+	-cell_power
+	-nworst 100
+	-sort_by dynamic_power
+	-power_greater_than       0
+Design : npu_top
+Version: O-2018.06-SP1
+Date   : Thu Nov 26 17:27:50 2026
+****************************************
+
+
+
+  Attributes
+  ----------
+      a  -  Annotated internal | leakage | switching power 
+      b  -  Black-box (unresolved) cell
+      c  -  Clock pin internal power only
+      d  -  Does not include clock pin internal power
+      h  -  Hierarchical cell
+
+                        Internal  Switching  Leakage    Total
+Cell                    Power     Power      Power      Power   (     %)  Attrs
+--------------------------------------------------------------------------------
+u_pe_array                 0.0207 1.206e-03 2.320e-05    0.0219 (64.95%)  h
+u_npu_mem_engine        1.936e-03 3.751e-04 2.730e-06 2.313e-03 ( 6.85%)  h
+u_npu_addr_gen          1.806e-03 4.011e-04 1.294e-05 2.220e-03 ( 6.57%)  h
+u_npu_controller        1.866e-03 3.777e-06 1.876e-06 1.872e-03 ( 5.54%)  h
+u_input_buffer          1.570e-03 7.123e-05 1.551e-06 1.643e-03 ( 4.86%)  h
+u_npu_regfile           1.172e-03 1.013e-06 8.061e-07 1.174e-03 ( 3.47%)  h
+u_requant_unit          1.993e-04 6.621e-04 9.913e-06 8.713e-04 ( 2.58%)  h
+u_bias_buffer           6.131e-04 4.456e-08 3.985e-07 6.135e-04 ( 1.82%)  h
+u_data_distributor      4.815e-04 9.416e-05 3.722e-07 5.760e-04 ( 1.71%)  h
+u_compute_sequencer     3.831e-04 1.612e-05 8.219e-07 4.000e-04 ( 1.18%)  h
+u_compute_c1            1.150e-04 1.389e-06 7.966e-08 1.164e-04 ( 0.34%)  h
+u_weight_buffer         1.134e-05 2.099e-05 4.504e-08 3.237e-05 ( 0.10%)  h
+u_output_buffer         7.711e-06 1.219e-06 3.281e-08 8.962e-06 ( 0.03%)  h
+U253                    1.397e-07 3.689e-07 7.928e-10 5.094e-07 ( 0.00%)  
+U254                    2.603e-09 4.229e-09 9.658e-11 6.929e-09 ( 0.00%)  
+U223                    1.138e-10 6.028e-10 2.404e-10 9.569e-10 ( 0.00%)  
+U219                       0.0000    0.0000 2.494e-10 2.494e-10 ( 0.00%)  
+U220                       0.0000    0.0000 2.494e-10 2.494e-10 ( 0.00%)  
+U221                       0.0000    0.0000 2.404e-10 2.404e-10 ( 0.00%)  
+U222                       0.0000    0.0000 2.404e-10 2.404e-10 ( 0.00%)  
+U224                       0.0000    0.0000 2.404e-10 2.404e-10 ( 0.00%)  
+U225                       0.0000    0.0000 2.404e-10 2.404e-10 ( 0.00%)  
+--------------------------------------------------------------------------------
+Totals (22 cells)          0.0309 2.854e-03 5.477e-05    0.0338 (100.0%)
+1

@@ -32,6 +32,126 @@ Z5 !s108 1791292789.000000
 !i113 1
 Z6 o-work work -sv
 Z7 tCvgOpt 0
+vbias_buffer
+R0
+Z8 !s110 1795258596
+!i10b 1
+!s100 aHoX@7K<blCM1hM^CT7dz2
+I4OooXIAU=bkYbdB6EP2Na3
+R2
+!s105 bias_buffer_sv_unit
+S1
+R3
+w1793519959
+8E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/memory/bias_buffer.sv
+FE:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/memory/bias_buffer.sv
+L0 24
+R4
+r1
+!s85 0
+31
+Z9 !s108 1795258596.000000
+!s107 E:\digital_ic\gpt_study\RISC_V\Riscv-Boot-NPU-nandFlash\rtl\npu\memory\..\npu_defs.svh|E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/memory/bias_buffer.sv|
+!s90 -reportprogress|300|-work|work|-sv|-stats=none|E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/memory/bias_buffer.sv|
+!i113 1
+R6
+R7
+vboot_rom
+R0
+Z10 !s110 1791538643
+!i10b 1
+!s100 Y=cdN63Z`4K2@=LW<Kd?^1
+I]_GL04N]P:IW1e8@_za862
+R2
+!s105 boot_rom_sv_unit
+S1
+R3
+w1791530578
+8E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/imem/boot_rom.sv
+FE:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/imem/boot_rom.sv
+L0 1
+R4
+r1
+!s85 0
+31
+Z11 !s108 1791538643.000000
+!s107 E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/imem/boot_rom.sv|
+!s90 -reportprogress|300|-work|work|-sv|-stats=none|E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/imem/boot_rom.sv|
+!i113 1
+R6
+R7
+vboot_rom_tb
+R0
+!s110 1791530754
+!i10b 1
+!s100 ;Zh>hBbb2:1`^ciVo]Ca]0
+I32aFmj?UAS@VV^bW<1G?a1
+R2
+!s105 boot_rom_tb_sv_unit
+S1
+R3
+w1791465725
+8E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/tb/interconnect/boot_rom_tb.sv
+FE:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/tb/interconnect/boot_rom_tb.sv
+L0 3
+R4
+r1
+!s85 0
+31
+!s108 1791530754.000000
+!s107 E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/tb/interconnect/boot_rom_tb.sv|
+!s90 -reportprogress|300|-work|work|-sv|-stats=none|E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/tb/interconnect/boot_rom_tb.sv|
+!i113 1
+R6
+R7
+vcompute_c1
+R0
+Z12 !s110 1795258595
+!i10b 1
+!s100 G]Sef2O5>OZV?oi8S0Jg23
+I>nlCN0<Pi]zH_:[TPfJJL3
+R2
+!s105 compute_c1_sv_unit
+S1
+R3
+w1793519878
+8E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/compute/compute_c1.sv
+FE:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/compute/compute_c1.sv
+L0 21
+R4
+r1
+!s85 0
+31
+Z13 !s108 1795258595.000000
+!s107 E:\digital_ic\gpt_study\RISC_V\Riscv-Boot-NPU-nandFlash\rtl\npu\compute\..\npu_defs.svh|E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/compute/compute_c1.sv|
+!s90 -reportprogress|300|-work|work|-sv|-stats=none|E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/compute/compute_c1.sv|
+!i113 1
+R6
+R7
+vcompute_sequencer
+R0
+R12
+!i10b 1
+!s100 @g9`3fEN^3NQ2@07QAf_53
+Ig>JFTPR760lTCEmZPRUZb2
+R2
+!s105 compute_sequencer_sv_unit
+S1
+R3
+w1793519884
+8E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/compute/compute_sequencer.sv
+FE:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/compute/compute_sequencer.sv
+L0 27
+R4
+r1
+!s85 0
+31
+R13
+!s107 E:\digital_ic\gpt_study\RISC_V\Riscv-Boot-NPU-nandFlash\rtl\npu\compute\..\npu_defs.svh|E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/compute/compute_sequencer.sv|
+!s90 -reportprogress|300|-work|work|-sv|-stats=none|E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/compute/compute_sequencer.sv|
+!i113 1
+R6
+R7
 vcpu_core
 R0
 R1
@@ -82,6 +202,30 @@ r1
 !i113 1
 R6
 R7
+vdata_distributor
+R0
+R12
+!i10b 1
+!s100 ?GY^=e4ZT:BeWBJ7T^?LX2
+I?zR5Dzo@Zcbmfi<[;[KN`2
+R2
+!s105 data_distributor_sv_unit
+S1
+R3
+w1793519889
+8E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/compute/data_distributor.sv
+FE:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/compute/data_distributor.sv
+L0 19
+R4
+r1
+!s85 0
+31
+R13
+!s107 E:\digital_ic\gpt_study\RISC_V\Riscv-Boot-NPU-nandFlash\rtl\npu\compute\..\npu_defs.svh|E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/compute/data_distributor.sv|
+!s90 -reportprogress|300|-work|work|-sv|-stats=none|E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/compute/data_distributor.sv|
+!i113 1
+R6
+R7
 vdecoder
 R0
 R1
@@ -108,7 +252,7 @@ R6
 R7
 vdsram_model
 R0
-Z8 !s110 1791292790
+Z14 !s110 1791292790
 !i10b 1
 !s100 [QUBo]MDWYlmWObYL[i[01
 I:RVTT[`]W]gRXkiSR?W7K1
@@ -124,7 +268,7 @@ R4
 r1
 !s85 0
 31
-Z9 !s108 1791292790.000000
+Z15 !s108 1791292790.000000
 !s107 E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/tb/rv32i_cpu/dsram_model.sv|
 !s90 -reportprogress|300|-work|work|-sv|-stats=none|E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/tb/rv32i_cpu/dsram_model.sv|
 !i113 1
@@ -156,7 +300,7 @@ R6
 R7
 vforwarding_unit
 R0
-R8
+R14
 !i10b 1
 !s100 jDKi9Ml8aRTSY]o7[9`Lo2
 IT=IlncEW^1o35Xj6d?^0C1
@@ -180,7 +324,7 @@ R6
 R7
 vhazard_unit
 R0
-R8
+R14
 !i10b 1
 !s100 6m8dBoDX45bMRAD`ZbFO^2
 IH[VP5Xn?`26ZfFUC`l;O^3
@@ -196,15 +340,87 @@ R4
 r1
 !s85 0
 31
-R9
+R15
 !s107 E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/rv32i_cpu/hazard_unit.sv|
 !s90 -reportprogress|300|-work|work|-sv|-stats=none|E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/rv32i_cpu/hazard_unit.sv|
 !i113 1
 R6
 R7
+vi_interconnect
+R0
+R10
+!i10b 1
+!s100 =K?f>jS?MD:NLWIAi@i;A0
+INFO7nMj1S_MMJIGNO_=Sd3
+R2
+!s105 i_interconnect_sv_unit
+S1
+R3
+w1791455861
+8E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/interconnect/i_interconnect.sv
+FE:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/interconnect/i_interconnect.sv
+L0 1
+R4
+r1
+!s85 0
+31
+R11
+!s107 E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/interconnect/i_interconnect.sv|
+!s90 -reportprogress|300|-work|work|-sv|-stats=none|E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/interconnect/i_interconnect.sv|
+!i113 1
+R6
+R7
+vi_interconnect_tb
+R0
+!s110 1791534254
+!i10b 1
+!s100 2K]FK[cbUnJV8CMZbUSh@0
+I5AV<zf`C][N^Z<JHW]YF80
+R2
+!s105 i_interconnect_tb_sv_unit
+S1
+R3
+w1791465766
+8E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/tb/interconnect/i_interconnect_tb.sv
+FE:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/tb/interconnect/i_interconnect_tb.sv
+L0 3
+R4
+r1
+!s85 0
+31
+!s108 1791534254.000000
+!s107 E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/tb/interconnect/i_interconnect_tb.sv|
+!s90 -reportprogress|300|-work|work|-sv|-stats=none|E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/tb/interconnect/i_interconnect_tb.sv|
+!i113 1
+R6
+R7
+vi_subsystem_tb
+R0
+R10
+!i10b 1
+!s100 m4hAI3B9DMdabm5[_QOH:3
+ITh^Am@ERM8AcgX9V0n_6=3
+R2
+!s105 i_subsystem_tb_sv_unit
+S1
+R3
+w1791465779
+8E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/tb/interconnect/i_subsystem_tb.sv
+FE:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/tb/interconnect/i_subsystem_tb.sv
+L0 3
+R4
+r1
+!s85 0
+31
+R11
+!s107 E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/tb/interconnect/i_subsystem_tb.sv|
+!s90 -reportprogress|300|-work|work|-sv|-stats=none|E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/tb/interconnect/i_subsystem_tb.sv|
+!i113 1
+R6
+R7
 vid_stage
 R0
-R8
+R14
 !i10b 1
 !s100 EG?5T03CoKYjEANA>e0<>3
 I[=9[WB2<:DK[aB54`Vz7R3
@@ -220,7 +436,7 @@ R4
 r1
 !s85 0
 31
-R9
+R15
 !s107 E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/rv32i_cpu/id_state.sv|
 !s90 -reportprogress|300|-work|work|-sv|-stats=none|E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/rv32i_cpu/id_state.sv|
 !i113 1
@@ -228,7 +444,7 @@ R6
 R7
 vif_stage
 R0
-R8
+R14
 !i10b 1
 !s100 =HU8D:OMh?n;MU;bWEbeU3
 I`L<RLQPloUiJ1J51HD;VM3
@@ -244,7 +460,7 @@ R4
 r1
 !s85 0
 31
-R9
+R15
 !s107 E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/rv32i_cpu/if_stage.sv|
 !s90 -reportprogress|300|-work|work|-sv|-stats=none|E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/rv32i_cpu/if_stage.sv|
 !i113 1
@@ -252,7 +468,7 @@ R6
 R7
 vimm_gen
 R0
-R8
+R14
 !i10b 1
 !s100 9zeR4Ca2;fIg88I`NFYeV3
 I:GJ?k34=;AOmdE:a<9>6B2
@@ -268,15 +484,63 @@ R4
 r1
 !s85 0
 31
-R9
+R15
 !s107 E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/rv32i_cpu/imm_gen.sv|
 !s90 -reportprogress|300|-work|work|-sv|-stats=none|E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/rv32i_cpu/imm_gen.sv|
 !i113 1
 R6
 R7
-visram_model
+vinput_buffer
 R0
 R8
+!i10b 1
+!s100 7<63Ij1e^GN6j:mMzIM7?2
+Ioll:MjF=`>7OOP<iN`SBX0
+R2
+!s105 input_buffer_sv_unit
+S1
+R3
+Z16 w1795250589
+8E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/memory/input_buffer.sv
+FE:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/memory/input_buffer.sv
+Z17 L0 26
+R4
+r1
+!s85 0
+31
+R9
+!s107 E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/memory/input_buffer.sv|
+!s90 -reportprogress|300|-work|work|-sv|-stats=none|E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/memory/input_buffer.sv|
+!i113 1
+R6
+R7
+visram
+R0
+R10
+!i10b 1
+!s100 VFDC6of56EH=[<GOMYmlG3
+I3W8<;gL;DzX3FoiR7fn_Y0
+R2
+!s105 isram_sv_unit
+S1
+R3
+w1791455979
+8E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/imem/isram.sv
+FE:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/imem/isram.sv
+L0 1
+R4
+r1
+!s85 0
+31
+R11
+!s107 E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/imem/isram.sv|
+!s90 -reportprogress|300|-work|work|-sv|-stats=none|E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/imem/isram.sv|
+!i113 1
+R6
+R7
+visram_model
+R0
+R14
 !i10b 1
 !s100 jDX:5U:DM6zONCd5LH_Um2
 I[5>DK>zj_VRI8gE]baUdJ0
@@ -292,15 +556,39 @@ R4
 r1
 !s85 0
 31
-R9
+R15
 !s107 E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/tb/rv32i_cpu/isram_model.sv|
 !s90 -reportprogress|300|-work|work|-sv|-stats=none|E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/tb/rv32i_cpu/isram_model.sv|
 !i113 1
 R6
 R7
+visram_tb
+R0
+!s110 1791531923
+!i10b 1
+!s100 c0[9;[m8fbG^HADZPo]1V2
+IZKhbJhW>5e3L3FR3Feio]3
+R2
+!s105 isram_tb_sv_unit
+S1
+R3
+w1791465759
+8E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/tb/interconnect/isram_tb.sv
+FE:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/tb/interconnect/isram_tb.sv
+L0 3
+R4
+r1
+!s85 0
+31
+!s108 1791531923.000000
+!s107 E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/tb/interconnect/isram_tb.sv|
+!s90 -reportprogress|300|-work|work|-sv|-stats=none|E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/tb/interconnect/isram_tb.sv|
+!i113 1
+R6
+R7
 vload_unit
 R0
-R8
+R14
 !i10b 1
 !s100 4cf>L=jm8WI2F706j8dSF0
 IU;Q55dnj4URM[;Q=ViGLl0
@@ -316,7 +604,7 @@ R4
 r1
 !s85 0
 31
-R9
+R15
 !s107 E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/rv32i_cpu/load_unit.sv|
 !s90 -reportprogress|300|-work|work|-sv|-stats=none|E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/rv32i_cpu/load_unit.sv|
 !i113 1
@@ -324,7 +612,7 @@ R6
 R7
 vmem_stage
 R0
-R8
+R14
 !i10b 1
 !s100 l>f;b1z7Vg`2YGhAAb>SL0
 I;oi;;8P0fLXgg19gOcjo@1
@@ -340,15 +628,231 @@ R4
 r1
 !s85 0
 31
-R9
+R15
 !s107 E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/rv32i_cpu/mem_stage.sv|
 !s90 -reportprogress|300|-work|work|-sv|-stats=none|E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/rv32i_cpu/mem_stage.sv|
 !i113 1
 R6
 R7
-vpipeline_control
+vnpu_addr_gen
 R0
 R8
+!i10b 1
+!s100 bX2QYYaThN:5JHigK4bH80
+IVG<T:h>g>MFlKKQe3`cOm0
+R2
+!s105 npu_addr_gen_sv_unit
+S1
+R3
+w1795245134
+8E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/control/npu_addr_gen.sv
+FE:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/control/npu_addr_gen.sv
+L0 3
+R4
+r1
+!s85 0
+31
+R9
+!s107 E:\digital_ic\gpt_study\RISC_V\Riscv-Boot-NPU-nandFlash\rtl\npu\control\..\npu_defs.svh|E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/control/npu_addr_gen.sv|
+!s90 -reportprogress|300|-work|work|-sv|-stats=none|E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/control/npu_addr_gen.sv|
+!i113 1
+R6
+R7
+vnpu_controller
+R0
+R8
+!i10b 1
+!s100 WaYfC4@1I[Y<m:SQ]ISHL0
+I39093Z<J_57EM2;=a:VN]2
+R2
+!s105 npu_controller_sv_unit
+S1
+R3
+w1793519922
+8E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/control/npu_controller.sv
+FE:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/control/npu_controller.sv
+L0 3
+R4
+r1
+!s85 0
+31
+R9
+!s107 E:\digital_ic\gpt_study\RISC_V\Riscv-Boot-NPU-nandFlash\rtl\npu\control\..\npu_defs.svh|E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/control/npu_controller.sv|
+!s90 -reportprogress|300|-work|work|-sv|-stats=none|E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/control/npu_controller.sv|
+!i113 1
+R6
+R7
+vnpu_mem_1rw_abstract
+R0
+Z18 !s110 1795258597
+!i10b 1
+!s100 UdZ?gK^idbjl=ehWFaYBI1
+ITP9T6LVG6>1;KE2Sci8kS1
+R2
+!s105 npu_mem_1rw_abstract_sv_unit
+S1
+R3
+w1795251488
+8E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/memory/npu_mem_1rw_abstract.sv
+FE:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/memory/npu_mem_1rw_abstract.sv
+L0 9
+R4
+r1
+!s85 0
+31
+Z19 !s108 1795258597.000000
+!s107 E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/memory/npu_mem_1rw_abstract.sv|
+!s90 -reportprogress|300|-work|work|-sv|-stats=none|E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/memory/npu_mem_1rw_abstract.sv|
+!i113 1
+R6
+R7
+vnpu_mem_engine
+R0
+R8
+!i10b 1
+!s100 0g7QSjnf6:dQJ4@C^bXlb3
+I<Sb[;YW6?Lhmb`>je;=T<3
+R2
+!s105 npu_mem_engine_sv_unit
+S1
+R3
+w1794922344
+8E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/memory/npu_mem_engine.sv
+FE:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/memory/npu_mem_engine.sv
+L0 3
+R4
+r1
+!s85 0
+31
+R9
+!s107 E:\digital_ic\gpt_study\RISC_V\Riscv-Boot-NPU-nandFlash\rtl\npu\memory\..\npu_defs.svh|E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/memory/npu_mem_engine.sv|
+!s90 -reportprogress|300|-work|work|-sv|-stats=none|E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/memory/npu_mem_engine.sv|
+!i113 1
+R6
+R7
+vnpu_regfile
+R0
+R8
+!i10b 1
+!s100 [cRz?2IgeARUhA>J7afC<0
+IIReU]^OheG<^40HcHQGaU2
+R2
+!s105 npu_regfile_sv_unit
+S1
+R3
+w1793519928
+8E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/control/npu_regfile.sv
+FE:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/control/npu_regfile.sv
+L0 3
+R4
+r1
+!s85 0
+31
+R9
+!s107 E:\digital_ic\gpt_study\RISC_V\Riscv-Boot-NPU-nandFlash\rtl\npu\control\..\npu_defs.svh|E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/control/npu_regfile.sv|
+!s90 -reportprogress|300|-work|work|-sv|-stats=none|E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/control/npu_regfile.sv|
+!i113 1
+R6
+R7
+vnpu_top
+R0
+R18
+!i10b 1
+!s100 5GQ2J1]T<1@9c3ij9m;;O1
+IGQTNMPd5;>6V76g@?V`e?1
+R2
+!s105 npu_top_sv_unit
+S1
+R3
+w1793001048
+8E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/npu_top.sv
+FE:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/npu_top.sv
+L0 3
+R4
+r1
+!s85 0
+31
+R19
+!s107 E:\digital_ic\gpt_study\RISC_V\Riscv-Boot-NPU-nandFlash\rtl\npu\npu_defs.svh|E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/npu_top.sv|
+!s90 -reportprogress|300|-work|work|-sv|-stats=none|E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/npu_top.sv|
+!i113 1
+R6
+R7
+voutput_buffer
+R0
+R8
+!i10b 1
+!s100 CG6EemVmM@ffOb[LnhCa42
+I_adHoQ5NM;L=^ooFOASfF3
+R2
+!s105 output_buffer_sv_unit
+S1
+R3
+R16
+8E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/memory/output_buffer.sv
+FE:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/memory/output_buffer.sv
+L0 37
+R4
+r1
+!s85 0
+31
+R9
+!s107 E:\digital_ic\gpt_study\RISC_V\Riscv-Boot-NPU-nandFlash\rtl\npu\memory\..\npu_defs.svh|E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/memory/output_buffer.sv|
+!s90 -reportprogress|300|-work|work|-sv|-stats=none|E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/memory/output_buffer.sv|
+!i113 1
+R6
+R7
+vpe
+R0
+R8
+!i10b 1
+!s100 ^8=?87lhiW4z2HC9dkUeO2
+IN;zA_Za`mWR5b;H^8eBF23
+R2
+!s105 pe_sv_unit
+S1
+R3
+w1793519900
+8E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/compute/pe.sv
+FE:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/compute/pe.sv
+L0 23
+R4
+r1
+!s85 0
+31
+R9
+!s107 E:\digital_ic\gpt_study\RISC_V\Riscv-Boot-NPU-nandFlash\rtl\npu\compute\..\npu_defs.svh|E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/compute/pe.sv|
+!s90 -reportprogress|300|-work|work|-sv|-stats=none|E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/compute/pe.sv|
+!i113 1
+R6
+R7
+vpe_array
+R0
+R8
+!i10b 1
+!s100 z6mjmT`lGG9Elm?C^RHI33
+I<X?Mc<Ub6]WbR3GnkM38C1
+R2
+!s105 pe_array_sv_unit
+S1
+R3
+w1793519896
+8E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/compute/pe_array.sv
+FE:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/compute/pe_array.sv
+R17
+R4
+r1
+!s85 0
+31
+R9
+!s107 E:\digital_ic\gpt_study\RISC_V\Riscv-Boot-NPU-nandFlash\rtl\npu\compute\..\npu_defs.svh|E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/compute/pe_array.sv|
+!s90 -reportprogress|300|-work|work|-sv|-stats=none|E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/compute/pe_array.sv|
+!i113 1
+R6
+R7
+vpipeline_control
+R0
+R14
 !i10b 1
 !s100 >>BKbGCNb=e2^cCoMemAn0
 IMi6XP93P9d:e[b8o[]PS61
@@ -364,7 +868,7 @@ R4
 r1
 !s85 0
 31
-R9
+R15
 !s107 E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/rv32i_cpu/pipeline_control.sv|
 !s90 -reportprogress|300|-work|work|-sv|-stats=none|E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/rv32i_cpu/pipeline_control.sv|
 !i113 1
@@ -372,7 +876,7 @@ R6
 R7
 vregfile
 R0
-R8
+R14
 !i10b 1
 !s100 RHMV5CozmMN?NTn9O@;nV1
 IeMd:oZ=J>haod5_doT^e[0
@@ -388,15 +892,39 @@ R4
 r1
 !s85 0
 31
-R9
+R15
 !s107 E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/rv32i_cpu/regfile.sv|
 !s90 -reportprogress|300|-work|work|-sv|-stats=none|E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/rv32i_cpu/regfile.sv|
 !i113 1
 R6
 R7
-vstore_unit
+vrequant_unit
 R0
 R8
+!i10b 1
+!s100 ZZk=>jOP1?NNUzSB[jQE:2
+IL=dVH5GfJXKeH2:1A<SmO1
+R2
+!s105 requant_unit_sv_unit
+S1
+R3
+w1793519986
+8E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/postprocess/requant_unit.sv
+FE:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/postprocess/requant_unit.sv
+L0 41
+R4
+r1
+!s85 0
+31
+R9
+!s107 E:\digital_ic\gpt_study\RISC_V\Riscv-Boot-NPU-nandFlash\rtl\npu\postprocess\..\npu_defs.svh|E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/postprocess/requant_unit.sv|
+!s90 -reportprogress|300|-work|work|-sv|-stats=none|E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/postprocess/requant_unit.sv|
+!i113 1
+R6
+R7
+vstore_unit
+R0
+R14
 !i10b 1
 !s100 aWlo7k?gcJRUK>fHPlZJn1
 I]?7dCK8FjPFLa;gSniLcg0
@@ -412,7 +940,7 @@ R4
 r1
 !s85 0
 31
-R9
+R15
 !s107 E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/rv32i_cpu/store_unit.sv|
 !s90 -reportprogress|300|-work|work|-sv|-stats=none|E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/rv32i_cpu/store_unit.sv|
 !i113 1
@@ -420,7 +948,7 @@ R6
 R7
 vwb_stage
 R0
-R8
+R14
 !i10b 1
 !s100 TF6^;3e;8]8@87dmm;O_E0
 IE?Td0C3fGzQS1NnYg>zOF3
@@ -436,9 +964,33 @@ R4
 r1
 !s85 0
 31
-R9
+R15
 !s107 E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/rv32i_cpu/wb_stage.sv|
 !s90 -reportprogress|300|-work|work|-sv|-stats=none|E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/rv32i_cpu/wb_stage.sv|
+!i113 1
+R6
+R7
+vweight_buffer
+R0
+R8
+!i10b 1
+!s100 VcJ^DjjbiS4BP]AkoHI183
+IY:BgA`]NEGLE9g?ZPCLI90
+R2
+!s105 weight_buffer_sv_unit
+S1
+R3
+R16
+8E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/memory/weight_buffer.sv
+FE:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/memory/weight_buffer.sv
+R17
+R4
+r1
+!s85 0
+31
+R9
+!s107 E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/memory/weight_buffer.sv|
+!s90 -reportprogress|300|-work|work|-sv|-stats=none|E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/memory/weight_buffer.sv|
 !i113 1
 R6
 R7

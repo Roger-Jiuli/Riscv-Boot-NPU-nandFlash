@@ -1,0 +1,17 @@
++incdir+../../rtl/npu
+../../rtl/npu/control/npu_regfile.sv
+../../rtl/npu/control/npu_controller.sv
+../../rtl/npu/control/npu_addr_gen.sv
+../../rtl/npu/memory/input_buffer.sv
+../../rtl/npu/memory/weight_buffer.sv
+../../rtl/npu/memory/bias_buffer.sv
+../../rtl/npu/memory/output_buffer.sv
+../../rtl/npu/compute/compute_sequencer.sv
+../../rtl/npu/compute/compute_c1.sv
+../../rtl/npu/compute/data_distributor.sv
+../../rtl/npu/compute/pe.sv
+../../rtl/npu/compute/pe_array.sv
+../../rtl/npu/postprocess/requant_unit.sv
+../../rtl/npu/memory/npu_mem_engine.sv
+../../rtl/npu/npu_top.sv
+../../rtl/npu/memory/npu_mem_1rw_abstract.sv

@@ -1,127 +1,113 @@
-E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/rv32i_cpu/imm_gen.sv {1 {vlog -work work -sv -stats=none E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/rv32i_cpu/imm_gen.sv
+E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/control/npu_addr_gen.sv {1 {vlog -work work -sv -stats=none E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/control/npu_addr_gen.sv
 Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
--- Compiling module imm_gen
+-- Compiling module npu_addr_gen
 
 Top level modules:
-	imm_gen
+	npu_addr_gen
 
-} {} {}} E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/rv32i_cpu/regfile.sv {1 {vlog -work work -sv -stats=none E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/rv32i_cpu/regfile.sv
+} {} {}} E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/control/npu_regfile.sv {1 {vlog -work work -sv -stats=none E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/control/npu_regfile.sv
 Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
--- Compiling module regfile
+-- Compiling module npu_regfile
 
 Top level modules:
-	regfile
+	npu_regfile
 
-} {} {}} E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/rv32i_cpu/pipeline_control.sv {1 {vlog -work work -sv -stats=none E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/rv32i_cpu/pipeline_control.sv
+} {} {}} E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/memory/bias_buffer.sv {1 {vlog -work work -sv -stats=none E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/memory/bias_buffer.sv
 Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
--- Compiling module pipeline_control
+-- Compiling module bias_buffer
 
 Top level modules:
-	pipeline_control
+	bias_buffer
 
-} {} {}} E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/tb/rv32i_cpu/isram_model.sv {1 {vlog -work work -sv -stats=none E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/tb/rv32i_cpu/isram_model.sv
+} {} {}} E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/memory/weight_buffer.sv {1 {vlog -work work -sv -stats=none E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/memory/weight_buffer.sv
 Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
--- Compiling module isram_model
+-- Compiling module weight_buffer
 
 Top level modules:
-	isram_model
+	weight_buffer
 
-} {} {}} E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/rv32i_cpu/mem_stage.sv {1 {vlog -work work -sv -stats=none E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/rv32i_cpu/mem_stage.sv
+} {} {}} E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/compute/compute_c1.sv {1 {vlog -work work -sv -stats=none E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/compute/compute_c1.sv
 Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
--- Compiling module mem_stage
+-- Compiling module compute_c1
 
 Top level modules:
-	mem_stage
+	compute_c1
 
-} {} {}} E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/tb/rv32i_cpu/dsram_model.sv {1 {vlog -work work -sv -stats=none E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/tb/rv32i_cpu/dsram_model.sv
+} {} {}} E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/npu_top.sv {1 {vlog -work work -sv -stats=none E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/npu_top.sv
 Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
--- Compiling module dsram_model
+-- Compiling module npu_top
 
 Top level modules:
-	dsram_model
+	npu_top
 
-} {} {}} E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/rv32i_cpu/wb_stage.sv {1 {vlog -work work -sv -stats=none E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/rv32i_cpu/wb_stage.sv
+} {} {}} E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/memory/npu_mem_engine.sv {1 {vlog -work work -sv -stats=none E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/memory/npu_mem_engine.sv
 Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
--- Compiling module wb_stage
+-- Compiling module npu_mem_engine
 
 Top level modules:
-	wb_stage
+	npu_mem_engine
 
-} {} {}} E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/rv32i_cpu/store_unit.sv {1 {vlog -work work -sv -stats=none E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/rv32i_cpu/store_unit.sv
+} {} {}} E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/control/npu_controller.sv {1 {vlog -work work -sv -stats=none E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/control/npu_controller.sv
 Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
--- Compiling module store_unit
+-- Compiling module npu_controller
 
 Top level modules:
-	store_unit
+	npu_controller
 
-} {} {}} E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/rv32i_cpu/ex_state.sv {1 {vlog -work work -sv -stats=none E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/rv32i_cpu/ex_state.sv
+} {} {}} E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/compute/pe_array.sv {1 {vlog -work work -sv -stats=none E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/compute/pe_array.sv
 Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
--- Compiling module ex_stage
+-- Compiling module pe_array
 
 Top level modules:
-	ex_stage
+	pe_array
 
-} {} {}} E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/rv32i_cpu/id_state.sv {1 {vlog -work work -sv -stats=none E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/rv32i_cpu/id_state.sv
+} {} {}} E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/compute/data_distributor.sv {1 {vlog -work work -sv -stats=none E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/compute/data_distributor.sv
 Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
--- Compiling module id_stage
+-- Compiling module data_distributor
 
 Top level modules:
-	id_stage
+	data_distributor
 
-} {} {}} E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/rv32i_cpu/decoder.sv {1 {vlog -work work -sv -stats=none E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/rv32i_cpu/decoder.sv
+} {} {}} E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/memory/input_buffer.sv {1 {vlog -work work -sv -stats=none E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/memory/input_buffer.sv
 Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
--- Compiling module decoder
+-- Compiling module input_buffer
 
 Top level modules:
-	decoder
+	input_buffer
 
-} {} {}} E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/rv32i_cpu/load_unit.sv {1 {vlog -work work -sv -stats=none E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/rv32i_cpu/load_unit.sv
+} {} {}} E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/compute/pe.sv {1 {vlog -work work -sv -stats=none E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/compute/pe.sv
 Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
--- Compiling module load_unit
+-- Compiling module pe
 
 Top level modules:
-	load_unit
+	pe
 
-} {} {}} E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/rv32i_cpu/cpu_core.sv {1 {vlog -work work -sv -stats=none E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/rv32i_cpu/cpu_core.sv
+} {} {}} E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/memory/output_buffer.sv {1 {vlog -work work -sv -stats=none E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/memory/output_buffer.sv
 Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
--- Compiling module cpu_core
+-- Compiling module output_buffer
 
 Top level modules:
-	cpu_core
+	output_buffer
 
-} {} {}} E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/tb/rv32i_cpu/cpu_tb.sv {1 {vlog -work work -sv -stats=none E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/tb/rv32i_cpu/cpu_tb.sv
+} {} {}} E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/postprocess/requant_unit.sv {1 {vlog -work work -sv -stats=none E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/postprocess/requant_unit.sv
 Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
--- Compiling module cpu_tb
+-- Compiling module requant_unit
 
 Top level modules:
-	cpu_tb
+	requant_unit
 
-} {} {}} E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/rv32i_cpu/hazard_unit.sv {1 {vlog -work work -sv -stats=none E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/rv32i_cpu/hazard_unit.sv
+} {} {}} E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/compute/compute_sequencer.sv {1 {vlog -work work -sv -stats=none E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/compute/compute_sequencer.sv
 Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
--- Compiling module hazard_unit
+-- Compiling module compute_sequencer
 
 Top level modules:
-	hazard_unit
+	compute_sequencer
 
-} {} {}} E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/rv32i_cpu/if_stage.sv {1 {vlog -work work -sv -stats=none E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/rv32i_cpu/if_stage.sv
+} {} {}} E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/memory/npu_mem_1rw_abstract.sv {1 {vlog -work work -sv -stats=none E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/npu/memory/npu_mem_1rw_abstract.sv
 Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
--- Compiling module if_stage
+-- Compiling module npu_mem_1rw_abstract
 
 Top level modules:
-	if_stage
-
-} {} {}} E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/rv32i_cpu/alu.sv {1 {vlog -work work -sv -stats=none E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/rv32i_cpu/alu.sv
-Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
--- Compiling module alu
-
-Top level modules:
-	alu
-
-} {} {}} E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/rv32i_cpu/forwarding_unit.sv {1 {vlog -work work -sv -stats=none E:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/rtl/rv32i_cpu/forwarding_unit.sv
-Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
--- Compiling module forwarding_unit
-
-Top level modules:
-	forwarding_unit
+	npu_mem_1rw_abstract
 
 } {} {}}

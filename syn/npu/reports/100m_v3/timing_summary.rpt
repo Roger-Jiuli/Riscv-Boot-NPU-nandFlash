@@ -1,0 +1,1333 @@
+Warning: Design 'npu_top' has '3' unresolved references. For more detailed information, use the "link" command. (UID-341)
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 5
+Design : npu_top
+Version: O-2018.06-SP1
+Date   : Sat Nov 21 19:52:35 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: TYPICAL   Library: smic13_tt
+Wire Load Model Mode: segmented
+
+  Startpoint: u_npu_controller/run_kernel_w_reg[3]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: mem_araddr[18]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  input_buffer       reference_area_1000000
+                                           smic13_tt
+  pe_62              reference_area_20000  smic13_tt
+  pe_61              reference_area_20000  smic13_tt
+  pe_60              reference_area_20000  smic13_tt
+  pe_59              reference_area_20000  smic13_tt
+  pe_58              reference_area_20000  smic13_tt
+  pe_57              reference_area_20000  smic13_tt
+  pe_56              reference_area_20000  smic13_tt
+  pe_55              reference_area_20000  smic13_tt
+  pe_54              reference_area_20000  smic13_tt
+  pe_53              reference_area_20000  smic13_tt
+  pe_52              reference_area_20000  smic13_tt
+  pe_51              reference_area_20000  smic13_tt
+  pe_50              reference_area_20000  smic13_tt
+  pe_49              reference_area_20000  smic13_tt
+  pe_48              reference_area_20000  smic13_tt
+  pe_47              reference_area_20000  smic13_tt
+  pe_46              reference_area_20000  smic13_tt
+  pe_45              reference_area_20000  smic13_tt
+  pe_44              reference_area_20000  smic13_tt
+  pe_43              reference_area_20000  smic13_tt
+  pe_42              reference_area_20000  smic13_tt
+  pe_41              reference_area_20000  smic13_tt
+  pe_40              reference_area_20000  smic13_tt
+  pe_39              reference_area_20000  smic13_tt
+  pe_38              reference_area_20000  smic13_tt
+  pe_37              reference_area_20000  smic13_tt
+  pe_36              reference_area_20000  smic13_tt
+  pe_35              reference_area_20000  smic13_tt
+  pe_34              reference_area_20000  smic13_tt
+  pe_33              reference_area_20000  smic13_tt
+  pe_32              reference_area_20000  smic13_tt
+  pe_31              reference_area_20000  smic13_tt
+  pe_30              reference_area_20000  smic13_tt
+  pe_29              reference_area_20000  smic13_tt
+  pe_28              reference_area_20000  smic13_tt
+  pe_27              reference_area_20000  smic13_tt
+  pe_26              reference_area_20000  smic13_tt
+  pe_25              reference_area_20000  smic13_tt
+  pe_24              reference_area_20000  smic13_tt
+  pe_23              reference_area_20000  smic13_tt
+  pe_22              reference_area_20000  smic13_tt
+  pe_21              reference_area_20000  smic13_tt
+  pe_20              reference_area_20000  smic13_tt
+  pe_19              reference_area_20000  smic13_tt
+  pe_18              reference_area_20000  smic13_tt
+  pe_17              reference_area_20000  smic13_tt
+  pe_16              reference_area_20000  smic13_tt
+  pe_15              reference_area_20000  smic13_tt
+  pe_14              reference_area_20000  smic13_tt
+  pe_13              reference_area_20000  smic13_tt
+  pe_12              reference_area_20000  smic13_tt
+  pe_11              reference_area_20000  smic13_tt
+  pe_10              reference_area_20000  smic13_tt
+  pe_9               reference_area_20000  smic13_tt
+  pe_8               reference_area_20000  smic13_tt
+  pe_7               reference_area_20000  smic13_tt
+  pe_6               reference_area_20000  smic13_tt
+  pe_5               reference_area_20000  smic13_tt
+  pe_4               reference_area_20000  smic13_tt
+  pe_3               reference_area_20000  smic13_tt
+  pe_2               reference_area_20000  smic13_tt
+  pe_1               reference_area_20000  smic13_tt
+  pe_0               reference_area_20000  smic13_tt
+  pe_63              reference_area_20000  smic13_tt
+  output_buffer      reference_area_20000  smic13_tt
+  requant_unit       reference_area_1000000
+                                           smic13_tt
+  pe_array           reference_area_1000000
+                                           smic13_tt
+  data_distributor   reference_area_20000  smic13_tt
+  compute_c1         reference_area_20000  smic13_tt
+  compute_sequencer  reference_area_20000  smic13_tt
+  bias_buffer        reference_area_20000  smic13_tt
+  weight_buffer      reference_area_20000  smic13_tt
+  npu_mem_engine     reference_area_1000000
+                                           smic13_tt
+  npu_addr_gen       reference_area_1000000
+                                           smic13_tt
+  npu_controller     reference_area_100000 smic13_tt
+  npu_top            reference_area_2500000
+                                           smic13_tt
+  npu_regfile        reference_area_100000 smic13_tt
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_npu_controller/run_kernel_w_reg[3]/CK (FFDRHQHD3X)
+                                                          0.00 #     0.00 r
+  u_npu_controller/run_kernel_w_reg[3]/Q (FFDRHQHD3X)     0.20       0.20 r
+  u_npu_controller/run_kernel_w[3] (npu_controller)       0.00       0.20 r
+  u_npu_mem_engine/run_kernel_w[3] (npu_mem_engine)       0.00       0.20 r
+  u_npu_mem_engine/U521/Z (INVHD4X)                       0.03       0.23 f
+  u_npu_mem_engine/U522/Z (NAND2HD3X)                     0.07       0.29 r
+  u_npu_mem_engine/U4394/Z (INVHD2X)                      0.03       0.33 f
+  u_npu_mem_engine/U3931/Z (NAND2HD3X)                    0.07       0.39 r
+  u_npu_mem_engine/U3930/Z (NOR2HD3X)                     0.03       0.43 f
+  u_npu_mem_engine/U792/Z (NAND2HD2X)                     0.06       0.49 r
+  u_npu_mem_engine/U429/Z (NAND2HD2X)                     0.04       0.53 f
+  u_npu_mem_engine/U6655/Z (AOI21HD1X)                    0.14       0.67 r
+  u_npu_mem_engine/U6656/Z (NAND2HD2X)                    0.06       0.73 f
+  u_npu_mem_engine/U6657/Z (NAND2HD3X)                    0.07       0.81 r
+  u_npu_mem_engine/U847/Z (INVHD7X)                       0.05       0.85 f
+  u_npu_mem_engine/U4103/Z (NOR2HD3X)                     0.07       0.92 r
+  u_npu_mem_engine/U4118/Z (NOR2HD3X)                     0.04       0.96 f
+  u_npu_mem_engine/U5000/Z (NAND2HD3X)                    0.06       1.02 r
+  u_npu_mem_engine/U6666/Z (NAND2HD3X)                    0.04       1.06 f
+  u_npu_mem_engine/U6668/Z (NAND2HD3X)                    0.07       1.13 r
+  u_npu_mem_engine/U6669/Z (NAND2HD3X)                    0.10       1.23 f
+  u_npu_mem_engine/U4065/Z (INVHD4X)                      0.06       1.30 r
+  u_npu_mem_engine/U4064/Z (NOR2B1HD2X)                   0.03       1.33 f
+  u_npu_mem_engine/U6691/Z (OR3HD2X)                      0.23       1.56 f
+  u_npu_mem_engine/U7020/Z (NAND2HD2X)                    0.08       1.64 r
+  u_npu_mem_engine/U863/Z (NAND2HD3X)                     0.04       1.68 f
+  u_npu_mem_engine/U4108/Z (NAND2HD3X)                    0.05       1.74 r
+  u_npu_mem_engine/U7021/Z (AND3HD2X)                     0.14       1.88 r
+  u_npu_mem_engine/U936/Z (INVHD4X)                       0.04       1.91 f
+  u_npu_mem_engine/U838/Z (INVHD8X)                       0.05       1.96 r
+  u_npu_mem_engine/U7022/Z (INVHD4X)                      0.05       2.01 f
+  u_npu_mem_engine/U7192/Z (NAND2HD3X)                    0.09       2.10 r
+  u_npu_mem_engine/U952/Z (INVHD3X)                       0.05       2.15 f
+  u_npu_mem_engine/U7201/Z (NAND2HD1X)                    0.09       2.25 r
+  u_npu_mem_engine/U4027/Z (NAND2HD3X)                    0.07       2.32 f
+  u_npu_mem_engine/U7209/Z (XNOR2HD2X)                    0.15       2.47 f
+  u_npu_mem_engine/U5048/Z (NAND2HD2X)                    0.05       2.52 r
+  u_npu_mem_engine/U4001/Z (XNOR2HD2X)                    0.20       2.72 f
+  u_npu_mem_engine/U5047/Z (INVCLKHD2X)                   0.05       2.76 r
+  u_npu_mem_engine/U5046/Z (NAND2HD2X)                    0.05       2.82 f
+  u_npu_mem_engine/U7210/Z (AND2CLKHD3X)                  0.11       2.92 f
+  u_npu_mem_engine/U5578/Z (NAND2HD3X)                    0.06       2.98 r
+  u_npu_mem_engine/U5577/Z (NAND2HD3X)                    0.04       3.02 f
+  u_npu_mem_engine/U5576/Z (NAND2HD3X)                    0.08       3.10 r
+  u_npu_mem_engine/U5575/Z (INVHD8X)                      0.05       3.15 f
+  u_npu_mem_engine/U871/Z (NAND2HD3X)                     0.04       3.19 r
+  u_npu_mem_engine/U4915/Z (XNOR2HD3X)                    0.20       3.39 f
+  u_npu_mem_engine/U5646/Z (INVHD3X)                      0.05       3.44 r
+  u_npu_mem_engine/U5179/Z (NAND2HD3X)                    0.06       3.50 f
+  u_npu_mem_engine/U867/Z (INVHD4X)                       0.04       3.54 r
+  u_npu_mem_engine/U4008/Z (NAND2HD3X)                    0.04       3.58 f
+  u_npu_mem_engine/U4906/Z (NAND2HD3X)                    0.05       3.63 r
+  u_npu_mem_engine/U7244/Z (OR2HD2X)                      0.11       3.74 r
+  u_npu_mem_engine/U4039/Z (NAND2HD3X)                    0.04       3.78 f
+  u_npu_mem_engine/U7245/Z (NAND2HD2X)                    0.04       3.82 r
+  u_npu_mem_engine/U7246/Z (XOR2HD2X)                     0.17       3.99 f
+  u_npu_mem_engine/U4831/Z (MUX2HD2X)                     0.20       4.19 f
+  u_npu_mem_engine/U7254/Z (INVCLKHD2X)                   0.05       4.24 r
+  u_npu_mem_engine/U4879/Z (NAND2B1HD2X)                  0.05       4.29 f
+  u_npu_mem_engine/U4972/Z (OAI22B2HD2X)                  0.10       4.39 r
+  u_npu_mem_engine/U5309/Z (AOI21HD1X)                    0.07       4.45 f
+  u_npu_mem_engine/U2920/Z (NAND2HD2X)                    0.08       4.54 r
+  u_npu_mem_engine/U5305/Z (INVHD4X)                      0.04       4.57 f
+  u_npu_mem_engine/U5413/Z (INVHD8X)                      0.06       4.64 r
+  u_npu_mem_engine/U4145/Z (MUX2HD3X)                     0.22       4.86 f
+  u_npu_mem_engine/U5065/Z (NAND2HD3X)                    0.07       4.92 r
+  u_npu_mem_engine/U5064/Z (AND3HD2X)                     0.13       5.05 r
+  u_npu_mem_engine/U914/Z (NAND2HD3X)                     0.04       5.09 f
+  u_npu_mem_engine/U7277/Z (NAND2HD3X)                    0.09       5.19 r
+  u_npu_mem_engine/U828/Z (NAND2HD3X)                     0.04       5.22 f
+  u_npu_mem_engine/U827/Z (AND2CLKHD4X)                   0.12       5.34 f
+  u_npu_mem_engine/U5241/Z (INVHD8X)                      0.07       5.41 r
+  u_npu_mem_engine/U4156/Z (MUX2HD3X)                     0.22       5.63 f
+  u_npu_mem_engine/U5574/Z (NOR2HD3X)                     0.10       5.73 r
+  u_npu_mem_engine/U842/Z (NAND2HD3X)                     0.05       5.78 f
+  u_npu_mem_engine/U5569/Z (NAND2HD3X)                    0.06       5.84 r
+  u_npu_mem_engine/U7301/Z (AND2CLKHD3X)                  0.11       5.94 r
+  u_npu_mem_engine/U5342/Z (NOR2HD3X)                     0.04       5.98 f
+  u_npu_mem_engine/U7306/Z (NAND2HD3X)                    0.13       6.12 r
+  u_npu_mem_engine/U4003/Z (MUX2HD3X)                     0.22       6.34 f
+  u_npu_mem_engine/U7341/Z (NAND2B1HD2X)                  0.09       6.42 r
+  u_npu_mem_engine/U707/Z (AND2HD2X)                      0.11       6.54 r
+  u_npu_mem_engine/U3805/Z (NAND2HD3X)                    0.04       6.58 f
+  u_npu_mem_engine/U7347/Z (NAND2HD3X)                    0.09       6.67 r
+  u_npu_mem_engine/U7348/Z (NAND2HD2X)                    0.06       6.73 f
+  u_npu_mem_engine/U7349/Z (NAND2HD3X)                    0.14       6.86 r
+  u_npu_mem_engine/U4112/Z (MUX2HD2X)                     0.22       7.08 f
+  u_npu_mem_engine/U4082/Z (NAND2HD3X)                    0.08       7.16 r
+  u_npu_mem_engine/U5248/Z (AND3HD2X)                     0.14       7.30 r
+  u_npu_mem_engine/U951/Z (NAND2HD3X)                     0.04       7.34 f
+  u_npu_mem_engine/U7407/Z (NAND2HD3X)                    0.09       7.44 r
+  u_npu_mem_engine/U4170/Z (NAND2HD3X)                    0.04       7.48 f
+  u_npu_mem_engine/U7408/Z (NAND2HD3X)                    0.05       7.53 r
+  u_npu_mem_engine/U4178/Z (INVHD4X)                      0.04       7.57 f
+  u_npu_mem_engine/U4179/Z (INVHD8X)                      0.06       7.63 r
+  u_npu_mem_engine/U7491/Z (MUX2HD3X)                     0.21       7.85 f
+  u_npu_mem_engine/U5674/Z (NAND2HD3X)                    0.09       7.94 r
+  u_npu_mem_engine/U887/Z (NAND2HD3X)                     0.05       7.98 f
+  u_npu_mem_engine/U4892/Z (NOR2HD3X)                     0.08       8.06 r
+  u_npu_mem_engine/U770/Z (INVHD2X)                       0.03       8.10 f
+  u_npu_mem_engine/U5770/Z (NAND2HD3X)                    0.07       8.17 r
+  u_npu_mem_engine/U5769/Z (NAND2HD3X)                    0.06       8.23 f
+  u_npu_mem_engine/U804/Z (INVHD4X)                       0.04       8.27 r
+  u_npu_mem_engine/U5768/Z (NAND2HD3X)                    0.04       8.31 f
+  u_npu_mem_engine/U5888/Z (NAND2HD3X)                    0.05       8.36 r
+  u_npu_mem_engine/U4186/Z (INVHD4X)                      0.04       8.40 f
+  u_npu_mem_engine/U4187/Z (INVHD8X)                      0.06       8.46 r
+  u_npu_mem_engine/U4131/Z (MUX2CLKHD2X)                  0.24       8.69 f
+  u_npu_mem_engine/U4129/Z (NOR2HD3X)                     0.11       8.80 r
+  u_npu_mem_engine/U5004/Z (NAND2HD3X)                    0.05       8.85 f
+  u_npu_mem_engine/U5708/Z (NAND2HD3X)                    0.06       8.91 r
+  u_npu_mem_engine/U5707/Z (NAND2HD3X)                    0.04       8.95 f
+  u_npu_mem_engine/U578/Z (INVCLKHD3X)                    0.04       8.99 r
+  u_npu_mem_engine/U5706/Z (NOR2HD3X)                     0.03       9.02 f
+  u_npu_mem_engine/U5508/Z (NAND2HD3X)                    0.08       9.11 r
+  u_npu_mem_engine/U4139/Z (INVHD8X)                      0.05       9.15 f
+  u_npu_mem_engine/U5417/Z (MUX2HD2X)                     0.20       9.35 r
+  u_npu_mem_engine/U843/Z (INVHD4X)                       0.03       9.39 f
+  u_npu_mem_engine/U5493/Z (NAND2HD3X)                    0.06       9.45 r
+  u_npu_mem_engine/U819/Z (INVHD4X)                       0.02       9.47 f
+  u_npu_mem_engine/U5133/Z (NAND2HD3X)                    0.04       9.51 r
+  u_npu_mem_engine/U5132/Z (NAND2HD3X)                    0.05       9.56 f
+  u_npu_mem_engine/U2452/Z (INVHD4X)                      0.05       9.61 r
+  u_npu_mem_engine/U5438/Z (NOR2HD3X)                     0.04       9.65 f
+  u_npu_mem_engine/U5350/Z (NOR2HD3X)                     0.08       9.72 r
+  u_npu_mem_engine/U5883/Z (AND3HD2X)                     0.22       9.95 r
+  u_npu_mem_engine/U5882/Z (BUFHD4X)                      0.09      10.04 r
+  u_npu_mem_engine/U7628/Z (NAND2HD3X)                    0.04      10.08 f
+  u_npu_mem_engine/U7629/Z (NAND2HD3X)                    0.12      10.20 r
+  u_npu_mem_engine/weight_kh[1] (npu_mem_engine)          0.00      10.20 r
+  u_npu_addr_gen/weight_kh[1] (npu_addr_gen)              0.00      10.20 r
+  u_npu_addr_gen/U1645/Z (XNOR2HD3X)                      0.20      10.39 f
+  u_npu_addr_gen/U17015/Z (OAI22B2HD2X)                   0.10      10.49 r
+  u_npu_addr_gen/U17494/CO (FAHHD1X)                      0.27      10.77 r
+  u_npu_addr_gen/U14928/CO (FAHHD1X)                      0.23      11.00 r
+  u_npu_addr_gen/U14941/S (FAHD2X)                        0.36      11.36 f
+  u_npu_addr_gen/U17498/Z (NOR2HD3X)                      0.12      11.47 r
+  u_npu_addr_gen/U16943/Z (OAI21HD1X)                     0.06      11.54 f
+  u_npu_addr_gen/U17040/Z (AOI21HD2X)                     0.21      11.75 r
+  u_npu_addr_gen/U17002/Z (NOR2HD3X)                      0.04      11.79 f
+  u_npu_addr_gen/U17001/Z (NOR2HD3X)                      0.11      11.90 r
+  u_npu_addr_gen/U1648/Z (INVHD7X)                        0.09      11.99 f
+  u_npu_addr_gen/U17762/Z (AOI21HD1X)                     0.14      12.12 r
+  u_npu_addr_gen/U1267/Z (XNOR2HD2X)                      0.20      12.32 f
+  u_npu_addr_gen/weight_addr[18] (npu_addr_gen)           0.00      12.32 f
+  u_npu_mem_engine/weight_addr[18] (npu_mem_engine)       0.00      12.32 f
+  u_npu_mem_engine/U399/Z (NAND2HD2X)                     0.06      12.38 r
+  u_npu_mem_engine/U452/Z (NAND2HD2X)                     0.05      12.43 f
+  u_npu_mem_engine/mem_araddr[18] (npu_mem_engine)        0.00      12.43 f
+  mem_araddr[18] (out)                                    0.00      12.43 f
+  data arrival time                                                 12.43
+
+  clock clk (rise edge)                                  10.00      10.00
+  clock network delay (ideal)                             0.00      10.00
+  clock uncertainty                                      -1.00       9.00
+  output external delay                                  -1.00       8.00
+  data required time                                                 8.00
+  --------------------------------------------------------------------------
+  data required time                                                 8.00
+  data arrival time                                                -12.43
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -4.43
+
+
+  Startpoint: u_npu_controller/run_kernel_w_reg[3]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: mem_araddr[22]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  input_buffer       reference_area_1000000
+                                           smic13_tt
+  pe_62              reference_area_20000  smic13_tt
+  pe_61              reference_area_20000  smic13_tt
+  pe_60              reference_area_20000  smic13_tt
+  pe_59              reference_area_20000  smic13_tt
+  pe_58              reference_area_20000  smic13_tt
+  pe_57              reference_area_20000  smic13_tt
+  pe_56              reference_area_20000  smic13_tt
+  pe_55              reference_area_20000  smic13_tt
+  pe_54              reference_area_20000  smic13_tt
+  pe_53              reference_area_20000  smic13_tt
+  pe_52              reference_area_20000  smic13_tt
+  pe_51              reference_area_20000  smic13_tt
+  pe_50              reference_area_20000  smic13_tt
+  pe_49              reference_area_20000  smic13_tt
+  pe_48              reference_area_20000  smic13_tt
+  pe_47              reference_area_20000  smic13_tt
+  pe_46              reference_area_20000  smic13_tt
+  pe_45              reference_area_20000  smic13_tt
+  pe_44              reference_area_20000  smic13_tt
+  pe_43              reference_area_20000  smic13_tt
+  pe_42              reference_area_20000  smic13_tt
+  pe_41              reference_area_20000  smic13_tt
+  pe_40              reference_area_20000  smic13_tt
+  pe_39              reference_area_20000  smic13_tt
+  pe_38              reference_area_20000  smic13_tt
+  pe_37              reference_area_20000  smic13_tt
+  pe_36              reference_area_20000  smic13_tt
+  pe_35              reference_area_20000  smic13_tt
+  pe_34              reference_area_20000  smic13_tt
+  pe_33              reference_area_20000  smic13_tt
+  pe_32              reference_area_20000  smic13_tt
+  pe_31              reference_area_20000  smic13_tt
+  pe_30              reference_area_20000  smic13_tt
+  pe_29              reference_area_20000  smic13_tt
+  pe_28              reference_area_20000  smic13_tt
+  pe_27              reference_area_20000  smic13_tt
+  pe_26              reference_area_20000  smic13_tt
+  pe_25              reference_area_20000  smic13_tt
+  pe_24              reference_area_20000  smic13_tt
+  pe_23              reference_area_20000  smic13_tt
+  pe_22              reference_area_20000  smic13_tt
+  pe_21              reference_area_20000  smic13_tt
+  pe_20              reference_area_20000  smic13_tt
+  pe_19              reference_area_20000  smic13_tt
+  pe_18              reference_area_20000  smic13_tt
+  pe_17              reference_area_20000  smic13_tt
+  pe_16              reference_area_20000  smic13_tt
+  pe_15              reference_area_20000  smic13_tt
+  pe_14              reference_area_20000  smic13_tt
+  pe_13              reference_area_20000  smic13_tt
+  pe_12              reference_area_20000  smic13_tt
+  pe_11              reference_area_20000  smic13_tt
+  pe_10              reference_area_20000  smic13_tt
+  pe_9               reference_area_20000  smic13_tt
+  pe_8               reference_area_20000  smic13_tt
+  pe_7               reference_area_20000  smic13_tt
+  pe_6               reference_area_20000  smic13_tt
+  pe_5               reference_area_20000  smic13_tt
+  pe_4               reference_area_20000  smic13_tt
+  pe_3               reference_area_20000  smic13_tt
+  pe_2               reference_area_20000  smic13_tt
+  pe_1               reference_area_20000  smic13_tt
+  pe_0               reference_area_20000  smic13_tt
+  pe_63              reference_area_20000  smic13_tt
+  output_buffer      reference_area_20000  smic13_tt
+  requant_unit       reference_area_1000000
+                                           smic13_tt
+  pe_array           reference_area_1000000
+                                           smic13_tt
+  data_distributor   reference_area_20000  smic13_tt
+  compute_c1         reference_area_20000  smic13_tt
+  compute_sequencer  reference_area_20000  smic13_tt
+  bias_buffer        reference_area_20000  smic13_tt
+  weight_buffer      reference_area_20000  smic13_tt
+  npu_mem_engine     reference_area_1000000
+                                           smic13_tt
+  npu_addr_gen       reference_area_1000000
+                                           smic13_tt
+  npu_controller     reference_area_100000 smic13_tt
+  npu_top            reference_area_2500000
+                                           smic13_tt
+  npu_regfile        reference_area_100000 smic13_tt
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_npu_controller/run_kernel_w_reg[3]/CK (FFDRHQHD3X)
+                                                          0.00 #     0.00 r
+  u_npu_controller/run_kernel_w_reg[3]/Q (FFDRHQHD3X)     0.20       0.20 r
+  u_npu_controller/run_kernel_w[3] (npu_controller)       0.00       0.20 r
+  u_npu_mem_engine/run_kernel_w[3] (npu_mem_engine)       0.00       0.20 r
+  u_npu_mem_engine/U521/Z (INVHD4X)                       0.03       0.23 f
+  u_npu_mem_engine/U522/Z (NAND2HD3X)                     0.07       0.29 r
+  u_npu_mem_engine/U4394/Z (INVHD2X)                      0.03       0.33 f
+  u_npu_mem_engine/U3931/Z (NAND2HD3X)                    0.07       0.39 r
+  u_npu_mem_engine/U3930/Z (NOR2HD3X)                     0.03       0.43 f
+  u_npu_mem_engine/U792/Z (NAND2HD2X)                     0.06       0.49 r
+  u_npu_mem_engine/U429/Z (NAND2HD2X)                     0.04       0.53 f
+  u_npu_mem_engine/U6655/Z (AOI21HD1X)                    0.14       0.67 r
+  u_npu_mem_engine/U6656/Z (NAND2HD2X)                    0.06       0.73 f
+  u_npu_mem_engine/U6657/Z (NAND2HD3X)                    0.07       0.81 r
+  u_npu_mem_engine/U847/Z (INVHD7X)                       0.05       0.85 f
+  u_npu_mem_engine/U4103/Z (NOR2HD3X)                     0.07       0.92 r
+  u_npu_mem_engine/U4118/Z (NOR2HD3X)                     0.04       0.96 f
+  u_npu_mem_engine/U5000/Z (NAND2HD3X)                    0.06       1.02 r
+  u_npu_mem_engine/U6666/Z (NAND2HD3X)                    0.04       1.06 f
+  u_npu_mem_engine/U6668/Z (NAND2HD3X)                    0.07       1.13 r
+  u_npu_mem_engine/U6669/Z (NAND2HD3X)                    0.10       1.23 f
+  u_npu_mem_engine/U4065/Z (INVHD4X)                      0.06       1.30 r
+  u_npu_mem_engine/U4064/Z (NOR2B1HD2X)                   0.03       1.33 f
+  u_npu_mem_engine/U6691/Z (OR3HD2X)                      0.23       1.56 f
+  u_npu_mem_engine/U7020/Z (NAND2HD2X)                    0.08       1.64 r
+  u_npu_mem_engine/U863/Z (NAND2HD3X)                     0.04       1.68 f
+  u_npu_mem_engine/U4108/Z (NAND2HD3X)                    0.05       1.74 r
+  u_npu_mem_engine/U7021/Z (AND3HD2X)                     0.14       1.88 r
+  u_npu_mem_engine/U936/Z (INVHD4X)                       0.04       1.91 f
+  u_npu_mem_engine/U838/Z (INVHD8X)                       0.05       1.96 r
+  u_npu_mem_engine/U7022/Z (INVHD4X)                      0.05       2.01 f
+  u_npu_mem_engine/U7192/Z (NAND2HD3X)                    0.09       2.10 r
+  u_npu_mem_engine/U952/Z (INVHD3X)                       0.05       2.15 f
+  u_npu_mem_engine/U7201/Z (NAND2HD1X)                    0.09       2.25 r
+  u_npu_mem_engine/U4027/Z (NAND2HD3X)                    0.07       2.32 f
+  u_npu_mem_engine/U7209/Z (XNOR2HD2X)                    0.15       2.47 f
+  u_npu_mem_engine/U5048/Z (NAND2HD2X)                    0.05       2.52 r
+  u_npu_mem_engine/U4001/Z (XNOR2HD2X)                    0.20       2.72 f
+  u_npu_mem_engine/U5047/Z (INVCLKHD2X)                   0.05       2.76 r
+  u_npu_mem_engine/U5046/Z (NAND2HD2X)                    0.05       2.82 f
+  u_npu_mem_engine/U7210/Z (AND2CLKHD3X)                  0.11       2.92 f
+  u_npu_mem_engine/U5578/Z (NAND2HD3X)                    0.06       2.98 r
+  u_npu_mem_engine/U5577/Z (NAND2HD3X)                    0.04       3.02 f
+  u_npu_mem_engine/U5576/Z (NAND2HD3X)                    0.08       3.10 r
+  u_npu_mem_engine/U5575/Z (INVHD8X)                      0.05       3.15 f
+  u_npu_mem_engine/U871/Z (NAND2HD3X)                     0.04       3.19 r
+  u_npu_mem_engine/U4915/Z (XNOR2HD3X)                    0.20       3.39 f
+  u_npu_mem_engine/U5646/Z (INVHD3X)                      0.05       3.44 r
+  u_npu_mem_engine/U5179/Z (NAND2HD3X)                    0.06       3.50 f
+  u_npu_mem_engine/U867/Z (INVHD4X)                       0.04       3.54 r
+  u_npu_mem_engine/U4008/Z (NAND2HD3X)                    0.04       3.58 f
+  u_npu_mem_engine/U4906/Z (NAND2HD3X)                    0.05       3.63 r
+  u_npu_mem_engine/U7244/Z (OR2HD2X)                      0.11       3.74 r
+  u_npu_mem_engine/U4039/Z (NAND2HD3X)                    0.04       3.78 f
+  u_npu_mem_engine/U7245/Z (NAND2HD2X)                    0.04       3.82 r
+  u_npu_mem_engine/U7246/Z (XOR2HD2X)                     0.17       3.99 f
+  u_npu_mem_engine/U4831/Z (MUX2HD2X)                     0.20       4.19 f
+  u_npu_mem_engine/U7254/Z (INVCLKHD2X)                   0.05       4.24 r
+  u_npu_mem_engine/U4879/Z (NAND2B1HD2X)                  0.05       4.29 f
+  u_npu_mem_engine/U4972/Z (OAI22B2HD2X)                  0.10       4.39 r
+  u_npu_mem_engine/U5309/Z (AOI21HD1X)                    0.07       4.45 f
+  u_npu_mem_engine/U2920/Z (NAND2HD2X)                    0.08       4.54 r
+  u_npu_mem_engine/U5305/Z (INVHD4X)                      0.04       4.57 f
+  u_npu_mem_engine/U5413/Z (INVHD8X)                      0.06       4.64 r
+  u_npu_mem_engine/U4145/Z (MUX2HD3X)                     0.22       4.86 f
+  u_npu_mem_engine/U5065/Z (NAND2HD3X)                    0.07       4.92 r
+  u_npu_mem_engine/U5064/Z (AND3HD2X)                     0.13       5.05 r
+  u_npu_mem_engine/U914/Z (NAND2HD3X)                     0.04       5.09 f
+  u_npu_mem_engine/U7277/Z (NAND2HD3X)                    0.09       5.19 r
+  u_npu_mem_engine/U828/Z (NAND2HD3X)                     0.04       5.22 f
+  u_npu_mem_engine/U827/Z (AND2CLKHD4X)                   0.12       5.34 f
+  u_npu_mem_engine/U5241/Z (INVHD8X)                      0.07       5.41 r
+  u_npu_mem_engine/U4156/Z (MUX2HD3X)                     0.22       5.63 f
+  u_npu_mem_engine/U5574/Z (NOR2HD3X)                     0.10       5.73 r
+  u_npu_mem_engine/U842/Z (NAND2HD3X)                     0.05       5.78 f
+  u_npu_mem_engine/U5569/Z (NAND2HD3X)                    0.06       5.84 r
+  u_npu_mem_engine/U7301/Z (AND2CLKHD3X)                  0.11       5.94 r
+  u_npu_mem_engine/U5342/Z (NOR2HD3X)                     0.04       5.98 f
+  u_npu_mem_engine/U7306/Z (NAND2HD3X)                    0.13       6.12 r
+  u_npu_mem_engine/U4003/Z (MUX2HD3X)                     0.22       6.34 f
+  u_npu_mem_engine/U7341/Z (NAND2B1HD2X)                  0.09       6.42 r
+  u_npu_mem_engine/U707/Z (AND2HD2X)                      0.11       6.54 r
+  u_npu_mem_engine/U3805/Z (NAND2HD3X)                    0.04       6.58 f
+  u_npu_mem_engine/U7347/Z (NAND2HD3X)                    0.09       6.67 r
+  u_npu_mem_engine/U7348/Z (NAND2HD2X)                    0.06       6.73 f
+  u_npu_mem_engine/U7349/Z (NAND2HD3X)                    0.14       6.86 r
+  u_npu_mem_engine/U4112/Z (MUX2HD2X)                     0.22       7.08 f
+  u_npu_mem_engine/U4082/Z (NAND2HD3X)                    0.08       7.16 r
+  u_npu_mem_engine/U5248/Z (AND3HD2X)                     0.14       7.30 r
+  u_npu_mem_engine/U951/Z (NAND2HD3X)                     0.04       7.34 f
+  u_npu_mem_engine/U7407/Z (NAND2HD3X)                    0.09       7.44 r
+  u_npu_mem_engine/U4170/Z (NAND2HD3X)                    0.04       7.48 f
+  u_npu_mem_engine/U7408/Z (NAND2HD3X)                    0.05       7.53 r
+  u_npu_mem_engine/U4178/Z (INVHD4X)                      0.04       7.57 f
+  u_npu_mem_engine/U4179/Z (INVHD8X)                      0.06       7.63 r
+  u_npu_mem_engine/U7491/Z (MUX2HD3X)                     0.21       7.85 f
+  u_npu_mem_engine/U5674/Z (NAND2HD3X)                    0.09       7.94 r
+  u_npu_mem_engine/U887/Z (NAND2HD3X)                     0.05       7.98 f
+  u_npu_mem_engine/U4892/Z (NOR2HD3X)                     0.08       8.06 r
+  u_npu_mem_engine/U770/Z (INVHD2X)                       0.03       8.10 f
+  u_npu_mem_engine/U5770/Z (NAND2HD3X)                    0.07       8.17 r
+  u_npu_mem_engine/U5769/Z (NAND2HD3X)                    0.06       8.23 f
+  u_npu_mem_engine/U804/Z (INVHD4X)                       0.04       8.27 r
+  u_npu_mem_engine/U5768/Z (NAND2HD3X)                    0.04       8.31 f
+  u_npu_mem_engine/U5888/Z (NAND2HD3X)                    0.05       8.36 r
+  u_npu_mem_engine/U4186/Z (INVHD4X)                      0.04       8.40 f
+  u_npu_mem_engine/U4187/Z (INVHD8X)                      0.06       8.46 r
+  u_npu_mem_engine/U4131/Z (MUX2CLKHD2X)                  0.24       8.69 f
+  u_npu_mem_engine/U4129/Z (NOR2HD3X)                     0.11       8.80 r
+  u_npu_mem_engine/U5004/Z (NAND2HD3X)                    0.05       8.85 f
+  u_npu_mem_engine/U5708/Z (NAND2HD3X)                    0.06       8.91 r
+  u_npu_mem_engine/U5707/Z (NAND2HD3X)                    0.04       8.95 f
+  u_npu_mem_engine/U578/Z (INVCLKHD3X)                    0.04       8.99 r
+  u_npu_mem_engine/U5706/Z (NOR2HD3X)                     0.03       9.02 f
+  u_npu_mem_engine/U5508/Z (NAND2HD3X)                    0.08       9.11 r
+  u_npu_mem_engine/U4139/Z (INVHD8X)                      0.05       9.15 f
+  u_npu_mem_engine/U5417/Z (MUX2HD2X)                     0.20       9.35 r
+  u_npu_mem_engine/U843/Z (INVHD4X)                       0.03       9.39 f
+  u_npu_mem_engine/U5493/Z (NAND2HD3X)                    0.06       9.45 r
+  u_npu_mem_engine/U819/Z (INVHD4X)                       0.02       9.47 f
+  u_npu_mem_engine/U5133/Z (NAND2HD3X)                    0.04       9.51 r
+  u_npu_mem_engine/U5132/Z (NAND2HD3X)                    0.05       9.56 f
+  u_npu_mem_engine/U2452/Z (INVHD4X)                      0.05       9.61 r
+  u_npu_mem_engine/U5438/Z (NOR2HD3X)                     0.04       9.65 f
+  u_npu_mem_engine/U5350/Z (NOR2HD3X)                     0.08       9.72 r
+  u_npu_mem_engine/U5883/Z (AND3HD2X)                     0.22       9.95 r
+  u_npu_mem_engine/U5882/Z (BUFHD4X)                      0.09      10.04 r
+  u_npu_mem_engine/U7628/Z (NAND2HD3X)                    0.04      10.08 f
+  u_npu_mem_engine/U7629/Z (NAND2HD3X)                    0.12      10.20 r
+  u_npu_mem_engine/weight_kh[1] (npu_mem_engine)          0.00      10.20 r
+  u_npu_addr_gen/weight_kh[1] (npu_addr_gen)              0.00      10.20 r
+  u_npu_addr_gen/U1645/Z (XNOR2HD3X)                      0.20      10.39 f
+  u_npu_addr_gen/U17015/Z (OAI22B2HD2X)                   0.10      10.49 r
+  u_npu_addr_gen/U17494/CO (FAHHD1X)                      0.27      10.77 r
+  u_npu_addr_gen/U14928/CO (FAHHD1X)                      0.23      11.00 r
+  u_npu_addr_gen/U14941/S (FAHD2X)                        0.36      11.36 f
+  u_npu_addr_gen/U17498/Z (NOR2HD3X)                      0.12      11.47 r
+  u_npu_addr_gen/U16943/Z (OAI21HD1X)                     0.06      11.54 f
+  u_npu_addr_gen/U17040/Z (AOI21HD2X)                     0.21      11.75 r
+  u_npu_addr_gen/U17002/Z (NOR2HD3X)                      0.04      11.79 f
+  u_npu_addr_gen/U17001/Z (NOR2HD3X)                      0.11      11.90 r
+  u_npu_addr_gen/U1648/Z (INVHD7X)                        0.09      11.99 f
+  u_npu_addr_gen/U17753/Z (AOI21HD1X)                     0.14      12.12 r
+  u_npu_addr_gen/U1268/Z (XNOR2HD2X)                      0.20      12.32 f
+  u_npu_addr_gen/weight_addr[22] (npu_addr_gen)           0.00      12.32 f
+  u_npu_mem_engine/weight_addr[22] (npu_mem_engine)       0.00      12.32 f
+  u_npu_mem_engine/U400/Z (NAND2HD2X)                     0.06      12.38 r
+  u_npu_mem_engine/U453/Z (NAND2HD2X)                     0.05      12.43 f
+  u_npu_mem_engine/mem_araddr[22] (npu_mem_engine)        0.00      12.43 f
+  mem_araddr[22] (out)                                    0.00      12.43 f
+  data arrival time                                                 12.43
+
+  clock clk (rise edge)                                  10.00      10.00
+  clock network delay (ideal)                             0.00      10.00
+  clock uncertainty                                      -1.00       9.00
+  output external delay                                  -1.00       8.00
+  data required time                                                 8.00
+  --------------------------------------------------------------------------
+  data required time                                                 8.00
+  data arrival time                                                -12.43
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -4.43
+
+
+  Startpoint: u_npu_controller/run_kernel_w_reg[3]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: mem_araddr[25]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  input_buffer       reference_area_1000000
+                                           smic13_tt
+  pe_62              reference_area_20000  smic13_tt
+  pe_61              reference_area_20000  smic13_tt
+  pe_60              reference_area_20000  smic13_tt
+  pe_59              reference_area_20000  smic13_tt
+  pe_58              reference_area_20000  smic13_tt
+  pe_57              reference_area_20000  smic13_tt
+  pe_56              reference_area_20000  smic13_tt
+  pe_55              reference_area_20000  smic13_tt
+  pe_54              reference_area_20000  smic13_tt
+  pe_53              reference_area_20000  smic13_tt
+  pe_52              reference_area_20000  smic13_tt
+  pe_51              reference_area_20000  smic13_tt
+  pe_50              reference_area_20000  smic13_tt
+  pe_49              reference_area_20000  smic13_tt
+  pe_48              reference_area_20000  smic13_tt
+  pe_47              reference_area_20000  smic13_tt
+  pe_46              reference_area_20000  smic13_tt
+  pe_45              reference_area_20000  smic13_tt
+  pe_44              reference_area_20000  smic13_tt
+  pe_43              reference_area_20000  smic13_tt
+  pe_42              reference_area_20000  smic13_tt
+  pe_41              reference_area_20000  smic13_tt
+  pe_40              reference_area_20000  smic13_tt
+  pe_39              reference_area_20000  smic13_tt
+  pe_38              reference_area_20000  smic13_tt
+  pe_37              reference_area_20000  smic13_tt
+  pe_36              reference_area_20000  smic13_tt
+  pe_35              reference_area_20000  smic13_tt
+  pe_34              reference_area_20000  smic13_tt
+  pe_33              reference_area_20000  smic13_tt
+  pe_32              reference_area_20000  smic13_tt
+  pe_31              reference_area_20000  smic13_tt
+  pe_30              reference_area_20000  smic13_tt
+  pe_29              reference_area_20000  smic13_tt
+  pe_28              reference_area_20000  smic13_tt
+  pe_27              reference_area_20000  smic13_tt
+  pe_26              reference_area_20000  smic13_tt
+  pe_25              reference_area_20000  smic13_tt
+  pe_24              reference_area_20000  smic13_tt
+  pe_23              reference_area_20000  smic13_tt
+  pe_22              reference_area_20000  smic13_tt
+  pe_21              reference_area_20000  smic13_tt
+  pe_20              reference_area_20000  smic13_tt
+  pe_19              reference_area_20000  smic13_tt
+  pe_18              reference_area_20000  smic13_tt
+  pe_17              reference_area_20000  smic13_tt
+  pe_16              reference_area_20000  smic13_tt
+  pe_15              reference_area_20000  smic13_tt
+  pe_14              reference_area_20000  smic13_tt
+  pe_13              reference_area_20000  smic13_tt
+  pe_12              reference_area_20000  smic13_tt
+  pe_11              reference_area_20000  smic13_tt
+  pe_10              reference_area_20000  smic13_tt
+  pe_9               reference_area_20000  smic13_tt
+  pe_8               reference_area_20000  smic13_tt
+  pe_7               reference_area_20000  smic13_tt
+  pe_6               reference_area_20000  smic13_tt
+  pe_5               reference_area_20000  smic13_tt
+  pe_4               reference_area_20000  smic13_tt
+  pe_3               reference_area_20000  smic13_tt
+  pe_2               reference_area_20000  smic13_tt
+  pe_1               reference_area_20000  smic13_tt
+  pe_0               reference_area_20000  smic13_tt
+  pe_63              reference_area_20000  smic13_tt
+  output_buffer      reference_area_20000  smic13_tt
+  requant_unit       reference_area_1000000
+                                           smic13_tt
+  pe_array           reference_area_1000000
+                                           smic13_tt
+  data_distributor   reference_area_20000  smic13_tt
+  compute_c1         reference_area_20000  smic13_tt
+  compute_sequencer  reference_area_20000  smic13_tt
+  bias_buffer        reference_area_20000  smic13_tt
+  weight_buffer      reference_area_20000  smic13_tt
+  npu_mem_engine     reference_area_1000000
+                                           smic13_tt
+  npu_addr_gen       reference_area_1000000
+                                           smic13_tt
+  npu_controller     reference_area_100000 smic13_tt
+  npu_top            reference_area_2500000
+                                           smic13_tt
+  npu_regfile        reference_area_100000 smic13_tt
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_npu_controller/run_kernel_w_reg[3]/CK (FFDRHQHD3X)
+                                                          0.00 #     0.00 r
+  u_npu_controller/run_kernel_w_reg[3]/Q (FFDRHQHD3X)     0.20       0.20 r
+  u_npu_controller/run_kernel_w[3] (npu_controller)       0.00       0.20 r
+  u_npu_mem_engine/run_kernel_w[3] (npu_mem_engine)       0.00       0.20 r
+  u_npu_mem_engine/U521/Z (INVHD4X)                       0.03       0.23 f
+  u_npu_mem_engine/U522/Z (NAND2HD3X)                     0.07       0.29 r
+  u_npu_mem_engine/U4394/Z (INVHD2X)                      0.03       0.33 f
+  u_npu_mem_engine/U3931/Z (NAND2HD3X)                    0.07       0.39 r
+  u_npu_mem_engine/U3930/Z (NOR2HD3X)                     0.03       0.43 f
+  u_npu_mem_engine/U792/Z (NAND2HD2X)                     0.06       0.49 r
+  u_npu_mem_engine/U429/Z (NAND2HD2X)                     0.04       0.53 f
+  u_npu_mem_engine/U6655/Z (AOI21HD1X)                    0.14       0.67 r
+  u_npu_mem_engine/U6656/Z (NAND2HD2X)                    0.06       0.73 f
+  u_npu_mem_engine/U6657/Z (NAND2HD3X)                    0.07       0.81 r
+  u_npu_mem_engine/U847/Z (INVHD7X)                       0.05       0.85 f
+  u_npu_mem_engine/U4103/Z (NOR2HD3X)                     0.07       0.92 r
+  u_npu_mem_engine/U4118/Z (NOR2HD3X)                     0.04       0.96 f
+  u_npu_mem_engine/U5000/Z (NAND2HD3X)                    0.06       1.02 r
+  u_npu_mem_engine/U6666/Z (NAND2HD3X)                    0.04       1.06 f
+  u_npu_mem_engine/U6668/Z (NAND2HD3X)                    0.07       1.13 r
+  u_npu_mem_engine/U6669/Z (NAND2HD3X)                    0.10       1.23 f
+  u_npu_mem_engine/U4065/Z (INVHD4X)                      0.06       1.30 r
+  u_npu_mem_engine/U4064/Z (NOR2B1HD2X)                   0.03       1.33 f
+  u_npu_mem_engine/U6691/Z (OR3HD2X)                      0.23       1.56 f
+  u_npu_mem_engine/U7020/Z (NAND2HD2X)                    0.08       1.64 r
+  u_npu_mem_engine/U863/Z (NAND2HD3X)                     0.04       1.68 f
+  u_npu_mem_engine/U4108/Z (NAND2HD3X)                    0.05       1.74 r
+  u_npu_mem_engine/U7021/Z (AND3HD2X)                     0.14       1.88 r
+  u_npu_mem_engine/U936/Z (INVHD4X)                       0.04       1.91 f
+  u_npu_mem_engine/U838/Z (INVHD8X)                       0.05       1.96 r
+  u_npu_mem_engine/U7022/Z (INVHD4X)                      0.05       2.01 f
+  u_npu_mem_engine/U7192/Z (NAND2HD3X)                    0.09       2.10 r
+  u_npu_mem_engine/U952/Z (INVHD3X)                       0.05       2.15 f
+  u_npu_mem_engine/U7201/Z (NAND2HD1X)                    0.09       2.25 r
+  u_npu_mem_engine/U4027/Z (NAND2HD3X)                    0.07       2.32 f
+  u_npu_mem_engine/U7209/Z (XNOR2HD2X)                    0.15       2.47 f
+  u_npu_mem_engine/U5048/Z (NAND2HD2X)                    0.05       2.52 r
+  u_npu_mem_engine/U4001/Z (XNOR2HD2X)                    0.20       2.72 f
+  u_npu_mem_engine/U5047/Z (INVCLKHD2X)                   0.05       2.76 r
+  u_npu_mem_engine/U5046/Z (NAND2HD2X)                    0.05       2.82 f
+  u_npu_mem_engine/U7210/Z (AND2CLKHD3X)                  0.11       2.92 f
+  u_npu_mem_engine/U5578/Z (NAND2HD3X)                    0.06       2.98 r
+  u_npu_mem_engine/U5577/Z (NAND2HD3X)                    0.04       3.02 f
+  u_npu_mem_engine/U5576/Z (NAND2HD3X)                    0.08       3.10 r
+  u_npu_mem_engine/U5575/Z (INVHD8X)                      0.05       3.15 f
+  u_npu_mem_engine/U871/Z (NAND2HD3X)                     0.04       3.19 r
+  u_npu_mem_engine/U4915/Z (XNOR2HD3X)                    0.20       3.39 f
+  u_npu_mem_engine/U5646/Z (INVHD3X)                      0.05       3.44 r
+  u_npu_mem_engine/U5179/Z (NAND2HD3X)                    0.06       3.50 f
+  u_npu_mem_engine/U867/Z (INVHD4X)                       0.04       3.54 r
+  u_npu_mem_engine/U4008/Z (NAND2HD3X)                    0.04       3.58 f
+  u_npu_mem_engine/U4906/Z (NAND2HD3X)                    0.05       3.63 r
+  u_npu_mem_engine/U7244/Z (OR2HD2X)                      0.11       3.74 r
+  u_npu_mem_engine/U4039/Z (NAND2HD3X)                    0.04       3.78 f
+  u_npu_mem_engine/U7245/Z (NAND2HD2X)                    0.04       3.82 r
+  u_npu_mem_engine/U7246/Z (XOR2HD2X)                     0.17       3.99 f
+  u_npu_mem_engine/U4831/Z (MUX2HD2X)                     0.20       4.19 f
+  u_npu_mem_engine/U7254/Z (INVCLKHD2X)                   0.05       4.24 r
+  u_npu_mem_engine/U4879/Z (NAND2B1HD2X)                  0.05       4.29 f
+  u_npu_mem_engine/U4972/Z (OAI22B2HD2X)                  0.10       4.39 r
+  u_npu_mem_engine/U5309/Z (AOI21HD1X)                    0.07       4.45 f
+  u_npu_mem_engine/U2920/Z (NAND2HD2X)                    0.08       4.54 r
+  u_npu_mem_engine/U5305/Z (INVHD4X)                      0.04       4.57 f
+  u_npu_mem_engine/U5413/Z (INVHD8X)                      0.06       4.64 r
+  u_npu_mem_engine/U4145/Z (MUX2HD3X)                     0.22       4.86 f
+  u_npu_mem_engine/U5065/Z (NAND2HD3X)                    0.07       4.92 r
+  u_npu_mem_engine/U5064/Z (AND3HD2X)                     0.13       5.05 r
+  u_npu_mem_engine/U914/Z (NAND2HD3X)                     0.04       5.09 f
+  u_npu_mem_engine/U7277/Z (NAND2HD3X)                    0.09       5.19 r
+  u_npu_mem_engine/U828/Z (NAND2HD3X)                     0.04       5.22 f
+  u_npu_mem_engine/U827/Z (AND2CLKHD4X)                   0.12       5.34 f
+  u_npu_mem_engine/U5241/Z (INVHD8X)                      0.07       5.41 r
+  u_npu_mem_engine/U4156/Z (MUX2HD3X)                     0.22       5.63 f
+  u_npu_mem_engine/U5574/Z (NOR2HD3X)                     0.10       5.73 r
+  u_npu_mem_engine/U842/Z (NAND2HD3X)                     0.05       5.78 f
+  u_npu_mem_engine/U5569/Z (NAND2HD3X)                    0.06       5.84 r
+  u_npu_mem_engine/U7301/Z (AND2CLKHD3X)                  0.11       5.94 r
+  u_npu_mem_engine/U5342/Z (NOR2HD3X)                     0.04       5.98 f
+  u_npu_mem_engine/U7306/Z (NAND2HD3X)                    0.13       6.12 r
+  u_npu_mem_engine/U4003/Z (MUX2HD3X)                     0.22       6.34 f
+  u_npu_mem_engine/U7341/Z (NAND2B1HD2X)                  0.09       6.42 r
+  u_npu_mem_engine/U707/Z (AND2HD2X)                      0.11       6.54 r
+  u_npu_mem_engine/U3805/Z (NAND2HD3X)                    0.04       6.58 f
+  u_npu_mem_engine/U7347/Z (NAND2HD3X)                    0.09       6.67 r
+  u_npu_mem_engine/U7348/Z (NAND2HD2X)                    0.06       6.73 f
+  u_npu_mem_engine/U7349/Z (NAND2HD3X)                    0.14       6.86 r
+  u_npu_mem_engine/U4112/Z (MUX2HD2X)                     0.22       7.08 f
+  u_npu_mem_engine/U4082/Z (NAND2HD3X)                    0.08       7.16 r
+  u_npu_mem_engine/U5248/Z (AND3HD2X)                     0.14       7.30 r
+  u_npu_mem_engine/U951/Z (NAND2HD3X)                     0.04       7.34 f
+  u_npu_mem_engine/U7407/Z (NAND2HD3X)                    0.09       7.44 r
+  u_npu_mem_engine/U4170/Z (NAND2HD3X)                    0.04       7.48 f
+  u_npu_mem_engine/U7408/Z (NAND2HD3X)                    0.05       7.53 r
+  u_npu_mem_engine/U4178/Z (INVHD4X)                      0.04       7.57 f
+  u_npu_mem_engine/U4179/Z (INVHD8X)                      0.06       7.63 r
+  u_npu_mem_engine/U7491/Z (MUX2HD3X)                     0.21       7.85 f
+  u_npu_mem_engine/U5674/Z (NAND2HD3X)                    0.09       7.94 r
+  u_npu_mem_engine/U887/Z (NAND2HD3X)                     0.05       7.98 f
+  u_npu_mem_engine/U4892/Z (NOR2HD3X)                     0.08       8.06 r
+  u_npu_mem_engine/U770/Z (INVHD2X)                       0.03       8.10 f
+  u_npu_mem_engine/U5770/Z (NAND2HD3X)                    0.07       8.17 r
+  u_npu_mem_engine/U5769/Z (NAND2HD3X)                    0.06       8.23 f
+  u_npu_mem_engine/U804/Z (INVHD4X)                       0.04       8.27 r
+  u_npu_mem_engine/U5768/Z (NAND2HD3X)                    0.04       8.31 f
+  u_npu_mem_engine/U5888/Z (NAND2HD3X)                    0.05       8.36 r
+  u_npu_mem_engine/U4186/Z (INVHD4X)                      0.04       8.40 f
+  u_npu_mem_engine/U4187/Z (INVHD8X)                      0.06       8.46 r
+  u_npu_mem_engine/U4131/Z (MUX2CLKHD2X)                  0.24       8.69 f
+  u_npu_mem_engine/U4129/Z (NOR2HD3X)                     0.11       8.80 r
+  u_npu_mem_engine/U5004/Z (NAND2HD3X)                    0.05       8.85 f
+  u_npu_mem_engine/U5708/Z (NAND2HD3X)                    0.06       8.91 r
+  u_npu_mem_engine/U5707/Z (NAND2HD3X)                    0.04       8.95 f
+  u_npu_mem_engine/U578/Z (INVCLKHD3X)                    0.04       8.99 r
+  u_npu_mem_engine/U5706/Z (NOR2HD3X)                     0.03       9.02 f
+  u_npu_mem_engine/U5508/Z (NAND2HD3X)                    0.08       9.11 r
+  u_npu_mem_engine/U4139/Z (INVHD8X)                      0.05       9.15 f
+  u_npu_mem_engine/U5417/Z (MUX2HD2X)                     0.20       9.35 r
+  u_npu_mem_engine/U843/Z (INVHD4X)                       0.03       9.39 f
+  u_npu_mem_engine/U5493/Z (NAND2HD3X)                    0.06       9.45 r
+  u_npu_mem_engine/U819/Z (INVHD4X)                       0.02       9.47 f
+  u_npu_mem_engine/U5133/Z (NAND2HD3X)                    0.04       9.51 r
+  u_npu_mem_engine/U5132/Z (NAND2HD3X)                    0.05       9.56 f
+  u_npu_mem_engine/U2452/Z (INVHD4X)                      0.05       9.61 r
+  u_npu_mem_engine/U5438/Z (NOR2HD3X)                     0.04       9.65 f
+  u_npu_mem_engine/U5350/Z (NOR2HD3X)                     0.08       9.72 r
+  u_npu_mem_engine/U5883/Z (AND3HD2X)                     0.22       9.95 r
+  u_npu_mem_engine/U5882/Z (BUFHD4X)                      0.09      10.04 r
+  u_npu_mem_engine/U7628/Z (NAND2HD3X)                    0.04      10.08 f
+  u_npu_mem_engine/U7629/Z (NAND2HD3X)                    0.12      10.20 r
+  u_npu_mem_engine/weight_kh[1] (npu_mem_engine)          0.00      10.20 r
+  u_npu_addr_gen/weight_kh[1] (npu_addr_gen)              0.00      10.20 r
+  u_npu_addr_gen/U1645/Z (XNOR2HD3X)                      0.20      10.39 f
+  u_npu_addr_gen/U17015/Z (OAI22B2HD2X)                   0.10      10.49 r
+  u_npu_addr_gen/U17494/CO (FAHHD1X)                      0.27      10.77 r
+  u_npu_addr_gen/U14928/CO (FAHHD1X)                      0.23      11.00 r
+  u_npu_addr_gen/U14941/S (FAHD2X)                        0.36      11.36 f
+  u_npu_addr_gen/U17498/Z (NOR2HD3X)                      0.12      11.47 r
+  u_npu_addr_gen/U16943/Z (OAI21HD1X)                     0.06      11.54 f
+  u_npu_addr_gen/U17040/Z (AOI21HD2X)                     0.21      11.75 r
+  u_npu_addr_gen/U17002/Z (NOR2HD3X)                      0.04      11.79 f
+  u_npu_addr_gen/U17001/Z (NOR2HD3X)                      0.11      11.90 r
+  u_npu_addr_gen/U1648/Z (INVHD7X)                        0.09      11.99 f
+  u_npu_addr_gen/U17757/Z (AOI21HD1X)                     0.14      12.12 r
+  u_npu_addr_gen/U1269/Z (XNOR2HD2X)                      0.20      12.32 f
+  u_npu_addr_gen/weight_addr[25] (npu_addr_gen)           0.00      12.32 f
+  u_npu_mem_engine/weight_addr[25] (npu_mem_engine)       0.00      12.32 f
+  u_npu_mem_engine/U430/Z (NAND2HD2X)                     0.06      12.38 r
+  u_npu_mem_engine/U454/Z (NAND2HD2X)                     0.05      12.43 f
+  u_npu_mem_engine/mem_araddr[25] (npu_mem_engine)        0.00      12.43 f
+  mem_araddr[25] (out)                                    0.00      12.43 f
+  data arrival time                                                 12.43
+
+  clock clk (rise edge)                                  10.00      10.00
+  clock network delay (ideal)                             0.00      10.00
+  clock uncertainty                                      -1.00       9.00
+  output external delay                                  -1.00       8.00
+  data required time                                                 8.00
+  --------------------------------------------------------------------------
+  data required time                                                 8.00
+  data arrival time                                                -12.43
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -4.43
+
+
+  Startpoint: u_npu_controller/run_kernel_w_reg[3]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: mem_araddr[28]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  input_buffer       reference_area_1000000
+                                           smic13_tt
+  pe_62              reference_area_20000  smic13_tt
+  pe_61              reference_area_20000  smic13_tt
+  pe_60              reference_area_20000  smic13_tt
+  pe_59              reference_area_20000  smic13_tt
+  pe_58              reference_area_20000  smic13_tt
+  pe_57              reference_area_20000  smic13_tt
+  pe_56              reference_area_20000  smic13_tt
+  pe_55              reference_area_20000  smic13_tt
+  pe_54              reference_area_20000  smic13_tt
+  pe_53              reference_area_20000  smic13_tt
+  pe_52              reference_area_20000  smic13_tt
+  pe_51              reference_area_20000  smic13_tt
+  pe_50              reference_area_20000  smic13_tt
+  pe_49              reference_area_20000  smic13_tt
+  pe_48              reference_area_20000  smic13_tt
+  pe_47              reference_area_20000  smic13_tt
+  pe_46              reference_area_20000  smic13_tt
+  pe_45              reference_area_20000  smic13_tt
+  pe_44              reference_area_20000  smic13_tt
+  pe_43              reference_area_20000  smic13_tt
+  pe_42              reference_area_20000  smic13_tt
+  pe_41              reference_area_20000  smic13_tt
+  pe_40              reference_area_20000  smic13_tt
+  pe_39              reference_area_20000  smic13_tt
+  pe_38              reference_area_20000  smic13_tt
+  pe_37              reference_area_20000  smic13_tt
+  pe_36              reference_area_20000  smic13_tt
+  pe_35              reference_area_20000  smic13_tt
+  pe_34              reference_area_20000  smic13_tt
+  pe_33              reference_area_20000  smic13_tt
+  pe_32              reference_area_20000  smic13_tt
+  pe_31              reference_area_20000  smic13_tt
+  pe_30              reference_area_20000  smic13_tt
+  pe_29              reference_area_20000  smic13_tt
+  pe_28              reference_area_20000  smic13_tt
+  pe_27              reference_area_20000  smic13_tt
+  pe_26              reference_area_20000  smic13_tt
+  pe_25              reference_area_20000  smic13_tt
+  pe_24              reference_area_20000  smic13_tt
+  pe_23              reference_area_20000  smic13_tt
+  pe_22              reference_area_20000  smic13_tt
+  pe_21              reference_area_20000  smic13_tt
+  pe_20              reference_area_20000  smic13_tt
+  pe_19              reference_area_20000  smic13_tt
+  pe_18              reference_area_20000  smic13_tt
+  pe_17              reference_area_20000  smic13_tt
+  pe_16              reference_area_20000  smic13_tt
+  pe_15              reference_area_20000  smic13_tt
+  pe_14              reference_area_20000  smic13_tt
+  pe_13              reference_area_20000  smic13_tt
+  pe_12              reference_area_20000  smic13_tt
+  pe_11              reference_area_20000  smic13_tt
+  pe_10              reference_area_20000  smic13_tt
+  pe_9               reference_area_20000  smic13_tt
+  pe_8               reference_area_20000  smic13_tt
+  pe_7               reference_area_20000  smic13_tt
+  pe_6               reference_area_20000  smic13_tt
+  pe_5               reference_area_20000  smic13_tt
+  pe_4               reference_area_20000  smic13_tt
+  pe_3               reference_area_20000  smic13_tt
+  pe_2               reference_area_20000  smic13_tt
+  pe_1               reference_area_20000  smic13_tt
+  pe_0               reference_area_20000  smic13_tt
+  pe_63              reference_area_20000  smic13_tt
+  output_buffer      reference_area_20000  smic13_tt
+  requant_unit       reference_area_1000000
+                                           smic13_tt
+  pe_array           reference_area_1000000
+                                           smic13_tt
+  data_distributor   reference_area_20000  smic13_tt
+  compute_c1         reference_area_20000  smic13_tt
+  compute_sequencer  reference_area_20000  smic13_tt
+  bias_buffer        reference_area_20000  smic13_tt
+  weight_buffer      reference_area_20000  smic13_tt
+  npu_mem_engine     reference_area_1000000
+                                           smic13_tt
+  npu_addr_gen       reference_area_1000000
+                                           smic13_tt
+  npu_controller     reference_area_100000 smic13_tt
+  npu_top            reference_area_2500000
+                                           smic13_tt
+  npu_regfile        reference_area_100000 smic13_tt
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_npu_controller/run_kernel_w_reg[3]/CK (FFDRHQHD3X)
+                                                          0.00 #     0.00 r
+  u_npu_controller/run_kernel_w_reg[3]/Q (FFDRHQHD3X)     0.20       0.20 r
+  u_npu_controller/run_kernel_w[3] (npu_controller)       0.00       0.20 r
+  u_npu_mem_engine/run_kernel_w[3] (npu_mem_engine)       0.00       0.20 r
+  u_npu_mem_engine/U521/Z (INVHD4X)                       0.03       0.23 f
+  u_npu_mem_engine/U522/Z (NAND2HD3X)                     0.07       0.29 r
+  u_npu_mem_engine/U4394/Z (INVHD2X)                      0.03       0.33 f
+  u_npu_mem_engine/U3931/Z (NAND2HD3X)                    0.07       0.39 r
+  u_npu_mem_engine/U3930/Z (NOR2HD3X)                     0.03       0.43 f
+  u_npu_mem_engine/U792/Z (NAND2HD2X)                     0.06       0.49 r
+  u_npu_mem_engine/U429/Z (NAND2HD2X)                     0.04       0.53 f
+  u_npu_mem_engine/U6655/Z (AOI21HD1X)                    0.14       0.67 r
+  u_npu_mem_engine/U6656/Z (NAND2HD2X)                    0.06       0.73 f
+  u_npu_mem_engine/U6657/Z (NAND2HD3X)                    0.07       0.81 r
+  u_npu_mem_engine/U847/Z (INVHD7X)                       0.05       0.85 f
+  u_npu_mem_engine/U4103/Z (NOR2HD3X)                     0.07       0.92 r
+  u_npu_mem_engine/U4118/Z (NOR2HD3X)                     0.04       0.96 f
+  u_npu_mem_engine/U5000/Z (NAND2HD3X)                    0.06       1.02 r
+  u_npu_mem_engine/U6666/Z (NAND2HD3X)                    0.04       1.06 f
+  u_npu_mem_engine/U6668/Z (NAND2HD3X)                    0.07       1.13 r
+  u_npu_mem_engine/U6669/Z (NAND2HD3X)                    0.10       1.23 f
+  u_npu_mem_engine/U4065/Z (INVHD4X)                      0.06       1.30 r
+  u_npu_mem_engine/U4064/Z (NOR2B1HD2X)                   0.03       1.33 f
+  u_npu_mem_engine/U6691/Z (OR3HD2X)                      0.23       1.56 f
+  u_npu_mem_engine/U7020/Z (NAND2HD2X)                    0.08       1.64 r
+  u_npu_mem_engine/U863/Z (NAND2HD3X)                     0.04       1.68 f
+  u_npu_mem_engine/U4108/Z (NAND2HD3X)                    0.05       1.74 r
+  u_npu_mem_engine/U7021/Z (AND3HD2X)                     0.14       1.88 r
+  u_npu_mem_engine/U936/Z (INVHD4X)                       0.04       1.91 f
+  u_npu_mem_engine/U838/Z (INVHD8X)                       0.05       1.96 r
+  u_npu_mem_engine/U7022/Z (INVHD4X)                      0.05       2.01 f
+  u_npu_mem_engine/U7192/Z (NAND2HD3X)                    0.09       2.10 r
+  u_npu_mem_engine/U952/Z (INVHD3X)                       0.05       2.15 f
+  u_npu_mem_engine/U7201/Z (NAND2HD1X)                    0.09       2.25 r
+  u_npu_mem_engine/U4027/Z (NAND2HD3X)                    0.07       2.32 f
+  u_npu_mem_engine/U7209/Z (XNOR2HD2X)                    0.15       2.47 f
+  u_npu_mem_engine/U5048/Z (NAND2HD2X)                    0.05       2.52 r
+  u_npu_mem_engine/U4001/Z (XNOR2HD2X)                    0.20       2.72 f
+  u_npu_mem_engine/U5047/Z (INVCLKHD2X)                   0.05       2.76 r
+  u_npu_mem_engine/U5046/Z (NAND2HD2X)                    0.05       2.82 f
+  u_npu_mem_engine/U7210/Z (AND2CLKHD3X)                  0.11       2.92 f
+  u_npu_mem_engine/U5578/Z (NAND2HD3X)                    0.06       2.98 r
+  u_npu_mem_engine/U5577/Z (NAND2HD3X)                    0.04       3.02 f
+  u_npu_mem_engine/U5576/Z (NAND2HD3X)                    0.08       3.10 r
+  u_npu_mem_engine/U5575/Z (INVHD8X)                      0.05       3.15 f
+  u_npu_mem_engine/U871/Z (NAND2HD3X)                     0.04       3.19 r
+  u_npu_mem_engine/U4915/Z (XNOR2HD3X)                    0.20       3.39 f
+  u_npu_mem_engine/U5646/Z (INVHD3X)                      0.05       3.44 r
+  u_npu_mem_engine/U5179/Z (NAND2HD3X)                    0.06       3.50 f
+  u_npu_mem_engine/U867/Z (INVHD4X)                       0.04       3.54 r
+  u_npu_mem_engine/U4008/Z (NAND2HD3X)                    0.04       3.58 f
+  u_npu_mem_engine/U4906/Z (NAND2HD3X)                    0.05       3.63 r
+  u_npu_mem_engine/U7244/Z (OR2HD2X)                      0.11       3.74 r
+  u_npu_mem_engine/U4039/Z (NAND2HD3X)                    0.04       3.78 f
+  u_npu_mem_engine/U7245/Z (NAND2HD2X)                    0.04       3.82 r
+  u_npu_mem_engine/U7246/Z (XOR2HD2X)                     0.17       3.99 f
+  u_npu_mem_engine/U4831/Z (MUX2HD2X)                     0.20       4.19 f
+  u_npu_mem_engine/U7254/Z (INVCLKHD2X)                   0.05       4.24 r
+  u_npu_mem_engine/U4879/Z (NAND2B1HD2X)                  0.05       4.29 f
+  u_npu_mem_engine/U4972/Z (OAI22B2HD2X)                  0.10       4.39 r
+  u_npu_mem_engine/U5309/Z (AOI21HD1X)                    0.07       4.45 f
+  u_npu_mem_engine/U2920/Z (NAND2HD2X)                    0.08       4.54 r
+  u_npu_mem_engine/U5305/Z (INVHD4X)                      0.04       4.57 f
+  u_npu_mem_engine/U5413/Z (INVHD8X)                      0.06       4.64 r
+  u_npu_mem_engine/U4145/Z (MUX2HD3X)                     0.22       4.86 f
+  u_npu_mem_engine/U5065/Z (NAND2HD3X)                    0.07       4.92 r
+  u_npu_mem_engine/U5064/Z (AND3HD2X)                     0.13       5.05 r
+  u_npu_mem_engine/U914/Z (NAND2HD3X)                     0.04       5.09 f
+  u_npu_mem_engine/U7277/Z (NAND2HD3X)                    0.09       5.19 r
+  u_npu_mem_engine/U828/Z (NAND2HD3X)                     0.04       5.22 f
+  u_npu_mem_engine/U827/Z (AND2CLKHD4X)                   0.12       5.34 f
+  u_npu_mem_engine/U5241/Z (INVHD8X)                      0.07       5.41 r
+  u_npu_mem_engine/U4156/Z (MUX2HD3X)                     0.22       5.63 f
+  u_npu_mem_engine/U5574/Z (NOR2HD3X)                     0.10       5.73 r
+  u_npu_mem_engine/U842/Z (NAND2HD3X)                     0.05       5.78 f
+  u_npu_mem_engine/U5569/Z (NAND2HD3X)                    0.06       5.84 r
+  u_npu_mem_engine/U7301/Z (AND2CLKHD3X)                  0.11       5.94 r
+  u_npu_mem_engine/U5342/Z (NOR2HD3X)                     0.04       5.98 f
+  u_npu_mem_engine/U7306/Z (NAND2HD3X)                    0.13       6.12 r
+  u_npu_mem_engine/U4003/Z (MUX2HD3X)                     0.22       6.34 f
+  u_npu_mem_engine/U7341/Z (NAND2B1HD2X)                  0.09       6.42 r
+  u_npu_mem_engine/U707/Z (AND2HD2X)                      0.11       6.54 r
+  u_npu_mem_engine/U3805/Z (NAND2HD3X)                    0.04       6.58 f
+  u_npu_mem_engine/U7347/Z (NAND2HD3X)                    0.09       6.67 r
+  u_npu_mem_engine/U7348/Z (NAND2HD2X)                    0.06       6.73 f
+  u_npu_mem_engine/U7349/Z (NAND2HD3X)                    0.14       6.86 r
+  u_npu_mem_engine/U4112/Z (MUX2HD2X)                     0.22       7.08 f
+  u_npu_mem_engine/U4082/Z (NAND2HD3X)                    0.08       7.16 r
+  u_npu_mem_engine/U5248/Z (AND3HD2X)                     0.14       7.30 r
+  u_npu_mem_engine/U951/Z (NAND2HD3X)                     0.04       7.34 f
+  u_npu_mem_engine/U7407/Z (NAND2HD3X)                    0.09       7.44 r
+  u_npu_mem_engine/U4170/Z (NAND2HD3X)                    0.04       7.48 f
+  u_npu_mem_engine/U7408/Z (NAND2HD3X)                    0.05       7.53 r
+  u_npu_mem_engine/U4178/Z (INVHD4X)                      0.04       7.57 f
+  u_npu_mem_engine/U4179/Z (INVHD8X)                      0.06       7.63 r
+  u_npu_mem_engine/U7491/Z (MUX2HD3X)                     0.21       7.85 f
+  u_npu_mem_engine/U5674/Z (NAND2HD3X)                    0.09       7.94 r
+  u_npu_mem_engine/U887/Z (NAND2HD3X)                     0.05       7.98 f
+  u_npu_mem_engine/U4892/Z (NOR2HD3X)                     0.08       8.06 r
+  u_npu_mem_engine/U770/Z (INVHD2X)                       0.03       8.10 f
+  u_npu_mem_engine/U5770/Z (NAND2HD3X)                    0.07       8.17 r
+  u_npu_mem_engine/U5769/Z (NAND2HD3X)                    0.06       8.23 f
+  u_npu_mem_engine/U804/Z (INVHD4X)                       0.04       8.27 r
+  u_npu_mem_engine/U5768/Z (NAND2HD3X)                    0.04       8.31 f
+  u_npu_mem_engine/U5888/Z (NAND2HD3X)                    0.05       8.36 r
+  u_npu_mem_engine/U4186/Z (INVHD4X)                      0.04       8.40 f
+  u_npu_mem_engine/U4187/Z (INVHD8X)                      0.06       8.46 r
+  u_npu_mem_engine/U4131/Z (MUX2CLKHD2X)                  0.24       8.69 f
+  u_npu_mem_engine/U4129/Z (NOR2HD3X)                     0.11       8.80 r
+  u_npu_mem_engine/U5004/Z (NAND2HD3X)                    0.05       8.85 f
+  u_npu_mem_engine/U5708/Z (NAND2HD3X)                    0.06       8.91 r
+  u_npu_mem_engine/U5707/Z (NAND2HD3X)                    0.04       8.95 f
+  u_npu_mem_engine/U578/Z (INVCLKHD3X)                    0.04       8.99 r
+  u_npu_mem_engine/U5706/Z (NOR2HD3X)                     0.03       9.02 f
+  u_npu_mem_engine/U5508/Z (NAND2HD3X)                    0.08       9.11 r
+  u_npu_mem_engine/U4139/Z (INVHD8X)                      0.05       9.15 f
+  u_npu_mem_engine/U5417/Z (MUX2HD2X)                     0.20       9.35 r
+  u_npu_mem_engine/U843/Z (INVHD4X)                       0.03       9.39 f
+  u_npu_mem_engine/U5493/Z (NAND2HD3X)                    0.06       9.45 r
+  u_npu_mem_engine/U819/Z (INVHD4X)                       0.02       9.47 f
+  u_npu_mem_engine/U5133/Z (NAND2HD3X)                    0.04       9.51 r
+  u_npu_mem_engine/U5132/Z (NAND2HD3X)                    0.05       9.56 f
+  u_npu_mem_engine/U2452/Z (INVHD4X)                      0.05       9.61 r
+  u_npu_mem_engine/U5438/Z (NOR2HD3X)                     0.04       9.65 f
+  u_npu_mem_engine/U5350/Z (NOR2HD3X)                     0.08       9.72 r
+  u_npu_mem_engine/U5883/Z (AND3HD2X)                     0.22       9.95 r
+  u_npu_mem_engine/U5882/Z (BUFHD4X)                      0.09      10.04 r
+  u_npu_mem_engine/U7628/Z (NAND2HD3X)                    0.04      10.08 f
+  u_npu_mem_engine/U7629/Z (NAND2HD3X)                    0.12      10.20 r
+  u_npu_mem_engine/weight_kh[1] (npu_mem_engine)          0.00      10.20 r
+  u_npu_addr_gen/weight_kh[1] (npu_addr_gen)              0.00      10.20 r
+  u_npu_addr_gen/U1645/Z (XNOR2HD3X)                      0.20      10.39 f
+  u_npu_addr_gen/U17015/Z (OAI22B2HD2X)                   0.10      10.49 r
+  u_npu_addr_gen/U17494/CO (FAHHD1X)                      0.27      10.77 r
+  u_npu_addr_gen/U14928/CO (FAHHD1X)                      0.23      11.00 r
+  u_npu_addr_gen/U14941/S (FAHD2X)                        0.36      11.36 f
+  u_npu_addr_gen/U17498/Z (NOR2HD3X)                      0.12      11.47 r
+  u_npu_addr_gen/U16943/Z (OAI21HD1X)                     0.06      11.54 f
+  u_npu_addr_gen/U17040/Z (AOI21HD2X)                     0.21      11.75 r
+  u_npu_addr_gen/U17002/Z (NOR2HD3X)                      0.04      11.79 f
+  u_npu_addr_gen/U17001/Z (NOR2HD3X)                      0.11      11.90 r
+  u_npu_addr_gen/U1648/Z (INVHD7X)                        0.09      11.99 f
+  u_npu_addr_gen/U17751/Z (AOI21HD1X)                     0.14      12.12 r
+  u_npu_addr_gen/U1278/Z (XNOR2HD2X)                      0.20      12.32 f
+  u_npu_addr_gen/weight_addr[28] (npu_addr_gen)           0.00      12.32 f
+  u_npu_mem_engine/weight_addr[28] (npu_mem_engine)       0.00      12.32 f
+  u_npu_mem_engine/U401/Z (NAND2HD2X)                     0.06      12.38 r
+  u_npu_mem_engine/U440/Z (NAND2HD2X)                     0.05      12.43 f
+  u_npu_mem_engine/mem_araddr[28] (npu_mem_engine)        0.00      12.43 f
+  mem_araddr[28] (out)                                    0.00      12.43 f
+  data arrival time                                                 12.43
+
+  clock clk (rise edge)                                  10.00      10.00
+  clock network delay (ideal)                             0.00      10.00
+  clock uncertainty                                      -1.00       9.00
+  output external delay                                  -1.00       8.00
+  data required time                                                 8.00
+  --------------------------------------------------------------------------
+  data required time                                                 8.00
+  data arrival time                                                -12.43
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -4.43
+
+
+  Startpoint: u_npu_controller/run_kernel_w_reg[3]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: mem_araddr[26]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  input_buffer       reference_area_1000000
+                                           smic13_tt
+  pe_62              reference_area_20000  smic13_tt
+  pe_61              reference_area_20000  smic13_tt
+  pe_60              reference_area_20000  smic13_tt
+  pe_59              reference_area_20000  smic13_tt
+  pe_58              reference_area_20000  smic13_tt
+  pe_57              reference_area_20000  smic13_tt
+  pe_56              reference_area_20000  smic13_tt
+  pe_55              reference_area_20000  smic13_tt
+  pe_54              reference_area_20000  smic13_tt
+  pe_53              reference_area_20000  smic13_tt
+  pe_52              reference_area_20000  smic13_tt
+  pe_51              reference_area_20000  smic13_tt
+  pe_50              reference_area_20000  smic13_tt
+  pe_49              reference_area_20000  smic13_tt
+  pe_48              reference_area_20000  smic13_tt
+  pe_47              reference_area_20000  smic13_tt
+  pe_46              reference_area_20000  smic13_tt
+  pe_45              reference_area_20000  smic13_tt
+  pe_44              reference_area_20000  smic13_tt
+  pe_43              reference_area_20000  smic13_tt
+  pe_42              reference_area_20000  smic13_tt
+  pe_41              reference_area_20000  smic13_tt
+  pe_40              reference_area_20000  smic13_tt
+  pe_39              reference_area_20000  smic13_tt
+  pe_38              reference_area_20000  smic13_tt
+  pe_37              reference_area_20000  smic13_tt
+  pe_36              reference_area_20000  smic13_tt
+  pe_35              reference_area_20000  smic13_tt
+  pe_34              reference_area_20000  smic13_tt
+  pe_33              reference_area_20000  smic13_tt
+  pe_32              reference_area_20000  smic13_tt
+  pe_31              reference_area_20000  smic13_tt
+  pe_30              reference_area_20000  smic13_tt
+  pe_29              reference_area_20000  smic13_tt
+  pe_28              reference_area_20000  smic13_tt
+  pe_27              reference_area_20000  smic13_tt
+  pe_26              reference_area_20000  smic13_tt
+  pe_25              reference_area_20000  smic13_tt
+  pe_24              reference_area_20000  smic13_tt
+  pe_23              reference_area_20000  smic13_tt
+  pe_22              reference_area_20000  smic13_tt
+  pe_21              reference_area_20000  smic13_tt
+  pe_20              reference_area_20000  smic13_tt
+  pe_19              reference_area_20000  smic13_tt
+  pe_18              reference_area_20000  smic13_tt
+  pe_17              reference_area_20000  smic13_tt
+  pe_16              reference_area_20000  smic13_tt
+  pe_15              reference_area_20000  smic13_tt
+  pe_14              reference_area_20000  smic13_tt
+  pe_13              reference_area_20000  smic13_tt
+  pe_12              reference_area_20000  smic13_tt
+  pe_11              reference_area_20000  smic13_tt
+  pe_10              reference_area_20000  smic13_tt
+  pe_9               reference_area_20000  smic13_tt
+  pe_8               reference_area_20000  smic13_tt
+  pe_7               reference_area_20000  smic13_tt
+  pe_6               reference_area_20000  smic13_tt
+  pe_5               reference_area_20000  smic13_tt
+  pe_4               reference_area_20000  smic13_tt
+  pe_3               reference_area_20000  smic13_tt
+  pe_2               reference_area_20000  smic13_tt
+  pe_1               reference_area_20000  smic13_tt
+  pe_0               reference_area_20000  smic13_tt
+  pe_63              reference_area_20000  smic13_tt
+  output_buffer      reference_area_20000  smic13_tt
+  requant_unit       reference_area_1000000
+                                           smic13_tt
+  pe_array           reference_area_1000000
+                                           smic13_tt
+  data_distributor   reference_area_20000  smic13_tt
+  compute_c1         reference_area_20000  smic13_tt
+  compute_sequencer  reference_area_20000  smic13_tt
+  bias_buffer        reference_area_20000  smic13_tt
+  weight_buffer      reference_area_20000  smic13_tt
+  npu_mem_engine     reference_area_1000000
+                                           smic13_tt
+  npu_addr_gen       reference_area_1000000
+                                           smic13_tt
+  npu_controller     reference_area_100000 smic13_tt
+  npu_top            reference_area_2500000
+                                           smic13_tt
+  npu_regfile        reference_area_100000 smic13_tt
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_npu_controller/run_kernel_w_reg[3]/CK (FFDRHQHD3X)
+                                                          0.00 #     0.00 r
+  u_npu_controller/run_kernel_w_reg[3]/Q (FFDRHQHD3X)     0.20       0.20 r
+  u_npu_controller/run_kernel_w[3] (npu_controller)       0.00       0.20 r
+  u_npu_mem_engine/run_kernel_w[3] (npu_mem_engine)       0.00       0.20 r
+  u_npu_mem_engine/U521/Z (INVHD4X)                       0.03       0.23 f
+  u_npu_mem_engine/U522/Z (NAND2HD3X)                     0.07       0.29 r
+  u_npu_mem_engine/U4394/Z (INVHD2X)                      0.03       0.33 f
+  u_npu_mem_engine/U3931/Z (NAND2HD3X)                    0.07       0.39 r
+  u_npu_mem_engine/U3930/Z (NOR2HD3X)                     0.03       0.43 f
+  u_npu_mem_engine/U792/Z (NAND2HD2X)                     0.06       0.49 r
+  u_npu_mem_engine/U429/Z (NAND2HD2X)                     0.04       0.53 f
+  u_npu_mem_engine/U6655/Z (AOI21HD1X)                    0.14       0.67 r
+  u_npu_mem_engine/U6656/Z (NAND2HD2X)                    0.06       0.73 f
+  u_npu_mem_engine/U6657/Z (NAND2HD3X)                    0.07       0.81 r
+  u_npu_mem_engine/U847/Z (INVHD7X)                       0.05       0.85 f
+  u_npu_mem_engine/U4103/Z (NOR2HD3X)                     0.07       0.92 r
+  u_npu_mem_engine/U4118/Z (NOR2HD3X)                     0.04       0.96 f
+  u_npu_mem_engine/U5000/Z (NAND2HD3X)                    0.06       1.02 r
+  u_npu_mem_engine/U6666/Z (NAND2HD3X)                    0.04       1.06 f
+  u_npu_mem_engine/U6668/Z (NAND2HD3X)                    0.07       1.13 r
+  u_npu_mem_engine/U6669/Z (NAND2HD3X)                    0.10       1.23 f
+  u_npu_mem_engine/U4065/Z (INVHD4X)                      0.06       1.30 r
+  u_npu_mem_engine/U4064/Z (NOR2B1HD2X)                   0.03       1.33 f
+  u_npu_mem_engine/U6691/Z (OR3HD2X)                      0.23       1.56 f
+  u_npu_mem_engine/U7020/Z (NAND2HD2X)                    0.08       1.64 r
+  u_npu_mem_engine/U863/Z (NAND2HD3X)                     0.04       1.68 f
+  u_npu_mem_engine/U4108/Z (NAND2HD3X)                    0.05       1.74 r
+  u_npu_mem_engine/U7021/Z (AND3HD2X)                     0.14       1.88 r
+  u_npu_mem_engine/U936/Z (INVHD4X)                       0.04       1.91 f
+  u_npu_mem_engine/U838/Z (INVHD8X)                       0.05       1.96 r
+  u_npu_mem_engine/U7022/Z (INVHD4X)                      0.05       2.01 f
+  u_npu_mem_engine/U7192/Z (NAND2HD3X)                    0.09       2.10 r
+  u_npu_mem_engine/U952/Z (INVHD3X)                       0.05       2.15 f
+  u_npu_mem_engine/U7201/Z (NAND2HD1X)                    0.09       2.25 r
+  u_npu_mem_engine/U4027/Z (NAND2HD3X)                    0.07       2.32 f
+  u_npu_mem_engine/U7209/Z (XNOR2HD2X)                    0.15       2.47 f
+  u_npu_mem_engine/U5048/Z (NAND2HD2X)                    0.05       2.52 r
+  u_npu_mem_engine/U4001/Z (XNOR2HD2X)                    0.20       2.72 f
+  u_npu_mem_engine/U5047/Z (INVCLKHD2X)                   0.05       2.76 r
+  u_npu_mem_engine/U5046/Z (NAND2HD2X)                    0.05       2.82 f
+  u_npu_mem_engine/U7210/Z (AND2CLKHD3X)                  0.11       2.92 f
+  u_npu_mem_engine/U5578/Z (NAND2HD3X)                    0.06       2.98 r
+  u_npu_mem_engine/U5577/Z (NAND2HD3X)                    0.04       3.02 f
+  u_npu_mem_engine/U5576/Z (NAND2HD3X)                    0.08       3.10 r
+  u_npu_mem_engine/U5575/Z (INVHD8X)                      0.05       3.15 f
+  u_npu_mem_engine/U871/Z (NAND2HD3X)                     0.04       3.19 r
+  u_npu_mem_engine/U4915/Z (XNOR2HD3X)                    0.20       3.39 f
+  u_npu_mem_engine/U5646/Z (INVHD3X)                      0.05       3.44 r
+  u_npu_mem_engine/U5179/Z (NAND2HD3X)                    0.06       3.50 f
+  u_npu_mem_engine/U867/Z (INVHD4X)                       0.04       3.54 r
+  u_npu_mem_engine/U4008/Z (NAND2HD3X)                    0.04       3.58 f
+  u_npu_mem_engine/U4906/Z (NAND2HD3X)                    0.05       3.63 r
+  u_npu_mem_engine/U7244/Z (OR2HD2X)                      0.11       3.74 r
+  u_npu_mem_engine/U4039/Z (NAND2HD3X)                    0.04       3.78 f
+  u_npu_mem_engine/U7245/Z (NAND2HD2X)                    0.04       3.82 r
+  u_npu_mem_engine/U7246/Z (XOR2HD2X)                     0.17       3.99 f
+  u_npu_mem_engine/U4831/Z (MUX2HD2X)                     0.20       4.19 f
+  u_npu_mem_engine/U7254/Z (INVCLKHD2X)                   0.05       4.24 r
+  u_npu_mem_engine/U4879/Z (NAND2B1HD2X)                  0.05       4.29 f
+  u_npu_mem_engine/U4972/Z (OAI22B2HD2X)                  0.10       4.39 r
+  u_npu_mem_engine/U5309/Z (AOI21HD1X)                    0.07       4.45 f
+  u_npu_mem_engine/U2920/Z (NAND2HD2X)                    0.08       4.54 r
+  u_npu_mem_engine/U5305/Z (INVHD4X)                      0.04       4.57 f
+  u_npu_mem_engine/U5413/Z (INVHD8X)                      0.06       4.64 r
+  u_npu_mem_engine/U4145/Z (MUX2HD3X)                     0.22       4.86 f
+  u_npu_mem_engine/U5065/Z (NAND2HD3X)                    0.07       4.92 r
+  u_npu_mem_engine/U5064/Z (AND3HD2X)                     0.13       5.05 r
+  u_npu_mem_engine/U914/Z (NAND2HD3X)                     0.04       5.09 f
+  u_npu_mem_engine/U7277/Z (NAND2HD3X)                    0.09       5.19 r
+  u_npu_mem_engine/U828/Z (NAND2HD3X)                     0.04       5.22 f
+  u_npu_mem_engine/U827/Z (AND2CLKHD4X)                   0.12       5.34 f
+  u_npu_mem_engine/U5241/Z (INVHD8X)                      0.07       5.41 r
+  u_npu_mem_engine/U4156/Z (MUX2HD3X)                     0.22       5.63 f
+  u_npu_mem_engine/U5574/Z (NOR2HD3X)                     0.10       5.73 r
+  u_npu_mem_engine/U842/Z (NAND2HD3X)                     0.05       5.78 f
+  u_npu_mem_engine/U5569/Z (NAND2HD3X)                    0.06       5.84 r
+  u_npu_mem_engine/U7301/Z (AND2CLKHD3X)                  0.11       5.94 r
+  u_npu_mem_engine/U5342/Z (NOR2HD3X)                     0.04       5.98 f
+  u_npu_mem_engine/U7306/Z (NAND2HD3X)                    0.13       6.12 r
+  u_npu_mem_engine/U4003/Z (MUX2HD3X)                     0.22       6.34 f
+  u_npu_mem_engine/U7341/Z (NAND2B1HD2X)                  0.09       6.42 r
+  u_npu_mem_engine/U707/Z (AND2HD2X)                      0.11       6.54 r
+  u_npu_mem_engine/U3805/Z (NAND2HD3X)                    0.04       6.58 f
+  u_npu_mem_engine/U7347/Z (NAND2HD3X)                    0.09       6.67 r
+  u_npu_mem_engine/U7348/Z (NAND2HD2X)                    0.06       6.73 f
+  u_npu_mem_engine/U7349/Z (NAND2HD3X)                    0.14       6.86 r
+  u_npu_mem_engine/U4112/Z (MUX2HD2X)                     0.22       7.08 f
+  u_npu_mem_engine/U4082/Z (NAND2HD3X)                    0.08       7.16 r
+  u_npu_mem_engine/U5248/Z (AND3HD2X)                     0.14       7.30 r
+  u_npu_mem_engine/U951/Z (NAND2HD3X)                     0.04       7.34 f
+  u_npu_mem_engine/U7407/Z (NAND2HD3X)                    0.09       7.44 r
+  u_npu_mem_engine/U4170/Z (NAND2HD3X)                    0.04       7.48 f
+  u_npu_mem_engine/U7408/Z (NAND2HD3X)                    0.05       7.53 r
+  u_npu_mem_engine/U4178/Z (INVHD4X)                      0.04       7.57 f
+  u_npu_mem_engine/U4179/Z (INVHD8X)                      0.06       7.63 r
+  u_npu_mem_engine/U7491/Z (MUX2HD3X)                     0.21       7.85 f
+  u_npu_mem_engine/U5674/Z (NAND2HD3X)                    0.09       7.94 r
+  u_npu_mem_engine/U887/Z (NAND2HD3X)                     0.05       7.98 f
+  u_npu_mem_engine/U4892/Z (NOR2HD3X)                     0.08       8.06 r
+  u_npu_mem_engine/U770/Z (INVHD2X)                       0.03       8.10 f
+  u_npu_mem_engine/U5770/Z (NAND2HD3X)                    0.07       8.17 r
+  u_npu_mem_engine/U5769/Z (NAND2HD3X)                    0.06       8.23 f
+  u_npu_mem_engine/U804/Z (INVHD4X)                       0.04       8.27 r
+  u_npu_mem_engine/U5768/Z (NAND2HD3X)                    0.04       8.31 f
+  u_npu_mem_engine/U5888/Z (NAND2HD3X)                    0.05       8.36 r
+  u_npu_mem_engine/U4186/Z (INVHD4X)                      0.04       8.40 f
+  u_npu_mem_engine/U4187/Z (INVHD8X)                      0.06       8.46 r
+  u_npu_mem_engine/U4131/Z (MUX2CLKHD2X)                  0.24       8.69 f
+  u_npu_mem_engine/U4129/Z (NOR2HD3X)                     0.11       8.80 r
+  u_npu_mem_engine/U5004/Z (NAND2HD3X)                    0.05       8.85 f
+  u_npu_mem_engine/U5708/Z (NAND2HD3X)                    0.06       8.91 r
+  u_npu_mem_engine/U5707/Z (NAND2HD3X)                    0.04       8.95 f
+  u_npu_mem_engine/U578/Z (INVCLKHD3X)                    0.04       8.99 r
+  u_npu_mem_engine/U5706/Z (NOR2HD3X)                     0.03       9.02 f
+  u_npu_mem_engine/U5508/Z (NAND2HD3X)                    0.08       9.11 r
+  u_npu_mem_engine/U4139/Z (INVHD8X)                      0.05       9.15 f
+  u_npu_mem_engine/U5417/Z (MUX2HD2X)                     0.20       9.35 r
+  u_npu_mem_engine/U843/Z (INVHD4X)                       0.03       9.39 f
+  u_npu_mem_engine/U5493/Z (NAND2HD3X)                    0.06       9.45 r
+  u_npu_mem_engine/U819/Z (INVHD4X)                       0.02       9.47 f
+  u_npu_mem_engine/U5133/Z (NAND2HD3X)                    0.04       9.51 r
+  u_npu_mem_engine/U5132/Z (NAND2HD3X)                    0.05       9.56 f
+  u_npu_mem_engine/U2452/Z (INVHD4X)                      0.05       9.61 r
+  u_npu_mem_engine/U5438/Z (NOR2HD3X)                     0.04       9.65 f
+  u_npu_mem_engine/U5350/Z (NOR2HD3X)                     0.08       9.72 r
+  u_npu_mem_engine/U5883/Z (AND3HD2X)                     0.22       9.95 r
+  u_npu_mem_engine/U5882/Z (BUFHD4X)                      0.09      10.04 r
+  u_npu_mem_engine/U7628/Z (NAND2HD3X)                    0.04      10.08 f
+  u_npu_mem_engine/U7629/Z (NAND2HD3X)                    0.12      10.20 r
+  u_npu_mem_engine/weight_kh[1] (npu_mem_engine)          0.00      10.20 r
+  u_npu_addr_gen/weight_kh[1] (npu_addr_gen)              0.00      10.20 r
+  u_npu_addr_gen/U1645/Z (XNOR2HD3X)                      0.20      10.39 f
+  u_npu_addr_gen/U17015/Z (OAI22B2HD2X)                   0.10      10.49 r
+  u_npu_addr_gen/U17494/CO (FAHHD1X)                      0.27      10.77 r
+  u_npu_addr_gen/U14928/CO (FAHHD1X)                      0.23      11.00 r
+  u_npu_addr_gen/U14941/S (FAHD2X)                        0.36      11.36 f
+  u_npu_addr_gen/U17498/Z (NOR2HD3X)                      0.12      11.47 r
+  u_npu_addr_gen/U16943/Z (OAI21HD1X)                     0.06      11.54 f
+  u_npu_addr_gen/U17040/Z (AOI21HD2X)                     0.21      11.75 r
+  u_npu_addr_gen/U17002/Z (NOR2HD3X)                      0.04      11.79 f
+  u_npu_addr_gen/U17001/Z (NOR2HD3X)                      0.11      11.90 r
+  u_npu_addr_gen/U1648/Z (INVHD7X)                        0.09      11.99 f
+  u_npu_addr_gen/U17755/Z (AOI21HD1X)                     0.14      12.12 r
+  u_npu_addr_gen/U1279/Z (XNOR2HD2X)                      0.20      12.32 f
+  u_npu_addr_gen/weight_addr[26] (npu_addr_gen)           0.00      12.32 f
+  u_npu_mem_engine/weight_addr[26] (npu_mem_engine)       0.00      12.32 f
+  u_npu_mem_engine/U431/Z (NAND2HD2X)                     0.06      12.38 r
+  u_npu_mem_engine/U446/Z (NAND2HD2X)                     0.05      12.43 f
+  u_npu_mem_engine/mem_araddr[26] (npu_mem_engine)        0.00      12.43 f
+  mem_araddr[26] (out)                                    0.00      12.43 f
+  data arrival time                                                 12.43
+
+  clock clk (rise edge)                                  10.00      10.00
+  clock network delay (ideal)                             0.00      10.00
+  clock uncertainty                                      -1.00       9.00
+  output external delay                                  -1.00       8.00
+  data required time                                                 8.00
+  --------------------------------------------------------------------------
+  data required time                                                 8.00
+  data arrival time                                                -12.43
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -4.43
+
+
+1

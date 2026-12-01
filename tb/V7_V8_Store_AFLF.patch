@@ -1,0 +1,164 @@
+diff --git a/npu/common/tb_e2e_utils.svh b/npu/common/tb_e2e_utils.svh
+--- a/npu/common/tb_e2e_utils.svh
++++ b/npu/common/tb_e2e_utils.svh
+@@ -132,7 +132,12 @@
+     integer e2e_wbuf_row_ordinal;
+     integer e2e_wbuf_cb, e2e_wbuf_ocb;
+     integer e2e_store_w_ordinal;
+-    bit e2e_store_beat_checked;
++    // Capture W beats on the same posedge as the DSRAM receiver.
++    // The existing negedge checker consumes this registered observation.
++    bit e2e_w_accepted;
++    logic [31:0] e2e_wdata_accepted;
++    logic [3:0] e2e_wstrb_accepted;
++    bit e2e_wlast_accepted;
+     integer e2e_expected_cb, e2e_expected_ocb, e2e_expected_tile;
+     integer e2e_expected_p;
+     integer e2e_expected_iy, e2e_expected_ix, e2e_expected_ic;
+@@ -476,7 +481,6 @@
+                 e2e_psum_shadow[b][pp][oo] = 32'sd0;
+     e2e_wbuf_row_ordinal = 0;
+     e2e_store_w_ordinal = 0;
+-    e2e_store_beat_checked = 0;
+     e2e_ibuf_half_ordinal = 0;
+     e2e_meta_row_ordinal = 0;
+     e2e_bbuf_ordinal = 0;
+@@ -585,6 +589,14 @@
+ 
+     timeout_i = 0;
+     while ((dut.npu_done !== 1'b1) && (timeout_i < 200000)) begin
++        // Sample before the posedge NBA updates, exactly as the DSRAM
++        // receiver samples WVALID/WREADY/WDATA.  Do not use the negedge
++        // combinational READY value to infer an earlier transfer.
++        @(posedge clk);
++        e2e_w_accepted = (mem_wvalid && mem_wready);
++        e2e_wdata_accepted = mem_wdata;
++        e2e_wstrb_accepted = mem_wstrb;
++        e2e_wlast_accepted = mem_wlast;
+         @(negedge clk);
+         timeout_i = timeout_i + 1;
+ 
+@@ -1122,63 +1134,60 @@
+         end
+         if ((mem_rvalid && mem_rready) && (dut.u_npu_mem_engine.rd_cmd_q == 2'd2))
+             e2e_last_input_r_beats = e2e_last_input_r_beats + 1;
+-        if ((observation_scope_v == 0) && mem_wvalid) begin
++        if ((observation_scope_v == 0) && e2e_w_accepted) begin
+             check1(store_ctx_active,1'b1,{test_id,".DATA.W_during_store"});
+-            if (!e2e_store_beat_checked) begin
+-                e2e_expected_store_row = e2e_store_w_ordinal/(e2e_store_tile_w*2);
+-                e2e_expected_store_col = (e2e_store_w_ordinal/2)%e2e_store_tile_w;
+-                e2e_expected_word = 0;
+-                e2e_expected_strb = 0;
+-                for (integer byteidx=0; byteidx<4; byteidx++) begin
+-                    e2e_expected_oc = e2e_store_ocb*8 +
+-                        (e2e_store_w_ordinal%2)*4+byteidx;
+-                    e2e_expected_byte = 0;
+-                    if (e2e_expected_oc < cout_v) begin
+-                        e2e_expected_strb |= (1 << byteidx);
+-                        e2e_expected_sum = 0;
+-                        for (integer ics=0; ics<cin_v; ics++)
+-                            for (integer kys=0; kys<kh_v; kys++)
+-                                for (integer kxs=0; kxs<kw_v; kxs++) begin
+-                                    e2e_expected_iy = (e2e_store_tile_y+e2e_expected_store_row)*stride_v-pad_v+kys;
+-                                    e2e_expected_ix = (e2e_store_tile_x+e2e_expected_store_col)*stride_v-pad_v+kxs;
+-                                    if (e2e_expected_iy>=0 && e2e_expected_iy<ih_v &&
+-                                        e2e_expected_ix>=0 && e2e_expected_ix<iw_v)
+-                                        e2e_expected_sum +=
+-                                            tb_input_pattern(e2e_expected_iy,e2e_expected_ix,ics,seed_v)*
+-                                            tb_weight_pattern(ics,kys,kxs,e2e_expected_oc,seed_v);
+-                                end
+-                        e2e_expected_bias = 0;
+-                        if (seed_v>=1700 && seed_v<1800)
+-                            e2e_expected_bias = (e2e_expected_oc&1) ?
+-                                32'sh8000_0000 : 32'sh7FFF_FFFF;
+-                        else if (seed_v>=1800 && seed_v<1900)
+-                            e2e_expected_bias = 191;
+-                        else if (seed_v>=1900 && seed_v<2000)
+-                            e2e_expected_bias = -192;
+-                        e2e_expected_byte = tb_requant_ref(e2e_expected_sum,
+-                            e2e_expected_bias,requant_mul_v,requant_shift_v);
+-                    end
+-                    e2e_expected_word |= ((e2e_expected_byte & 255) << (byteidx*8));
++            e2e_expected_store_row = e2e_store_w_ordinal/(e2e_store_tile_w*2);
++            e2e_expected_store_col = (e2e_store_w_ordinal/2)%e2e_store_tile_w;
++            e2e_expected_word = 0;
++            e2e_expected_strb = 0;
++            for (integer byteidx=0; byteidx<4; byteidx++) begin
++                e2e_expected_oc = e2e_store_ocb*8 +
++                    (e2e_store_w_ordinal%2)*4+byteidx;
++                e2e_expected_byte = 0;
++                if (e2e_expected_oc < cout_v) begin
++                    e2e_expected_strb |= (1 << byteidx);
++                    e2e_expected_sum = 0;
++                    for (integer ics=0; ics<cin_v; ics++)
++                        for (integer kys=0; kys<kh_v; kys++)
++                            for (integer kxs=0; kxs<kw_v; kxs++) begin
++                                e2e_expected_iy = (e2e_store_tile_y+e2e_expected_store_row)*stride_v-pad_v+kys;
++                                e2e_expected_ix = (e2e_store_tile_x+e2e_expected_store_col)*stride_v-pad_v+kxs;
++                                if (e2e_expected_iy>=0 && e2e_expected_iy<ih_v &&
++                                    e2e_expected_ix>=0 && e2e_expected_ix<iw_v)
++                                    e2e_expected_sum +=
++                                        tb_input_pattern(e2e_expected_iy,e2e_expected_ix,ics,seed_v)*
++                                        tb_weight_pattern(ics,kys,kxs,e2e_expected_oc,seed_v);
++                            end
++                    e2e_expected_bias = 0;
++                    if (seed_v>=1700 && seed_v<1800)
++                        e2e_expected_bias = (e2e_expected_oc&1) ?
++                            32'sh8000_0000 : 32'sh7FFF_FFFF;
++                    else if (seed_v>=1800 && seed_v<1900)
++                        e2e_expected_bias = 191;
++                    else if (seed_v>=1900 && seed_v<2000)
++                        e2e_expected_bias = -192;
++                    e2e_expected_byte = tb_requant_ref(e2e_expected_sum,
++                        e2e_expected_bias,requant_mul_v,requant_shift_v);
+                 end
+-                check32({28'd0,mem_wstrb},e2e_expected_strb,
+-                        $sformatf("%s.DATA.STORE_STRB.beat%0d",test_id,e2e_store_w_ordinal));
+-                check32(mem_wdata,e2e_expected_word,
+-                        $sformatf("%s.DATA.STORE_WDATA.tile%0d.row%0d.col%0d.half%0d",
+-                            test_id,store_ordinal-1,e2e_expected_store_row,
+-                            e2e_expected_store_col,e2e_store_w_ordinal%2));
+-                check1(mem_wlast,
+-                       ((e2e_store_w_ordinal%(e2e_store_tile_w*2)) ==
+-                            e2e_store_tile_w*2-1),
+-                       {test_id,".DATA.STORE_WLAST"});
+-                e2e_store_beat_checked = 1;
+-            end
+-            if (mem_wready) begin
+-                e2e_store_w_ordinal++;
+-                e2e_last_full_e2e_store_beats_checked++;
+-                e2e_store_beat_checked = 0;
+-            end
+-        end
+-        if (mem_wvalid && mem_wready)
++                e2e_expected_word |= ((e2e_expected_byte & 255) << (byteidx*8));
++            end
++            check32({28'd0,e2e_wstrb_accepted},e2e_expected_strb,
++                    $sformatf("%s.DATA.STORE_STRB.beat%0d",test_id,e2e_store_w_ordinal));
++            check32(e2e_wdata_accepted,e2e_expected_word,
++                    $sformatf("%s.DATA.STORE_WDATA.tile%0d.row%0d.col%0d.half%0d",
++                        test_id,store_ordinal-1,e2e_expected_store_row,
++                        e2e_expected_store_col,e2e_store_w_ordinal%2));
++            check1(e2e_wlast_accepted,
++                   ((e2e_store_w_ordinal%(e2e_store_tile_w*2)) ==
++                        e2e_store_tile_w*2-1),
++                   {test_id,".DATA.STORE_WLAST"});
++            e2e_store_w_ordinal++;
++            e2e_last_full_e2e_store_beats_checked++;
++        end
++        // E2E uses the posedge-accepted transfer; directed scopes retain
++        // their original traffic counter behavior.
++        if ((observation_scope_v == 0) ? e2e_w_accepted :
++            (mem_wvalid && mem_wready))
+             e2e_last_w_beats = e2e_last_w_beats + 1;
+         if (dut.wbuf_we) begin
+             if (e2e_last_wbuf_writes == 0) begin
+@@ -1585,7 +1594,6 @@
+             store_aw_rows_seen = 0;
+             if (observation_scope_v == 0) begin
+                 e2e_store_w_ordinal = 0;
+-                e2e_store_beat_checked = 0;
+             end
+             e2e_store_ocb = expected_ocb;
+             e2e_store_tile_y = expected_tile_oh;

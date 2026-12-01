@@ -1,0 +1,15 @@
+****************************************
+Report : units
+Design : npu_top
+Version: O-2018.06-SP1
+Date   : Thu Nov 26 17:27:31 2026
+****************************************
+
+Units
+---------------------------------------------
+Capacitive_load_unit        : 1e-12 Farad
+Current_unit                : 1e-06 Amp
+Resistance_unit             : 1000 Ohm
+Time_unit                   : 1e-09 Second
+Voltage_unit                : 1 Volt
+1
