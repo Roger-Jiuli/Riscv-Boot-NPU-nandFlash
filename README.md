@@ -58,7 +58,7 @@ Data Hazard 方案：
 
                     但会设计 Flash Controller RTL，提供 AXI 接口，处理指令仲裁，CDC 等
 
-4、NPU 架构(AI 生成，后面再改)
+4、NPU 架构
 
 ![NPU INT8%5C%5C](docs/images/NPU_INT8.png)
 
@@ -87,8 +87,6 @@ LEVEL5：SoC End-to-End，上电自启动，testbench 仅提供复位，验证�
 标准单元：smic13\_tt.db （中芯国际，0.13um Typical-Typical）
 
 8、性能指标
-
-
 
 
 
