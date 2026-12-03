@@ -1,0 +1,23 @@
+****************************************
+Report : constraint
+	-all_violators
+	-path slack_only
+Design : npu_top
+Version: O-2018.06-SP1
+Date   : Tue Dec  1 23:42:08 2026
+****************************************
+
+
+
+
+
+
+   max_capacitance
+
+                             Required        Actual
+   Pin                      Capacitance    Capacitance       Slack
+   -----------------------------------------------------------------
+   u_npu_controller/U9/Z        0.09           0.10           0.00  (VIOLATED: increase significant digits)
+
+
+1

@@ -25,8 +25,9 @@ update_timing
 
 # Strip simulation's tb_npu_top/dut prefix, map RTL objects to synthesized NPU.
 read_vcd -rtl -strip_path tb_npu_top/dut $ACTIVITY
-redirect -file [file join $REPORT_DIR ${tag}_activity.rpt] {report_switching_activity}
+redirect -file [file join $REPORT_DIR ${tag}_activity_before.rpt] {report_switching_activity}
 update_power
+redirect -file [file join $REPORT_DIR ${tag}_activity_after.rpt] {report_switching_activity}
 redirect -file [file join $REPORT_DIR ${tag}_power_summary.rpt] {report_power}
 redirect -file [file join $REPORT_DIR ${tag}_power_hierarchy.rpt] {report_power -hierarchy}
 

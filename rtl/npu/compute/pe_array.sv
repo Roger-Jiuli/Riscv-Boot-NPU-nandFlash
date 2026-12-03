@@ -123,6 +123,27 @@ module pe_array (
     endgenerate
 
 
+    // V9-P1: isolate operands at broadcast entry, not inside 64 PEs.
+    // Each input lane feeds one PE row, each weight lane feeds one PE column.
+    // For an enabled MAC, both corresponding lane enables are true, hence
+    // the multiplier receives exactly the same operands as in V8.
+    // For a disabled MAC, at least one multiplier operand is zero.
+    logic signed [7:0] pe_input_iso [0:7];
+    logic signed [7:0] pe_weight_iso [0:7];
+    logic c2_mac_phase;
+    assign c2_mac_phase = c2_valid && c2_ic_valid;
+
+    generate
+        for (genvar p_iso = 0; p_iso < `NPU_P_PARALLEL; p_iso++) begin : g_iso_input
+            assign pe_input_iso[p_iso] =
+                (c2_mac_phase && c2_p_valid_mask[p_iso]) ? c2_input[p_iso] : 8'sd0;
+        end
+        for (genvar oc_iso = 0; oc_iso < `NPU_OC_PARALLEL; oc_iso++) begin : g_iso_weight
+            assign pe_weight_iso[oc_iso] =
+                (c2_mac_phase && c2_oc_valid_mask[oc_iso]) ? c2_weight[oc_iso] : 8'sd0;
+        end
+    endgenerate
+
     // ========================================================
     // 7. PE Array
     //
@@ -157,8 +178,8 @@ module pe_array (
                     .mac_en           (mac_en[p][oc]),
                     .p_batch_idx      (c2_p_batch_idx),
 
-                    .input_data       (c2_input[p]),
-                    .weight_data      (c2_weight[oc]),
+                    .input_data       (pe_input_iso[p]),
+                    .weight_data      (pe_weight_iso[oc]),
 
                     .post_p_batch_idx (post_p_batch_idx),
                     .post_psum        (pe_psum[p][oc])

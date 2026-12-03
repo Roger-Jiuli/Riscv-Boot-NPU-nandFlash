@@ -1,0 +1,8 @@
+V9-P2 clock-gating structure
+PSUM FF cells: 8192
+PSUM D pins: 8192
+PSUM CK pins: 8192
+Clock-gating latch cells: 256
+Clock-gating latch D pins: 256
+psum_bank_clk nets: 256
+psum_bank_clk driver pins: 256

@@ -10,7 +10,7 @@ cModel Technology
 Z0 dE:/digital_ic/gpt_study/RISC_V/Riscv-Boot-NPU-nandFlash/tb/npu
 vbias_buffer
 Z1 DXx6 sv_std 3 std 0 22 AD7iAPLo6nTIKk<N0eo=D3
-Z2 !s110 1795669554
+Z2 !s110 1796141351
 !i10b 1
 !s100 aHoX@7K<blCM1hM^CT7dz2
 I4^zeHL;]@RT@Sdc:>=9DD3
@@ -26,7 +26,7 @@ Z5 OV;L;10.5b;63
 r1
 !s85 0
 31
-Z6 !s108 1795669554.000000
+Z6 !s108 1796141351.000000
 Z7 !s107 ../../rtl/npu/npu_defs.svh|../../rtl/npu/control/../npu_defs.svh|../../rtl/npu/npu_top.sv|../../rtl/npu/memory/npu_mem_1rw_abstract.sv|../../rtl/npu/memory/npu_mem_engine.sv|../../rtl/npu/postprocess/requant_unit.sv|../../rtl/npu/compute/pe_array.sv|../../rtl/npu/compute/pe.sv|../../rtl/npu/compute/data_distributor.sv|../../rtl/npu/compute/compute_c1.sv|../../rtl/npu/compute/compute_sequencer.sv|../../rtl/npu/memory/output_buffer.sv|../../rtl/npu/memory/bias_buffer.sv|../../rtl/npu/memory/weight_buffer.sv|../../rtl/npu/memory/input_buffer.sv|../../rtl/npu/control/npu_addr_gen.sv|../../rtl/npu/control/npu_controller.sv|../../rtl/npu/control/npu_regfile.sv|
 Z8 !s90 -reportprogress|300|-sv|+incdir+.|+incdir+./tests|+incdir+../../rtl/npu|+incdir+../../rtl/npu/control|+incdir+../../rtl/npu/compute|+incdir+../../rtl/npu/memory|+incdir+../../rtl/npu/postprocess|../../rtl/npu/control/npu_regfile.sv|../../rtl/npu/control/npu_controller.sv|../../rtl/npu/control/npu_addr_gen.sv|../../rtl/npu/memory/input_buffer.sv|../../rtl/npu/memory/weight_buffer.sv|../../rtl/npu/memory/bias_buffer.sv|../../rtl/npu/memory/output_buffer.sv|../../rtl/npu/compute/compute_sequencer.sv|../../rtl/npu/compute/compute_c1.sv|../../rtl/npu/compute/data_distributor.sv|../../rtl/npu/compute/pe.sv|../../rtl/npu/compute/pe_array.sv|../../rtl/npu/postprocess/requant_unit.sv|../../rtl/npu/memory/npu_mem_engine.sv|../../rtl/npu/memory/npu_mem_1rw_abstract.sv|../../rtl/npu/npu_top.sv|
 !i113 1
@@ -233,6 +233,31 @@ R8
 o-sv
 R9
 R10
+vnpu_pe_latch_clock_gate
+R1
+R2
+!i10b 1
+!s100 9l7Ojh[A>PMaIkHi98_^V1
+I@K7@ZLPW@IjR5H1]z]A:I1
+R3
+Z13 !s105 pe_sv_unit
+S1
+R0
+Z14 w1796092942
+Z15 8../../rtl/npu/compute/pe.sv
+Z16 F../../rtl/npu/compute/pe.sv
+L0 144
+R5
+r1
+!s85 0
+31
+R6
+R7
+R8
+!i113 1
+o-sv
+R9
+R10
 vnpu_regfile
 R1
 R2
@@ -312,15 +337,15 @@ vpe
 R1
 R2
 !i10b 1
-!s100 V^PVfSAKE9hX<zzBdk;d;2
-IY6RGZ>igXS:<3[eef]WD90
+!s100 DAbmfA5E>h9S@TGC2KL5`2
+I@V`I5ESi4Qc0M>bg75L0W3
 R3
-!s105 pe_sv_unit
+R13
 S1
 R0
-Z13 w1795636438
-8../../rtl/npu/compute/pe.sv
-F../../rtl/npu/compute/pe.sv
+R14
+R15
+R16
 L0 23
 R5
 r1
@@ -337,13 +362,13 @@ vpe_array
 R1
 R2
 !i10b 1
-!s100 z6mjmT`lGG9Elm?C^RHI33
-I^UfS?I1M7649fU2aRLXfW1
+!s100 BEb]7:Y@8blI@cEGIZ7P;2
+IAA_Ala3IHSS;7Thl0^LN?1
 R3
 !s105 pe_array_sv_unit
 S1
 R0
-R4
+R14
 8../../rtl/npu/compute/pe_array.sv
 F../../rtl/npu/compute/pe_array.sv
 R12
@@ -368,7 +393,7 @@ R3
 !s105 requant_unit_sv_unit
 S1
 R0
-R13
+w1795636438
 8../../rtl/npu/postprocess/requant_unit.sv
 F../../rtl/npu/postprocess/requant_unit.sv
 L0 41
@@ -393,7 +418,7 @@ R3
 !s105 tb_control_assertions_sv_unit
 S1
 R0
-Z14 w1793934026
+Z17 w1793934026
 8./assertions/tb_control_assertions.sv
 F./assertions/tb_control_assertions.sv
 L0 3
@@ -402,11 +427,11 @@ r1
 !s85 0
 31
 R6
-Z15 !s107 tests/v8_test_tasks.svh|tests/v7_test_tasks.svh|tests/v6_test_tasks.svh|tests/v5_test_tasks.svh|tests/v4_test_tasks.svh|tests/v3_test_tasks.svh|tests/v2_test_tasks.svh|tests/v1_test_tasks.svh|common/tb_e2e_utils.svh|common/tb_data_utils.svh|common/tb_test_utils.svh|../../rtl/npu/npu_defs.svh|./top/tb_npu_top.sv|./assertions/tb_control_assertions.sv|./checkers/tb_mmio_monitor.sv|./checkers/tb_protocol_monitor.sv|./models/tb_dsram_model.sv|./drivers/tb_mmio_driver.sv|./drivers/tb_reset_driver.sv|./common/tb_npu_pkg.sv|
-Z16 !s90 -reportprogress|300|-sv|+define+TB_LARGE_E2E_MEM|+incdir+.|+incdir+../../rtl/npu|./common/tb_npu_pkg.sv|./drivers/tb_reset_driver.sv|./drivers/tb_mmio_driver.sv|./models/tb_dsram_model.sv|./checkers/tb_protocol_monitor.sv|./checkers/tb_mmio_monitor.sv|./assertions/tb_control_assertions.sv|./top/tb_npu_top.sv|
+Z18 !s107 tests/v8_test_tasks.svh|tests/v7_test_tasks.svh|tests/v6_test_tasks.svh|tests/v5_test_tasks.svh|tests/v4_test_tasks.svh|tests/v3_test_tasks.svh|tests/v2_test_tasks.svh|tests/v1_test_tasks.svh|common/tb_e2e_utils.svh|common/tb_data_utils.svh|common/tb_test_utils.svh|../../rtl/npu/npu_defs.svh|./top/tb_npu_top.sv|./assertions/tb_control_assertions.sv|./checkers/tb_mmio_monitor.sv|./checkers/tb_protocol_monitor.sv|./models/tb_dsram_model.sv|./drivers/tb_mmio_driver.sv|./drivers/tb_reset_driver.sv|./common/tb_npu_pkg.sv|
+Z19 !s90 -reportprogress|300|-sv|+define+TB_LARGE_E2E_MEM|+incdir+.|+incdir+../../rtl/npu|./common/tb_npu_pkg.sv|./drivers/tb_reset_driver.sv|./drivers/tb_mmio_driver.sv|./models/tb_dsram_model.sv|./checkers/tb_protocol_monitor.sv|./checkers/tb_mmio_monitor.sv|./assertions/tb_control_assertions.sv|./top/tb_npu_top.sv|
 !i113 1
 o-sv
-Z17 !s92 -sv +define+TB_LARGE_E2E_MEM +incdir+. +incdir+../../rtl/npu
+Z20 !s92 -sv +define+TB_LARGE_E2E_MEM +incdir+. +incdir+../../rtl/npu
 R10
 vtb_dsram_model
 R1
@@ -427,11 +452,11 @@ r1
 !s85 0
 31
 R6
-R15
-R16
+R18
+R19
 !i113 1
 o-sv
-R17
+R20
 R10
 vtb_mmio_driver
 R1
@@ -452,11 +477,11 @@ r1
 !s85 0
 31
 R6
-R15
-R16
+R18
+R19
 !i113 1
 o-sv
-R17
+R20
 R10
 vtb_mmio_monitor
 R1
@@ -468,7 +493,7 @@ R3
 !s105 tb_mmio_monitor_sv_unit
 S1
 R0
-R14
+R17
 8./checkers/tb_mmio_monitor.sv
 F./checkers/tb_mmio_monitor.sv
 L0 3
@@ -477,11 +502,11 @@ r1
 !s85 0
 31
 R6
-R15
-R16
+R18
+R19
 !i113 1
 o-sv
-R17
+R20
 R10
 Xtb_npu_pkg
 R1
@@ -501,16 +526,16 @@ r1
 !s85 0
 31
 R6
-R15
-R16
+R18
+R19
 !i113 1
 o-sv
-R17
+R20
 R10
 vtb_npu_top
 R1
 DXx4 work 10 tb_npu_pkg 0 22 cU8KF]cX;796iTE3d]0::0
-!s110 1795669555
+!s110 1796141352
 !i10b 1
 !s100 L1I_ebnEP31iZCzedT=9O3
 IKIKAC>heRRb4:J>GNWZI40
@@ -538,11 +563,11 @@ r1
 !s85 0
 31
 R6
-R15
-R16
+R18
+R19
 !i113 1
 o-sv
-R17
+R20
 R10
 vtb_protocol_monitor
 R1
@@ -563,11 +588,11 @@ r1
 !s85 0
 31
 R6
-R15
-R16
+R18
+R19
 !i113 1
 o-sv
-R17
+R20
 R10
 vtb_reset_driver
 R1
@@ -588,11 +613,11 @@ r1
 !s85 0
 31
 R6
-R15
-R16
+R18
+R19
 !i113 1
 o-sv
-R17
+R20
 R10
 vweight_buffer
 R1

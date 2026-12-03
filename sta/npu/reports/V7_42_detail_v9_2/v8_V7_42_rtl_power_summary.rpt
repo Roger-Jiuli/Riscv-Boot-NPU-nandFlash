@@ -1,0 +1,32 @@
+****************************************
+Report : Averaged Power
+Design : npu_top
+Version: O-2018.06-SP1
+Date   : Tue Dec  1 23:53:19 2026
+****************************************
+
+
+
+  Attributes
+  ----------
+      i  -  Including register clock pin internal power
+      u  -  User defined power group
+
+                        Internal  Switching  Leakage    Total
+Power Group             Power     Power      Power      Power   (     %)  Attrs
+--------------------------------------------------------------------------------
+clock_network              0.0116 7.600e-04 6.601e-08    0.0123 (77.13%)  i
+register                4.172e-04 9.969e-05 1.428e-05 5.312e-04 ( 3.32%)  
+combinational           1.035e-03 2.050e-03 3.909e-05 3.124e-03 (19.55%)  
+sequential                 0.0000    0.0000    0.0000    0.0000 ( 0.00%)  
+memory                     0.0000    0.0000    0.0000    0.0000 ( 0.00%)  
+io_pad                     0.0000    0.0000    0.0000    0.0000 ( 0.00%)  
+black_box                  0.0000    0.0000    0.0000    0.0000 ( 0.00%)  
+
+  Net Switching Power  = 2.910e-03   (18.20%)
+  Cell Internal Power  =    0.0130   (81.46%)
+  Cell Leakage Power   = 5.343e-05   ( 0.33%)
+                         ---------
+Total Power            =    0.0160  (100.00%)
+
+1

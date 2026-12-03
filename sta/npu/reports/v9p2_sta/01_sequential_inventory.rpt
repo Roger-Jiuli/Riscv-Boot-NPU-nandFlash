@@ -1,0 +1,11 @@
+PrimeTime sequential-cell inventory
+TOP = npu_top
+NETLIST = /home/design/projects/Riscv-Boot-NPU-nandFlash/syn/npu/outputs/100m/npu_top_netlist.v
+SDC = /home/design/projects/Riscv-Boot-NPU-nandFlash/syn/npu/outputs/100m/npu_top.sdc
+
+All sequential cells: 12130
+Edge-triggered registers: 11874
+Level-sensitive latches: 256
+FF data pins: 12006
+FF clock pins: 11874
+Latch data pins: 256

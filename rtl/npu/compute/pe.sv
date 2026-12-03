@@ -87,31 +87,40 @@ module pe (
     // structural hint, NOT a claim DC failed to share the V7 expression.
     logic signed [31:0] selected_psum;
     logic signed [31:0] mac_result;
-    assign selected_psum = psum[p_batch_idx];
+    // Ignore the feedback mux during idle and PSUM clear.
+    // The active MAC feedback remains identical to the V8 implementation.
+    assign selected_psum = (mac_en && !psum_clear)
+                         ? psum[p_batch_idx] : 32'sd0;
     assign mac_result = selected_psum + product_ext;
 
-    always_ff @(posedge clk or negedge rst_n) begin
-        if (!rst_n) begin
+    // V9-P2: Four independently gated 32-bit PSUM banks.
+    // Each bank clock toggles only for a clear or a selected valid MAC.
+    // The low-level enable latch makes changes during clk=1 harmless.
+    // Physical clock-gating mapping, CTS, and STA require signoff.
+    wire [3:0] psum_bank_en;
+    wire [3:0] psum_bank_clk;
 
-            for (int i = 0; i < 4; i++) begin
-                psum[i] <= 32'sd0;
+    generate
+        for (genvar bank = 0; bank < 4; bank++) begin : g_psum_clock_gating
+            assign psum_bank_en[bank] =
+                psum_clear || (mac_en && (p_batch_idx == bank[1:0]));
+
+            npu_pe_latch_clock_gate u_clock_gate (
+                .clk_in  (clk),
+                .enable  (psum_bank_en[bank]),
+                .clk_out (psum_bank_clk[bank])
+            );
+
+            always_ff @(posedge psum_bank_clk[bank] or negedge rst_n) begin
+                if (!rst_n)
+                    psum[bank] <= 32'sd0;
+                else if (psum_clear)
+                    psum[bank] <= 32'sd0;
+                else
+                    psum[bank] <= mac_result;
             end
-
-        end else if (psum_clear) begin
-
-            for (int i = 0; i < 4; i++) begin
-                psum[i] <= 32'sd0;
-            end
-
-        end else if (mac_en) begin
-
-            for (int i = 0; i < 4; i++) begin
-                if (p_batch_idx == i[1:0])
-                    psum[i] <= mac_result;
-            end
-
         end
-    end
+    endgenerate
 
 
     // ========================================================
@@ -126,4 +135,23 @@ module pe (
 
     assign post_psum = psum[post_p_batch_idx];
 
+endmodule
+
+// Glitch-free positive-edge clock gate model.
+// The enable is captured while clk_in is low and held while high.
+// This RTL is a functional clock-gating prototype. The mapped gate
+// must be checked for clock-gating timing and physical CTS support.
+module npu_pe_latch_clock_gate (
+    input  logic clk_in,
+    input  logic enable,
+    output wire  clk_out
+);
+    logic enable_latched;
+
+    always_latch begin
+        if (!clk_in)
+            enable_latched = enable;
+    end
+
+    assign clk_out = clk_in & enable_latched;
 endmodule
